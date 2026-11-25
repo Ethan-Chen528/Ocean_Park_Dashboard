@@ -1,0 +1,446 @@
+{
+  "park": "香港迪士尼乐园",
+  "post_count": 540,
+  "comment_count": 2797,
+  "post_date_range": [
+    "2024-02-25",
+    "2026-11-18"
+  ],
+  "comment_date_range": [
+    "2024-03-05",
+    "2026-11-18"
+  ],
+  "comment_before_post_count": 19,
+  "module_1_personas": [
+    {
+      "label": "暴走式游玩",
+      "post_count": 47,
+      "post_share": 0.087037,
+      "cross_border_hint_count": 16,
+      "cross_border_hint_share": 0.340426,
+      "posts_by_day_type": {
+        "周二-四错峰": 15,
+        "周末(六-日)": 21,
+        "周一/五衔接": 11
+      }
+    },
+    {
+      "label": "打卡出片",
+      "post_count": 98,
+      "post_share": 0.181481,
+      "cross_border_hint_count": 16,
+      "cross_border_hint_share": 0.163265,
+      "posts_by_day_type": {
+        "周二-四错峰": 37,
+        "周末(六-日)": 25,
+        "周一/五衔接": 36
+      }
+    },
+    {
+      "label": "亲子家庭",
+      "post_count": 98,
+      "post_share": 0.181481,
+      "cross_border_hint_count": 26,
+      "cross_border_hint_share": 0.265306,
+      "posts_by_day_type": {
+        "周二-四错峰": 53,
+        "周末(六-日)": 17,
+        "周一/五衔接": 28
+      }
+    },
+    {
+      "label": "长辈同行",
+      "post_count": 14,
+      "post_share": 0.025926,
+      "cross_border_hint_count": 5,
+      "cross_border_hint_share": 0.357143,
+      "posts_by_day_type": {
+        "周二-四错峰": 6,
+        "周末(六-日)": 5,
+        "周一/五衔接": 3
+      }
+    },
+    {
+      "label": "泛大众类别",
+      "post_count": 283,
+      "post_share": 0.524074,
+      "cross_border_hint_count": 41,
+      "cross_border_hint_share": 0.144876,
+      "posts_by_day_type": {
+        "周一/五衔接": 83,
+        "周二-四错峰": 126,
+        "周末(六-日)": 74
+      }
+    }
+  ],
+  "module_2_previsit": {
+    "drivers": [
+      {
+        "field": "previsit_pull_drivers",
+        "label": "1.1 IP情怀与独家项目",
+        "post_count": 334,
+        "post_mention_share": 0.618519,
+        "average_post_collections": 604.1976,
+        "comment_count": 249
+      },
+      {
+        "field": "previsit_pull_drivers",
+        "label": "1.2 社交出片、主题美食与仪式感",
+        "post_count": 260,
+        "post_mention_share": 0.481481,
+        "average_post_collections": 646.6462,
+        "comment_count": 155
+      },
+      {
+        "field": "previsit_pull_drivers",
+        "label": "1.3 节庆限定活动与季节主题",
+        "post_count": 123,
+        "post_mention_share": 0.227778,
+        "average_post_collections": 432.0894,
+        "comment_count": 42
+      },
+      {
+        "field": "previsit_pull_drivers",
+        "label": "1.4 错峰低排队与高性价比刷园",
+        "post_count": 108,
+        "post_mention_share": 0.2,
+        "average_post_collections": 725.6389,
+        "comment_count": 44
+      },
+      {
+        "field": "previsit_frictions",
+        "label": "2.1 规则复杂、入园信息差(含单人/抢券/顶门)",
+        "post_count": 70,
+        "post_mention_share": 0.12963,
+        "average_post_collections": 509.9857,
+        "comment_count": 95
+      },
+      {
+        "field": "previsit_frictions",
+        "label": "2.2 价格敏感与餐饮/设施“刺客”落差",
+        "post_count": 21,
+        "post_mention_share": 0.038889,
+        "average_post_collections": 459.8571,
+        "comment_count": 3
+      },
+      {
+        "field": "previsit_frictions",
+        "label": "2.3 超长排队与体力透支",
+        "post_count": 48,
+        "post_mention_share": 0.088889,
+        "average_post_collections": 704.3333,
+        "comment_count": 14
+      },
+      {
+        "field": "previsit_upgrades",
+        "label": "3.1 购买优速通/官方酒店/行李寄存/交通方案",
+        "post_count": 155,
+        "post_mention_share": 0.287037,
+        "average_post_collections": 535.871,
+        "comment_count": 211
+      }
+    ],
+    "question_count": 1096,
+    "question_share": 0.391848,
+    "question_topics": [
+      {
+        "label": "其他泛问",
+        "count": 745,
+        "share_of_questions": 0.679745
+      },
+      {
+        "label": "择期人流与开园时间确认",
+        "count": 68,
+        "share_of_questions": 0.062044
+      },
+      {
+        "label": "周边酒店与交通接驳方案",
+        "count": 66,
+        "share_of_questions": 0.060219
+      },
+      {
+        "label": "预约抢票与App绑票规则",
+        "count": 54,
+        "share_of_questions": 0.04927
+      },
+      {
+        "label": "餐饮推荐、自带食品与存包安检",
+        "count": 53,
+        "share_of_questions": 0.048358
+      },
+      {
+        "label": "天气穿搭与降雨/大风开闭影响",
+        "count": 43,
+        "share_of_questions": 0.039234
+      },
+      {
+        "label": "快证/尊享卡/早享卡购买决策",
+        "count": 28,
+        "share_of_questions": 0.025547
+      },
+      {
+        "label": "门票渠道、年卡折扣与退改",
+        "count": 26,
+        "share_of_questions": 0.023723
+      },
+      {
+        "label": "单人通道与刷园路线规划",
+        "count": 13,
+        "share_of_questions": 0.011861
+      }
+    ]
+  },
+  "module_3_experience": [
+    {
+      "label": "1. 排队体验与预约效率",
+      "posts": {
+        "count": 255,
+        "sentiment_counts": {
+          "正面": 154,
+          "中性": 61,
+          "负面": 40
+        },
+        "sentiment_shares": {
+          "正面": 0.603922,
+          "中性": 0.239216,
+          "负面": 0.156863
+        },
+        "score_100": 77.9
+      },
+      "comments": {
+        "count": 274,
+        "sentiment_counts": {
+          "正面": 26,
+          "中性": 178,
+          "负面": 70
+        },
+        "sentiment_shares": {
+          "正面": 0.094891,
+          "中性": 0.649635,
+          "负面": 0.255474
+        },
+        "score_100": 53.6
+      },
+      "score_drop": 24.3,
+      "negative_comment_count": 70,
+      "negative_comment_likes": 286
+    },
+    {
+      "label": "2. 热门项目与演艺体验",
+      "posts": {
+        "count": 352,
+        "sentiment_counts": {
+          "正面": 229,
+          "中性": 91,
+          "负面": 32
+        },
+        "sentiment_shares": {
+          "正面": 0.650568,
+          "中性": 0.258523,
+          "负面": 0.090909
+        },
+        "score_100": 82.4
+      },
+      "comments": {
+        "count": 373,
+        "sentiment_counts": {
+          "正面": 51,
+          "中性": 283,
+          "负面": 39
+        },
+        "sentiment_shares": {
+          "正面": 0.136729,
+          "中性": 0.758713,
+          "负面": 0.104558
+        },
+        "score_100": 61.3
+      },
+      "score_drop": 21.1,
+      "negative_comment_count": 39,
+      "negative_comment_likes": 464
+    },
+    {
+      "label": "3. 餐饮/纪念品服务与定价",
+      "posts": {
+        "count": 174,
+        "sentiment_counts": {
+          "正面": 135,
+          "中性": 21,
+          "负面": 18
+        },
+        "sentiment_shares": {
+          "正面": 0.775862,
+          "中性": 0.12069,
+          "负面": 0.103448
+        },
+        "score_100": 86.9
+      },
+      "comments": {
+        "count": 98,
+        "sentiment_counts": {
+          "正面": 12,
+          "中性": 82,
+          "负面": 4
+        },
+        "sentiment_shares": {
+          "正面": 0.122449,
+          "中性": 0.836735,
+          "负面": 0.040816
+        },
+        "score_100": 63.3
+      },
+      "score_drop": 23.6,
+      "negative_comment_count": 4,
+      "negative_comment_likes": 4
+    },
+    {
+      "label": "4. 游园路线规划",
+      "posts": {
+        "count": 239,
+        "sentiment_counts": {
+          "正面": 174,
+          "中性": 40,
+          "负面": 25
+        },
+        "sentiment_shares": {
+          "正面": 0.728033,
+          "中性": 0.167364,
+          "负面": 0.104603
+        },
+        "score_100": 84.9
+      },
+      "comments": {
+        "count": 58,
+        "sentiment_counts": {
+          "正面": 10,
+          "中性": 45,
+          "负面": 3
+        },
+        "sentiment_shares": {
+          "正面": 0.172414,
+          "中性": 0.775862,
+          "负面": 0.051724
+        },
+        "score_100": 64.8
+      },
+      "score_drop": 20.1,
+      "negative_comment_count": 3,
+      "negative_comment_likes": 186
+    },
+    {
+      "label": "5. 天气与季节影响",
+      "posts": {
+        "count": 115,
+        "sentiment_counts": {
+          "正面": 78,
+          "中性": 17,
+          "负面": 20
+        },
+        "sentiment_shares": {
+          "正面": 0.678261,
+          "中性": 0.147826,
+          "负面": 0.173913
+        },
+        "score_100": 80.2
+      },
+      "comments": {
+        "count": 82,
+        "sentiment_counts": {
+          "正面": 11,
+          "中性": 57,
+          "负面": 14
+        },
+        "sentiment_shares": {
+          "正面": 0.134146,
+          "中性": 0.695122,
+          "负面": 0.170732
+        },
+        "score_100": 58.5
+      },
+      "score_drop": 21.7,
+      "negative_comment_count": 14,
+      "negative_comment_likes": 310
+    }
+  ],
+  "module_4_calendar": {
+    "day_types": [
+      {
+        "label": "秋假窗口(10月下旬-11月)",
+        "post_count": 197,
+        "post_share": 0.364815,
+        "linked_comment_count": 831,
+        "average_post_interactions": 1560.8173
+      },
+      {
+        "label": "常规工作日",
+        "post_count": 180,
+        "post_share": 0.333333,
+        "linked_comment_count": 1034,
+        "average_post_interactions": 2607.65
+      },
+      {
+        "label": "常规周末",
+        "post_count": 70,
+        "post_share": 0.12963,
+        "linked_comment_count": 403,
+        "average_post_interactions": 4514.4714
+      },
+      {
+        "label": "暑期假期(7-8月)",
+        "post_count": 72,
+        "post_share": 0.133333,
+        "linked_comment_count": 417,
+        "average_post_interactions": 3397.4167
+      },
+      {
+        "label": "公共节假日",
+        "post_count": 15,
+        "post_share": 0.027778,
+        "linked_comment_count": 73,
+        "average_post_interactions": 276.2
+      },
+      {
+        "label": "大陆调休补班日",
+        "post_count": 6,
+        "post_share": 0.011111,
+        "linked_comment_count": 39,
+        "average_post_interactions": 553.3333
+      }
+    ],
+    "posts_by_publish_month": {
+      "2024-02": 1,
+      "2024-03": 1,
+      "2024-04": 1,
+      "2024-05": 1,
+      "2024-06": 1,
+      "2024-07": 1,
+      "2024-09": 2,
+      "2024-10": 1,
+      "2024-11": 1,
+      "2024-12": 2,
+      "2025-01": 1,
+      "2025-02": 2,
+      "2025-03": 3,
+      "2025-04": 5,
+      "2025-05": 5,
+      "2025-06": 9,
+      "2025-07": 7,
+      "2025-08": 10,
+      "2025-09": 5,
+      "2025-10": 11,
+      "2025-11": 12,
+      "2025-12": 27,
+      "2026-01": 17,
+      "2026-02": 18,
+      "2026-03": 12,
+      "2026-04": 24,
+      "2026-05": 21,
+      "2026-06": 25,
+      "2026-07": 15,
+      "2026-08": 40,
+      "2026-09": 27,
+      "2026-10": 77,
+      "2026-11": 155
+    }
+  }
+}
