@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+  html, body { width: 1220px; min-height: 1100px; background: #f1f5f9; }
+  body { padding: 12px 20px; color: #0f172a; }
+  .banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff; padding: 12px 22px; border-radius: 12px; margin-bottom: 9px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .banner h1 { font-size: 19px; font-weight: 700; letter-spacing: 0.3px; }
+  .banner p { font-size: 11.5px; color: #cbd5e1; margin-top: 3px; }
+  .badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 600; }
+  .kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 9px; }
+  .kpi-card { background: #fff; border-radius: 10px; padding: 8px 13px; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .kpi-title { font-size: 11px; color: #64748b; font-weight: 600; }
+  .kpi-val { font-size: 21px; font-weight: 800; color: #1e3a8a; margin: 2px 0 2px; }
+  .kpi-sub { font-size: 10px; color: #475569; white-space: nowrap; }
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .panel { background: #fff; border-radius: 12px; padding: 10px 15px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .panel-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 5px; margin-bottom: 6px; }
+  .panel-title { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .panel-tag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e0f2fe; color: #0369a1; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div>
+      <h1>环球影城小红书舆情分析看板（四模块最终架构 Sample v3.0）</h1>
+      <p>1.MECE客群画像 × 2.游前决策动因与转化 × 3.园内体验好中差与体验得分 × 4.日历假期筛选与香港天文台7日天气</p>
+    </div>
+    <div class="badge">样本规模: 499 帖 / 6,923 评 | Sample v3.0</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-title">第一主客群: 暴走式游玩(互斥)</div>
+      <div class="kpi-val">117 篇</div>
+      <div class="kpi-sub">占全量 23.4% (已标识客群39.8%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">跨城/跨境旅居客(轴2)</div>
+      <div class="kpi-val" style="color:#4f46e5;">101 篇</div>
+      <div class="kpi-sub">占全量 20.2% | 亲子跨城率 40.5%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">秋假窗口(10下-11月)</div>
+      <div class="kpi-val" style="color:#7c3aed;">102 篇</div>
+      <div class="kpi-sub">占全量 20.4% | 评论 1,336条</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">行前咨询漏斗占比</div>
+      <div class="kpi-val" style="color:#0d9488;">37.4%</div>
+      <div class="kpi-sub">共 2,592 条提问 | 确定出行 78条</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">实测得分最低维度</div>
+      <div class="kpi-val" style="color:#dc2626;">58.7 分</div>
+      <div class="kpi-sub">5. 天气与季节影响 (跌14.0分)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">差评数量最多维度</div>
+      <div class="kpi-val" style="color:#c2410c;">179 条</div>
+      <div class="kpi-sub">1. 排队体验 · 1.1万赞共鸣</div>
+    </div>
+  </div>
+
+  <div class="grid-2x2">
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">1. 客群画像：四大互斥主客群(100%) × 跨城渗透 × 三段星期</div>
+        <div class="panel-tag">MECE双轴</div>
+      </div>
+      
+    <svg width="540" height="308" viewBox="0 0 540 308" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="3" width="10" height="10" rx="2" fill="#0ea5e9"/><text x="14" y="12" font-size="10.5" fill="#334155">周二-四错峰</text>
+      <rect x="92" y="3" width="10" height="10" rx="2" fill="#8b5cf6"/><text x="106" y="12" font-size="10.5" fill="#334155">周一/五衔接</text>
+      <rect x="180" y="3" width="10" height="10" rx="2" fill="#f59e0b"/><text x="194" y="12" font-size="10.5" fill="#334155">周末(六-日)</text>
+      <text x="275" y="12" font-size="10" font-weight="700" fill="#1d4ed8">主客群MECE互斥合计=100% | 右侧=跨城/跨境占比</text>
+      
+        <g transform="translate(0,40)">
+          <text x="0" y="13" font-size="12.5" font-weight="700" fill="#1d4ed8">暴走式游玩</text>
+          <text x="0" y="30" font-size="10" fill="#64748b">收藏 1438 | NSS +29.9%</text>
+          <rect x="132" y="2" width="205" height="14" rx="4" fill="#f1f5f9"/>
+          <rect x="132" y="2" width="117" height="14" rx="4" fill="#2563eb"/>
+          <text x="255" y="13" font-size="11" font-weight="700" fill="#0f172a">117篇 (23.4%)</text>
+          <rect x="444" y="1" width="90" height="17" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+          <text x="489" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">跨城 22%</text>
+          <rect x="132" y="21" width="89" height="10" fill="#0ea5e9"/>
+          <rect x="221" y="21" width="65" height="10" fill="#8b5cf6"/>
+          <rect x="286" y="21" width="31" height="10" fill="#f59e0b"/>
+          <text x="323" y="30" font-size="9.5" fill="#475569">二-四 48% | 一/五 35% | 末 17%</text>
+        </g>
+        <g transform="translate(0,95)">
+          <text x="0" y="13" font-size="12.5" font-weight="700" fill="#0f172a">打卡出片</text>
+          <text x="0" y="30" font-size="10" fill="#64748b">收藏 668 | NSS +40.2%</text>
+          <rect x="132" y="2" width="205" height="14" rx="4" fill="#f1f5f9"/>
+          <rect x="132" y="2" width="92" height="14" rx="4" fill="#0f766e"/>
+          <text x="230" y="13" font-size="11" font-weight="700" fill="#0f172a">92篇 (18.4%)</text>
+          <rect x="444" y="1" width="90" height="17" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+          <text x="489" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">跨城 30%</text>
+          <rect x="132" y="21" width="62" height="10" fill="#0ea5e9"/>
+          <rect x="194" y="21" width="70" height="10" fill="#8b5cf6"/>
+          <rect x="264" y="21" width="53" height="10" fill="#f59e0b"/>
+          <text x="323" y="30" font-size="9.5" fill="#475569">二-四 34% | 一/五 38% | 末 28%</text>
+        </g>
+        <g transform="translate(0,150)">
+          <text x="0" y="13" font-size="12.5" font-weight="700" fill="#0f172a">亲子家庭</text>
+          <text x="0" y="30" font-size="10" fill="#64748b">收藏 1144 | NSS +43.0%</text>
+          <rect x="132" y="2" width="205" height="14" rx="4" fill="#f1f5f9"/>
+          <rect x="132" y="2" width="79" height="14" rx="4" fill="#0f766e"/>
+          <text x="217" y="13" font-size="11" font-weight="700" fill="#0f172a">79篇 (15.8%)</text>
+          <rect x="444" y="1" width="90" height="17" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+          <text x="489" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">跨城 41%</text>
+          <rect x="132" y="21" width="80" height="10" fill="#0ea5e9"/>
+          <rect x="212" y="21" width="66" height="10" fill="#8b5cf6"/>
+          <rect x="278" y="21" width="39" height="10" fill="#f59e0b"/>
+          <text x="323" y="30" font-size="9.5" fill="#475569">二-四 43% | 一/五 35% | 末 22%</text>
+        </g>
+        <g transform="translate(0,205)">
+          <text x="0" y="13" font-size="12.5" font-weight="700" fill="#0f172a">长辈同行</text>
+          <text x="0" y="30" font-size="10" fill="#64748b">收藏 364 | NSS +0.0%</text>
+          <rect x="132" y="2" width="205" height="14" rx="4" fill="#f1f5f9"/>
+          <rect x="132" y="2" width="6" height="14" rx="4" fill="#0f766e"/>
+          <text x="144" y="13" font-size="11" font-weight="700" fill="#0f172a">6篇 (1.2%)</text>
+          <rect x="444" y="1" width="90" height="17" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+          <text x="489" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">跨城 17%</text>
+          <rect x="132" y="21" width="92" height="10" fill="#0ea5e9"/>
+          <rect x="224" y="21" width="31" height="10" fill="#8b5cf6"/>
+          <rect x="255" y="21" width="62" height="10" fill="#f59e0b"/>
+          <text x="323" y="30" font-size="9.5" fill="#475569">二-四 50% | 一/五 17% | 末 33%</text>
+        </g>
+        <g transform="translate(0,260)">
+          <text x="0" y="13" font-size="12.5" font-weight="700" fill="#475569">泛大众类别</text>
+          <text x="0" y="30" font-size="10" fill="#64748b">收藏 713 | NSS +10.2%</text>
+          <rect x="132" y="2" width="205" height="14" rx="4" fill="#f1f5f9"/>
+          <rect x="132" y="2" width="205" height="14" rx="4" fill="#94a3b8"/>
+          <text x="343" y="13" font-size="11" font-weight="700" fill="#0f172a">205篇 (41.1%)</text>
+          <rect x="444" y="1" width="90" height="17" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+          <text x="489" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730a3">跨城 7%</text>
+          <rect x="132" y="21" width="80" height="10" fill="#0ea5e9"/>
+          <rect x="212" y="21" width="64" height="10" fill="#8b5cf6"/>
+          <rect x="276" y="21" width="41" height="10" fill="#f59e0b"/>
+          <text x="323" y="30" font-size="9.5" fill="#475569">二-四 43% | 一/五 35% | 末 22%</text>
+        </g>
+    </svg>
+    </div>
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">2. 游前决策动因与转化（拉力 / 阻滞 / 升级 / 咨询卡点）</div>
+        <div class="panel-tag">Pre-Visit 漏斗</div>
+      </div>
+      
+    <svg width="540" height="308" viewBox="0 0 540 308" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="13" font-size="10.5" fill="#64748b">1.入园拉力(青) | 2.劝退阻滞(红,含单人/抢券/顶门信息差) | 3.消费升级(蓝)</text>
+      
+        <g transform="translate(0,22)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#0d9488" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9488">拉力</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">1.1 IP情怀与独家项目</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#0d9488"/>
+          <text x="442" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">321篇 (64.3%)</text>
+        </g>
+        <g transform="translate(0,47)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#0d9488" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9488">拉力</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">1.2 社交出片/主题美食/仪式感</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="113" height="13" rx="3" fill="#0d9488"/>
+          <text x="375" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">202篇 (40.5%)</text>
+        </g>
+        <g transform="translate(0,72)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#0d9488" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9488">拉力</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">1.3 节庆限定活动与季节主题</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="71" height="13" rx="3" fill="#0d9488"/>
+          <text x="333" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">126篇 (25.3%)</text>
+        </g>
+        <g transform="translate(0,97)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#0d9488" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d9488">拉力</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">1.4 错峰低排队与高性价比</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="61" height="13" rx="3" fill="#0d9488"/>
+          <text x="323" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">109篇 (21.8%)</text>
+        </g>
+        <g transform="translate(0,122)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#dc2626" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">阻滞</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">2.1 规则/信息差(单人/抢券/顶门)</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="169" height="13" rx="3" fill="#dc2626"/>
+          <text x="431" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">301篇 (60.3%)</text>
+        </g>
+        <g transform="translate(0,147)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#dc2626" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">阻滞</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">2.2 价格敏感与餐饮设施刺客</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="84" height="13" rx="3" fill="#dc2626"/>
+          <text x="346" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">149篇 (29.9%)</text>
+        </g>
+        <g transform="translate(0,172)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#dc2626" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">阻滞</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">2.3 超长排队与体力透支</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="83" height="13" rx="3" fill="#dc2626"/>
+          <text x="345" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">148篇 (29.7%)</text>
+        </g>
+        <g transform="translate(0,197)">
+          <rect x="0" y="1" width="34" height="16" rx="4" fill="#2563eb" opacity="0.14"/>
+          <text x="17" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">升级</text>
+          <text x="41" y="12.5" font-size="11" font-weight="600" fill="#1e293b">3.1 优速通/酒店/行李/交通方案</text>
+          <rect x="256" y="2" width="180" height="13" rx="3" fill="#f1f5f9"/>
+          <rect x="256" y="2" width="128" height="13" rx="3" fill="#2563eb"/>
+          <text x="390" y="12.5" font-size="10.5" font-weight="700" fill="#0f172a">229篇 (45.9%)</text>
+        </g>
+      <text x="0" y="238" font-size="11.5" font-weight="700" fill="#9a3412">评论区行前决策咨询卡点 Top 4（共 2,592 条提问 / 近期确定出行 78 条）</text>
+      
+        <g transform="translate(0,248)">
+          <rect x="0" y="0" width="260" height="25" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="10" y="16.5" font-size="11" font-weight="600" fill="#9a3412">#1 择期人流与开园时间</text>
+          <text x="250" y="16.5" text-anchor="end" font-size="11" font-weight="700" fill="#c2410c">368问 (14.2%)</text>
+        </g>
+        <g transform="translate(268,248)">
+          <rect x="0" y="0" width="260" height="25" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="10" y="16.5" font-size="11" font-weight="600" fill="#9a3412">#2 快通/早享卡购买决策</text>
+          <text x="250" y="16.5" text-anchor="end" font-size="11" font-weight="700" fill="#c2410c">292问 (11.3%)</text>
+        </g>
+        <g transform="translate(0,280)">
+          <rect x="0" y="0" width="260" height="25" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="10" y="16.5" font-size="11" font-weight="600" fill="#9a3412">#3 整理券与App绑票规则</text>
+          <text x="250" y="16.5" text-anchor="end" font-size="11" font-weight="700" fill="#c2410c">237问 (9.1%)</text>
+        </g>
+        <g transform="translate(268,280)">
+          <rect x="0" y="0" width="260" height="25" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="10" y="16.5" font-size="11" font-weight="600" fill="#9a3412">#4 餐饮/自带食品与存包</text>
+          <text x="250" y="16.5" text-anchor="end" font-size="11" font-weight="700" fill="#c2410c">201问 (7.8%)</text>
+        </g>
+    </svg>
+    </div>
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">3. 园内体验与情绪落差（好中差分布 × 体验得分 × 原声痛点）</div>
+        <div class="panel-tag">In-Park 5维</div>
+      </div>
+      
+    <svg width="540" height="322" viewBox="0 0 540 322" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="4" width="9" height="9" rx="2" fill="#10b981"/><text x="12" y="12" font-size="9.5" font-weight="600" fill="#334155">好评</text>
+      <rect x="42" y="4" width="9" height="9" rx="2" fill="#cbd5e1"/><text x="54" y="12" font-size="9.5" font-weight="600" fill="#334155">中立</text>
+      <rect x="84" y="4" width="9" height="9" rx="2" fill="#ef4444"/><text x="96" y="12" font-size="9.5" font-weight="600" fill="#334155">差评</text>
+      <text x="152" y="12" font-size="9.2" font-weight="600" fill="#475569">上条=帖文预期 / 下条=评论实测</text>
+      <text x="364" y="12" font-size="9.2" font-weight="600" fill="#475569">得分(预期→实测) &amp; 原声</text>
+      <line x1="0" y1="20" x2="540" y2="20" stroke="#e2e8f0" stroke-width="1"/>
+      
+        <g transform="translate(0,28)">
+          <text x="0" y="13" font-size="11.2" font-weight="700" fill="#1e293b">1. 排队体验与预约效率</text>
+          <text x="0" y="27" font-size="9" fill="#64748b">帖 336 | 评 1182条</text>
+          <rect x="0" y="33" width="142" height="16" rx="4" fill="#ffe4e6" stroke="#fda4af"/>
+          <text x="71" y="44" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9f1239">179差评 · 1.1万赞共鸣</text>
+
+          <rect x="152" y="4" width="22" height="15" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="163" y="14.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">预期</text>
+          <rect x="178" y="4" width="95" height="15" fill="#10b981"/><text x="225.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">55%</text><rect x="273" y="4" width="34" height="15" fill="#cbd5e1"/><text x="290.0" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">20%</text><rect x="307" y="4" width="45" height="15" fill="#ef4444"/><text x="329.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">26%</text>
+          <rect x="178" y="4" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <rect x="152" y="27" width="22" height="15" rx="3" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="163" y="37.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#c2410c">实测</text>
+          <rect x="178" y="27" width="37" height="15" fill="#10b981"/><text x="196.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">21%</text><rect x="215" y="27" width="111" height="15" fill="#cbd5e1"/><text x="270.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">64%</text><rect x="326" y="27" width="26" height="15" fill="#ef4444"/><text x="339.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">15%</text>
+          <rect x="178" y="27" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <text x="364" y="16" font-size="11.5" font-weight="800" fill="#475569">71.7 <tspan fill="#94a3b8" font-weight="600">→</tspan> <tspan fill="#d97706">62.4</tspan></text>
+          <rect x="476" y="3" width="64" height="16" rx="4" fill="#ffedd5" stroke="#fed7aa"/>
+          <text x="508" y="14" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">↓9.2</text>
+
+          <rect x="364" y="26" width="85" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="406.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#065f46">赞:人少/不用排</text>
+          <rect x="453" y="26" width="87" height="18" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="496.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">槽:慢/太久</text>
+          <line x1="0" y1="55" x2="540" y2="55" stroke="#f1f5f9" stroke-width="1"/>
+        </g>
+        <g transform="translate(0,88)">
+          <text x="0" y="13" font-size="11.2" font-weight="700" fill="#1e293b">2. 热门项目与演艺体验</text>
+          <text x="0" y="27" font-size="9" fill="#64748b">帖 292 | 评 809条</text>
+          <rect x="0" y="33" width="142" height="16" rx="4" fill="#fff1f2" stroke="#fecdd3"/>
+          <text x="71" y="44" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9f1239">156差评 · 3,699赞共鸣</text>
+
+          <rect x="152" y="4" width="22" height="15" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="163" y="14.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">预期</text>
+          <rect x="178" y="4" width="108" height="15" fill="#10b981"/><text x="232.0" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">62%</text><rect x="286" y="4" width="23" height="15" fill="#cbd5e1"/><text x="297.5" y="14.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">13%</text><rect x="309" y="4" width="43" height="15" fill="#ef4444"/><text x="330.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">25%</text>
+          <rect x="178" y="4" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <rect x="152" y="27" width="22" height="15" rx="3" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="163" y="37.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#c2410c">实测</text>
+          <rect x="178" y="27" width="52" height="15" fill="#10b981"/><text x="204.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">30%</text><rect x="230" y="27" width="88" height="15" fill="#cbd5e1"/><text x="274.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">51%</text><rect x="318" y="27" width="34" height="15" fill="#ef4444"/><text x="335.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">19%</text>
+          <rect x="178" y="27" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <text x="364" y="16" font-size="11.5" font-weight="800" fill="#475569">75.1 <tspan fill="#94a3b8" font-weight="600">→</tspan> <tspan fill="#d97706">64.3</tspan></text>
+          <rect x="476" y="3" width="64" height="16" rx="4" fill="#ffedd5" stroke="#fed7aa"/>
+          <text x="508" y="14" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">↓10.8</text>
+
+          <rect x="364" y="26" width="85" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="406.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#065f46">赞:刺激/好玩</text>
+          <rect x="453" y="26" width="87" height="18" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="496.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">槽:晕/普通</text>
+          <line x1="0" y1="55" x2="540" y2="55" stroke="#f1f5f9" stroke-width="1"/>
+        </g>
+        <g transform="translate(0,148)">
+          <text x="0" y="13" font-size="11.2" font-weight="700" fill="#1e293b">3. 餐饮/纪念品服务与定价</text>
+          <text x="0" y="27" font-size="9" fill="#64748b">帖 279 | 评 612条</text>
+          <rect x="0" y="33" width="142" height="16" rx="4" fill="#ffe4e6" stroke="#fda4af"/>
+          <text x="71" y="44" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9f1239">108差评 · 10.5万赞共鸣</text>
+
+          <rect x="152" y="4" width="22" height="15" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="163" y="14.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">预期</text>
+          <rect x="178" y="4" width="113" height="15" fill="#10b981"/><text x="234.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">65%</text><rect x="291" y="4" width="24" height="15" fill="#cbd5e1"/><text x="303.0" y="14.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">14%</text><rect x="315" y="4" width="37" height="15" fill="#ef4444"/><text x="333.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">22%</text>
+          <rect x="178" y="4" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <rect x="152" y="27" width="22" height="15" rx="3" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="163" y="37.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#c2410c">实测</text>
+          <rect x="178" y="27" width="71" height="15" fill="#10b981"/><text x="213.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">41%</text><rect x="249" y="27" width="72" height="15" fill="#cbd5e1"/><text x="285.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">42%</text><rect x="321" y="27" width="31" height="15" fill="#ef4444"/><text x="336.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">18%</text>
+          <rect x="178" y="27" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <text x="364" y="16" font-size="11.5" font-weight="800" fill="#475569">77.3 <tspan fill="#94a3b8" font-weight="600">→</tspan> <tspan fill="#d97706">69.3</tspan></text>
+          <rect x="476" y="3" width="64" height="16" rx="4" fill="#ffedd5" stroke="#fed7aa"/>
+          <text x="508" y="14" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">↓8.1</text>
+
+          <rect x="364" y="26" width="85" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="406.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#065f46">赞:好吃/性价比</text>
+          <rect x="453" y="26" width="87" height="18" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="496.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">槽:难吃/不好吃</text>
+          <line x1="0" y1="55" x2="540" y2="55" stroke="#f1f5f9" stroke-width="1"/>
+        </g>
+        <g transform="translate(0,208)">
+          <text x="0" y="13" font-size="11.2" font-weight="700" fill="#1e293b">4. 游园路线规划</text>
+          <text x="0" y="27" font-size="9" fill="#64748b">帖 277 | 评 289条</text>
+          <rect x="0" y="33" width="142" height="16" rx="4" fill="#fff1f2" stroke="#fecdd3"/>
+          <text x="71" y="44" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9f1239">35差评 · 906赞共鸣</text>
+
+          <rect x="152" y="4" width="22" height="15" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="163" y="14.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">预期</text>
+          <rect x="178" y="4" width="103" height="15" fill="#10b981"/><text x="229.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">59%</text><rect x="281" y="4" width="38" height="15" fill="#cbd5e1"/><text x="300.0" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">22%</text><rect x="319" y="4" width="33" height="15" fill="#ef4444"/><text x="335.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">19%</text>
+          <rect x="178" y="4" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <rect x="152" y="27" width="22" height="15" rx="3" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="163" y="37.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#c2410c">实测</text>
+          <rect x="178" y="27" width="45" height="15" fill="#10b981"/><text x="200.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">26%</text><rect x="223" y="27" width="108" height="15" fill="#cbd5e1"/><text x="277.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">62%</text><rect x="331" y="27" width="21" height="15" fill="#ef4444"/><text x="341.5" y="37.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#ffffff">12%</text>
+          <rect x="178" y="27" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <text x="364" y="16" font-size="11.5" font-weight="800" fill="#475569">76.0 <tspan fill="#94a3b8" font-weight="600">→</tspan> <tspan fill="#d97706">65.5</tspan></text>
+          <rect x="476" y="3" width="64" height="16" rx="4" fill="#ffedd5" stroke="#fed7aa"/>
+          <text x="508" y="14" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">↓10.5</text>
+
+          <rect x="364" y="26" width="85" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="406.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#065f46">赞:顺/方便</text>
+          <rect x="453" y="26" width="87" height="18" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="496.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">槽:累/回头路</text>
+          <line x1="0" y1="55" x2="540" y2="55" stroke="#f1f5f9" stroke-width="1"/>
+        </g>
+        <g transform="translate(0,268)">
+          <text x="0" y="13" font-size="11.2" font-weight="700" fill="#1e293b">5. 天气与季节影响</text>
+          <text x="0" y="27" font-size="9" fill="#64748b">帖 179 | 评 501条</text>
+          <rect x="0" y="33" width="142" height="16" rx="4" fill="#fff1f2" stroke="#fecdd3"/>
+          <text x="71" y="44" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9f1239">108差评 · 1,040赞共鸣</text>
+
+          <rect x="152" y="4" width="22" height="15" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="163" y="14.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">预期</text>
+          <rect x="178" y="4" width="93" height="15" fill="#10b981"/><text x="224.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">54%</text><rect x="271" y="4" width="43" height="15" fill="#cbd5e1"/><text x="292.5" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">25%</text><rect x="314" y="4" width="38" height="15" fill="#ef4444"/><text x="333.0" y="14.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">22%</text>
+          <rect x="178" y="4" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <rect x="152" y="27" width="22" height="15" rx="3" fill="#fff7ed" stroke="#fed7aa"/>
+          <text x="163" y="37.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#c2410c">实测</text>
+          <rect x="178" y="27" width="32" height="15" fill="#10b981"/><text x="194.0" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">18%</text><rect x="210" y="27" width="105" height="15" fill="#cbd5e1"/><text x="262.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">60%</text><rect x="315" y="27" width="37" height="15" fill="#ef4444"/><text x="333.5" y="37.8" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">22%</text>
+          <rect x="178" y="27" width="174" height="15" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+
+          <text x="364" y="16" font-size="11.5" font-weight="800" fill="#475569">72.7 <tspan fill="#94a3b8" font-weight="600">→</tspan> <tspan fill="#dc2626">58.7</tspan></text>
+          <rect x="476" y="3" width="64" height="16" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+          <text x="508" y="14" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">↓14.0</text>
+
+          <rect x="364" y="26" width="85" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+          <text x="406.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#065f46">赞:晴天/室内</text>
+          <rect x="453" y="26" width="87" height="18" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="496.5" y="38" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">槽:下雨/冷</text>
+          
+        </g>
+    </svg>
+    </div>
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">4. 日期与天气（日历假期筛选 × HKO 未来7日天气融合）</div>
+        <div class="panel-tag">日历 + 天文台</div>
+      </div>
+      
+    <svg width="540" height="322" viewBox="0 0 540 322" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="13" font-size="11" font-weight="700" fill="#1e293b">4.1 日历假期筛选 (2026年11月热力)</text>
+      <text x="16" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">一</text><text x="50" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">二</text><text x="84" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">三</text><text x="118" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">四</text><text x="152" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">五</text><text x="186" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">六</text><text x="220" y="29" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">日</text>
+            <g transform="translate(206,35)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">1</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(1)</text>
+            </g>
+            <g transform="translate(2,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">2</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(1)</text>
+            </g>
+            <g transform="translate(36,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5b21b6">3</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#5b21b6"></text>
+            </g>
+            <g transform="translate(70,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">4</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(2)</text>
+            </g>
+            <g transform="translate(104,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5b21b6">5</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#5b21b6"></text>
+            </g>
+            <g transform="translate(138,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">6</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(1)</text>
+            </g>
+            <g transform="translate(172,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">7</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(5)</text>
+            </g>
+            <g transform="translate(206,57)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">8</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(2)</text>
+            </g>
+            <g transform="translate(2,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">9</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(5)</text>
+            </g>
+            <g transform="translate(36,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">10</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(1)</text>
+            </g>
+            <g transform="translate(70,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">11</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(2)</text>
+            </g>
+            <g transform="translate(104,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">12</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(4)</text>
+            </g>
+            <g transform="translate(138,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">13</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(4)</text>
+            </g>
+            <g transform="translate(172,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">14</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(1)</text>
+            </g>
+            <g transform="translate(206,79)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">15</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(4)</text>
+            </g>
+            <g transform="translate(2,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">16</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(2)</text>
+            </g>
+            <g transform="translate(36,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">17</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(1)</text>
+            </g>
+            <g transform="translate(70,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">18</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#4c1d95">(2)</text>
+            </g>
+            <g transform="translate(104,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#475569">19</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#475569"></text>
+            </g>
+            <g transform="translate(138,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">20</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(172,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">21</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(206,101)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">22</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(2,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">23</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(36,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">24</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(70,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">25</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(104,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,1.5"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">26</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#0369a1">预报</text>
+            </g>
+            <g transform="translate(138,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#475569">27</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#475569"></text>
+            </g>
+            <g transform="translate(172,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1e40af">28</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#1e40af"></text>
+            </g>
+            <g transform="translate(206,123)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1e40af">29</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#1e40af"></text>
+            </g>
+            <g transform="translate(2,145)">
+              <rect x="0" y="0" width="30" height="19" rx="3.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="15" y="9.2" text-anchor="middle" font-size="8.6" font-weight="700" fill="#475569">30</text>
+              <text x="15" y="16.8" text-anchor="middle" font-size="7" fill="#475569"></text>
+            </g>
+      <text x="0" y="180" font-size="10.2" font-weight="700" fill="#475569">全量历史日历类型分布（颜色区分）</text>
+      
+        <g transform="translate(0,192)">
+          <rect x="0" y="1.5" width="8" height="13" rx="2" fill="#dc2626"/>
+          <text x="14" y="12" font-size="10.5" font-weight="600" fill="#1e293b">公共节假日</text>
+        </g>
+        <g transform="translate(0,214)">
+          <rect x="0" y="1.5" width="8" height="13" rx="2" fill="#7c3aed"/>
+          <text x="14" y="12" font-size="10.5" font-weight="600" fill="#1e293b">秋假窗口(10下-11月)</text>
+        </g>
+        <g transform="translate(0,236)">
+          <rect x="0" y="1.5" width="8" height="13" rx="2" fill="#0d9488"/>
+          <text x="14" y="12" font-size="10.5" font-weight="600" fill="#1e293b">暑期假期</text>
+        </g>
+        <g transform="translate(0,258)">
+          <rect x="0" y="1.5" width="8" height="13" rx="2" fill="#d97706"/>
+          <text x="14" y="12" font-size="10.5" font-weight="600" fill="#1e293b">大陆调休补班日</text>
+        </g>
+        <g transform="translate(0,280)">
+          <rect x="0" y="1.5" width="8" height="13" rx="2" fill="#2563eb"/>
+          <text x="14" y="12" font-size="10.5" font-weight="600" fill="#1e293b">常规周末</text>
+        </g>
+        <g transform="translate(0,302)">
+          <rect x="0" y="1.5" width="8" height="13" rx="2" fill="#64748b"/>
+          <text x="14" y="12" font-size="10.5" font-weight="600" fill="#1e293b">常规工作日</text>
+        </g>
+      <line x1="246" y1="6" x2="246" y2="322" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="256" y="13" font-size="11" font-weight="700" fill="#1e293b">4.2 香港天文台(HKO) 未来7日天气</text>
+      <text x="256" y="27" font-size="9.5" font-weight="600" fill="#0369a1">状态: HKO接口离线·待联网拉取 | 仅显示未来7日</text>
+      
+        <g transform="translate(256,34)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/20 (周五)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+        <g transform="translate(256,75)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/21 (周六)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+        <g transform="translate(256,116)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/22 (周日)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+        <g transform="translate(256,157)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/23 (周一)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+        <g transform="translate(256,198)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/24 (周二)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+        <g transform="translate(256,239)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/25 (周三)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+        <g transform="translate(256,280)">
+          <rect x="0" y="0" width="282" height="35" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+          <text x="10" y="15" font-size="11" font-weight="700" fill="#0f172a">11/26 (周四)</text>
+          <text x="10" y="29" font-size="9.5" fill="#475569">联网实时获取 · HKO fnd API</text>
+          <text x="272" y="15" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369a1">待联网拉取</text>
+          <text x="272" y="29" text-anchor="end" font-size="9" font-weight="600" fill="#0284c7">室内/室外自动联动</text>
+        </g>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>
