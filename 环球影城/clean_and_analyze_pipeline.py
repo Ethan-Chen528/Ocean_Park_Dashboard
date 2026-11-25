@@ -30,8 +30,8 @@ from xml.sax.saxutils import escape as xml_escape
 # 1. 全局配置与路径
 # ==============================================================================
 
-BASE_DIR = "/Users/ethan/Desktop/HKUST/Fall term/2nd half/Project/海洋公园/爬虫"
-RAW_CSV_DIR = os.path.join(BASE_DIR, "MediaCrawler-main/data/xhs/csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+RAW_CSV_DIR = os.path.join(BASE_DIR, "data", "xhs", "csv")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
 
 INPUT_POST_FILES = [
