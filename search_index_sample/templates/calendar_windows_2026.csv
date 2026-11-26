@@ -1,0 +1,15 @@
+window_id,window_type,window_label,start_date,end_date,market_impact,notes
+super_dragonboat_2026,super_peak,港陆叠假超级峰值日,2026-06-19,2026-06-19,BOTH,2026年端午节港陆同步放假
+cn_dragonboat_2026,cn_holiday,大陆法定/调休节假日,2026-06-19,2026-06-21,CN,2026年端午节假期
+hk_hksar_2026,hk_public,香港公众假期(非大陆假期),2026-07-01,2026-07-01,HK,香港特别行政区成立纪念日
+summer_2026,school_break,暑期窗口(7-8月),2026-07-01,2026-08-31,BOTH,内地与香港中小学暑假重叠主旺季
+op_waterfest_2026,park_promo,海洋公园·夏水礼,2026-07-04,2026-08-24,BOTH,暑期水主题活动窗口
+cn_midautumn_work_2026,cn_workday,大陆调休补班日,2026-09-20,2026-09-20,CN,国庆/中秋前调休补班周末
+cn_midautumn_2026,cn_holiday,大陆法定/调休节假日,2026-09-25,2026-09-27,CN,2026年中秋假期
+hk_midautumn_2026,hk_public,香港公众假期(非大陆假期),2026-09-26,2026-09-26,HK,香港中秋节翌日公众假期
+super_national_2026,super_peak,港陆叠假超级峰值日,2026-10-01,2026-10-02,BOTH,国庆日港陆同步放假超级高峰
+cn_national_2026,cn_holiday,大陆法定/调休节假日,2026-10-01,2026-10-07,CN,2026年大陆国庆黄金周
+cn_national_work_2026,cn_workday,大陆调休补班日,2026-10-10,2026-10-10,CN,国庆节后周六调休补班
+op_halloween_2026,park_promo,海洋公园·哈啰喂全园祭,2026-10-09,2026-11-02,BOTH,万圣节核心拉新窗口
+hk_chungyeung_2026,hk_public,香港公众假期(非大陆假期),2026-10-19,2026-10-19,HK,香港重阳节公众假期(周一形成3日连休)
+autumn_break_2026,autumn_break,中小学秋假窗口(10月下旬-11月),2026-10-25,2026-11-20,CN,重点验证浙江/广东等局部秋假对搜索需求的抬升幅度
