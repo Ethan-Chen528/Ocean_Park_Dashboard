@@ -5,3 +5,9 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+m3_sentiment_pipeline/batches/
+m3_sentiment_pipeline/batches_v2/
+m3_sentiment_pipeline/all_records_input.jsonl
+m3_sentiment_pipeline/progress.json
+m3_sentiment_pipeline/*.bak.html
+
