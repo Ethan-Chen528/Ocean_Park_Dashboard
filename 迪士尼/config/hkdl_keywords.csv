@@ -1,0 +1,734 @@
+﻿module,field,label,keyword,label_order,match_mode
+1,primary_persona,暴走式游玩,顶门,1,contains
+1,primary_persona,暴走式游玩,頂門,1,contains
+1,primary_persona,暴走式游玩,早享,1,contains
+1,primary_persona,暴走式游玩,单人通道,1,contains
+1,primary_persona,暴走式游玩,單人通道,1,contains
+1,primary_persona,暴走式游玩,二刷,1,contains
+1,primary_persona,暴走式游玩,三刷,1,contains
+1,primary_persona,暴走式游玩,刷园,1,contains
+1,primary_persona,暴走式游玩,刷園,1,contains
+1,primary_persona,暴走式游玩,暴走,1,contains
+1,primary_persona,暴走式游玩,极限,1,contains
+1,primary_persona,暴走式游玩,極限,1,contains
+1,primary_persona,暴走式游玩,全刷,1,contains
+1,primary_persona,暴走式游玩,特种兵,1,contains
+1,primary_persona,暴走式游玩,特種兵,1,contains
+1,primary_persona,暴走式游玩,邪修,1,contains
+1,primary_persona,暴走式游玩,逆时针,1,contains
+1,primary_persona,暴走式游玩,逆時針,1,contains
+1,primary_persona,打卡出片,出片,2,contains
+1,primary_persona,打卡出片,机位,2,contains
+1,primary_persona,打卡出片,機位,2,contains
+1,primary_persona,打卡出片,拍照,2,contains
+1,primary_persona,打卡出片,打卡,2,contains
+1,primary_persona,打卡出片,闺蜜,2,contains
+1,primary_persona,打卡出片,閨蜜,2,contains
+1,primary_persona,打卡出片,情侣,2,contains
+1,primary_persona,打卡出片,情侶,2,contains
+1,primary_persona,打卡出片,穿搭,2,contains
+1,primary_persona,打卡出片,跟拍,2,contains
+1,primary_persona,打卡出片,旅拍,2,contains
+1,primary_persona,打卡出片,写真,2,contains
+1,primary_persona,打卡出片,寫真,2,contains
+1,primary_persona,亲子家庭,带娃,3,contains
+1,primary_persona,亲子家庭,帶娃,3,contains
+1,primary_persona,亲子家庭,带宝宝,3,contains
+1,primary_persona,亲子家庭,亲子,3,contains
+1,primary_persona,亲子家庭,親子,3,contains
+1,primary_persona,亲子家庭,推车,3,contains
+1,primary_persona,亲子家庭,童车,3,contains
+1,primary_persona,亲子家庭,嬰兒車,3,contains
+1,primary_persona,亲子家庭,婴儿车,3,contains
+1,primary_persona,亲子家庭,小朋友,3,contains
+1,primary_persona,亲子家庭,身高限制,3,contains
+1,primary_persona,亲子家庭,带孩子,3,contains
+1,primary_persona,亲子家庭,帶小孩,3,contains
+1,primary_persona,亲子家庭,遛娃,3,contains
+1,primary_persona,长辈同行,带爸妈,4,contains
+1,primary_persona,长辈同行,带妈妈,4,contains
+1,primary_persona,长辈同行,带爸爸,4,contains
+1,primary_persona,长辈同行,帶爸媽,4,contains
+1,primary_persona,长辈同行,帶媽媽,4,contains
+1,primary_persona,长辈同行,帶爸爸,4,contains
+1,primary_persona,长辈同行,长辈,4,contains
+1,primary_persona,长辈同行,長輩,4,contains
+1,primary_persona,长辈同行,老人家,4,contains
+1,primary_persona,长辈同行,老人,4,contains
+1,primary_persona,长辈同行,轮椅,4,contains
+1,primary_persona,长辈同行,輪椅,4,contains
+1,primary_persona,长辈同行,父母同行,4,contains
+1,primary_persona,泛大众类别,,5,fallback
+1,is_cross_border,跨城/跨境线索,高铁,1,contains
+1,is_cross_border,跨城/跨境线索,高鐵,1,contains
+1,is_cross_border,跨城/跨境线索,航班,1,contains
+1,is_cross_border,跨城/跨境线索,飞机,1,contains
+1,is_cross_border,跨城/跨境线索,飛機,1,contains
+1,is_cross_border,跨城/跨境线索,机场,1,contains
+1,is_cross_border,跨城/跨境线索,機場,1,contains
+1,is_cross_border,跨城/跨境线索,签证,1,contains
+1,is_cross_border,跨城/跨境线索,簽證,1,contains
+1,is_cross_border,跨城/跨境线索,通行证,1,contains
+1,is_cross_border,跨城/跨境线索,通行證,1,contains
+1,is_cross_border,跨城/跨境线索,过关,1,contains
+1,is_cross_border,跨城/跨境线索,過關,1,contains
+1,is_cross_border,跨城/跨境线索,过境,1,contains
+1,is_cross_border,跨城/跨境线索,口岸,1,contains
+1,is_cross_border,跨城/跨境线索,酒店,1,contains
+1,is_cross_border,跨城/跨境线索,住宿,1,contains
+1,is_cross_border,跨城/跨境线索,住一晚,1,contains
+1,is_cross_border,跨城/跨境线索,行李寄存,1,contains
+1,is_cross_border,跨城/跨境线索,自由行,1,contains
+1,is_cross_border,跨城/跨境线索,跨境,1,contains
+1,is_cross_border,跨城/跨境线索,跨城,1,contains
+1,is_cross_border,跨城/跨境线索,从深圳,1,contains
+1,is_cross_border,跨城/跨境线索,廣深港,1,contains
+1,is_cross_border,跨城/跨境线索,深圳湾,1,contains
+1,is_cross_border,跨城/跨境线索,深圳灣,1,contains
+1,is_cross_border,跨城/跨境线索,西九龙,1,contains
+1,is_cross_border,跨城/跨境线索,西九龍,1,contains
+1,is_cross_border,跨城/跨境线索,福田,1,contains
+1,is_cross_border,跨城/跨境线索,罗湖,1,contains
+1,is_cross_border,跨城/跨境线索,羅湖,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,冰雪奇缘,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,冰雪奇緣,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,魔雪奇缘,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,魔雪奇緣,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,魔雪奇緣世界,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,灰熊山,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,迷离庄园,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,迷離莊園,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,小小世界,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,米奇幻想曲,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,铁甲奇侠,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,鐵甲奇俠,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,森林河流之旅,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,星际极速穿梭,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,星際極速穿梭,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,狮子王,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,獅子王,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,蚁侠,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,反斗奇兵,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,维尼,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,維尼,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,玲娜贝儿,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,玲娜貝兒,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,达菲,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,達菲,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,星黛露,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,城堡,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,烟花,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,煙花,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,巡游,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,巡遊,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,花车,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,花車,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,童年,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,梦想,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,夢想,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,米奇,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,米妮,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,公主,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,IP,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,ip,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,漫威,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,奇妙,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,梦幻,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,夢幻,1,contains
+2,previsit_pull_drivers,1.1 IP情怀与独家项目,史迪仔,1,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,出片,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,机位,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,機位,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,拍照,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,打卡,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,闺蜜,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,閨蜜,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,情侣,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,情侶,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,穿搭,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,跟拍,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,旅拍,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,写真,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,寫真,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,仪式感,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,儀式感,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,生日,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,美食,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,主题餐,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,主題餐,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,烟花,2,contains
+2,previsit_pull_drivers,1.2 社交出片、主题美食与仪式感,煙花,2,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,限定,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,万圣,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,萬聖,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,圣诞,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,聖誕,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,新春,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,节庆,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,節慶,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,节日,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,節日,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,周年,3,contains
+2,previsit_pull_drivers,1.3 节庆限定活动与季节主题,季节主题,3,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,错峰,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,錯峰,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,人少,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,不用排,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,不用等,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,性价比,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,性價比,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,省钱,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,省錢,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,划算,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,薅羊毛,4,contains
+2,previsit_pull_drivers,1.4 错峰低排队与高性价比刷园,免排,4,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),规则,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),規則,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),预约,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),預約,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),抢券,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),搶券,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),抢票,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),搶票,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),绑票,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),綁票,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),顶门,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),頂門,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),单人通道,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),單人通道,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),入园须知,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),早享,5,contains
+2,previsit_frictions,2.1 规则复杂、入园信息差(含单人/抢券/顶门),入場規則,5,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,太贵,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,太貴,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,好贵,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,好貴,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,很贵,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,很貴,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,刺客,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,不值,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,抢钱,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,搶錢,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,贵到,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,貴到,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,价格贵,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,性价比低,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,溢价,6,contains
+2,previsit_frictions,2.2 价格敏感与餐饮/设施“刺客”落差,溢價,6,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排很久,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排太久,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排队久,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排隊耐,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排长队,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排長隊,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,人挤人,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,人擠人,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排爆,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排疯,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排瘋,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,累瘫,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,累癱,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,腿废,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,腿廢,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,走断,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排一个小时,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排兩個小時,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排两小时,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,排到,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,超长排队,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,太累,7,contains
+2,previsit_frictions,2.3 超长排队与体力透支,筋疲力尽,7,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,快通,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,快证,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,快證,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,尊享,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,优速通,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,優速通,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,早享,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,酒店,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,寄存,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,停车,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,停車,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,打车,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,打車,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,的士,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,地铁,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,地鐵,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,港铁,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,港鐵,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,接驳,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,接駁,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,巴士,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,高铁,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,高鐵,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,班车,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,班車,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,包车,8,contains
+2,previsit_upgrades,3.1 购买优速通/官方酒店/行李寄存/交通方案,包車,8,contains
+2,consultation_topic,择期人流与开园时间确认,人流,1,contains
+2,consultation_topic,择期人流与开园时间确认,人多,1,contains
+2,consultation_topic,择期人流与开园时间确认,人少,1,contains
+2,consultation_topic,择期人流与开园时间确认,周末,1,contains
+2,consultation_topic,择期人流与开园时间确认,週末,1,contains
+2,consultation_topic,择期人流与开园时间确认,工作日,1,contains
+2,consultation_topic,择期人流与开园时间确认,开园,1,contains
+2,consultation_topic,择期人流与开园时间确认,開園,1,contains
+2,consultation_topic,择期人流与开园时间确认,开门,1,contains
+2,consultation_topic,择期人流与开园时间确认,開門,1,contains
+2,consultation_topic,择期人流与开园时间确认,闭园,1,contains
+2,consultation_topic,择期人流与开园时间确认,閉園,1,contains
+2,consultation_topic,择期人流与开园时间确认,几点入园,1,contains
+2,consultation_topic,择期人流与开园时间确认,几点开,1,contains
+2,consultation_topic,择期人流与开园时间确认,幾點開,1,contains
+2,consultation_topic,择期人流与开园时间确认,排多久,1,contains
+2,consultation_topic,择期人流与开园时间确认,排几耐,1,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,快通,2,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,快证,2,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,快證,2,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,尊享,2,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,早享,2,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,优速通,2,contains
+2,consultation_topic,快证/尊享卡/早享卡购买决策,迪士尼尊享卡,2,contains
+2,consultation_topic,预约抢票与App绑票规则,绑定,3,contains
+2,consultation_topic,预约抢票与App绑票规则,綁定,3,contains
+2,consultation_topic,预约抢票与App绑票规则,绑票,3,contains
+2,consultation_topic,预约抢票与App绑票规则,綁票,3,contains
+2,consultation_topic,预约抢票与App绑票规则,预约,3,contains
+2,consultation_topic,预约抢票与App绑票规则,預約,3,contains
+2,consultation_topic,预约抢票与App绑票规则,抢票,3,contains
+2,consultation_topic,预约抢票与App绑票规则,搶票,3,contains
+2,consultation_topic,预约抢票与App绑票规则,抢券,3,contains
+2,consultation_topic,预约抢票与App绑票规则,搶券,3,contains
+2,consultation_topic,预约抢票与App绑票规则,app,3,contains
+2,consultation_topic,预约抢票与App绑票规则,App,3,contains
+2,consultation_topic,预约抢票与App绑票规则,APP,3,contains
+2,consultation_topic,预约抢票与App绑票规则,二维码,3,contains
+2,consultation_topic,预约抢票与App绑票规则,二維碼,3,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,餐,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,食物,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,食品,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,零食,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,带水,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,帶水,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,存包,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,餐厅,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,餐廳,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,安检,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,安檢,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,吃饭,4,contains
+2,consultation_topic,餐饮推荐、自带食品与存包安检,吃飯,4,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,天气,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,天氣,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,穿什么,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,穿什麼,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,下雨,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,落雨,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,冷,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,热,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,熱,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,温度,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,溫度,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,台风,5,contains
+2,consultation_topic,天气穿搭与降雨/大风开闭影响,颱風,5,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,门票,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,門票,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,年卡,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,年票,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,折扣,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,优惠,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,優惠,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,退票,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,改期,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,改签,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,改簽,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,学生票,6,contains
+2,consultation_topic,门票渠道、年卡折扣与退改,學生票,6,contains
+2,consultation_topic,单人通道与刷园路线规划,单人,7,contains
+2,consultation_topic,单人通道与刷园路线规划,單人,7,contains
+2,consultation_topic,单人通道与刷园路线规划,路线,7,contains
+2,consultation_topic,单人通道与刷园路线规划,路線,7,contains
+2,consultation_topic,单人通道与刷园路线规划,顺序,7,contains
+2,consultation_topic,单人通道与刷园路线规划,順序,7,contains
+2,consultation_topic,单人通道与刷园路线规划,怎么玩,7,contains
+2,consultation_topic,单人通道与刷园路线规划,怎麼玩,7,contains
+2,consultation_topic,单人通道与刷园路线规划,攻略,7,contains
+2,consultation_topic,单人通道与刷园路线规划,先玩,7,contains
+2,consultation_topic,单人通道与刷园路线规划,刷园,7,contains
+2,consultation_topic,单人通道与刷园路线规划,刷園,7,contains
+2,consultation_topic,周边酒店与交通接驳方案,酒店,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,住宿,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,交通,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,接驳,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,接駁,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,地铁,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,地鐵,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,港铁,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,港鐵,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,高铁,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,高鐵,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,打车,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,打車,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,机场,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,機場,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,巴士,8,contains
+2,consultation_topic,周边酒店与交通接驳方案,的士,8,contains
+2,consultation_topic,其他泛问,,9,fallback
+2,question_signal,提问线索,[?？]|请问|請問|想问|想問|求问|求問|求教|求推荐|求推薦|求攻略|怎么|怎麼|如何|几[点月号天岁多]|幾[點月號多耐]|多少钱|多少錢|哪[里裡个個]|能不能|可不可以|有冇|點樣|點去|係咪|会不会|會唔會|[吗嗎](?:[\s呀啊呢哦～~!！。，]|$),1,regex
+3,inpark_aspects,1. 排队体验与预约效率,排队,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,排隊,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,队伍,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,隊伍,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,人多,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,人少,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,擁擠,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,拥挤,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,等候,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,等位,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,预约,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,預約,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,快通,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,快证,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,快證,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,尊享,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,早享,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,安检,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,安檢,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,不用排,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,免排,1,contains
+3,inpark_aspects,1. 排队体验与预约效率,唔使排,1,contains
+3,inpark_aspects,2. 热门项目与演艺体验,项目,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,項目,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,演出,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,演艺,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,演藝,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,表演,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,游乐设施,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,遊樂設施,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,过山车,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,過山車,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,见面会,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,見面會,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,劇場,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,剧场,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,冰雪奇缘,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,冰雪奇緣,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,魔雪奇缘,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,魔雪奇緣,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,魔雪奇緣世界,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,灰熊山,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,迷离庄园,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,迷離莊園,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,小小世界,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,米奇幻想曲,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,铁甲奇侠,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,鐵甲奇俠,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,森林河流之旅,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,星际极速穿梭,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,星際極速穿梭,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,狮子王,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,獅子王,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,蚁侠,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,反斗奇兵,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,维尼,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,維尼,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,玲娜贝儿,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,玲娜貝兒,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,达菲,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,達菲,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,星黛露,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,城堡,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,烟花,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,煙花,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,巡游,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,巡遊,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,花车,2,contains
+3,inpark_aspects,2. 热门项目与演艺体验,花車,2,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,餐厅,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,餐廳,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,餐饮,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,餐飲,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,小吃,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,爆米花,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,雪糕,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,冰淇淋,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,食物,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,套餐,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,餐券,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,餐卡,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,午餐,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,晚餐,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,饮料,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,飲品,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,纪念品,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,紀念品,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,周边,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,商品,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,商店,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,购物,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,購物,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,商城,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,玩偶,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,公仔,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,美食,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,鸡腿,3,contains
+3,inpark_aspects,3. 餐饮/纪念品服务与定价,雞腿,3,contains
+3,inpark_aspects,4. 游园路线规划,路线,4,contains
+3,inpark_aspects,4. 游园路线规划,路線,4,contains
+3,inpark_aspects,4. 游园路线规划,路线图,4,contains
+3,inpark_aspects,4. 游园路线规划,動線,4,contains
+3,inpark_aspects,4. 游园路线规划,动线,4,contains
+3,inpark_aspects,4. 游园路线规划,攻略,4,contains
+3,inpark_aspects,4. 游园路线规划,顺序,4,contains
+3,inpark_aspects,4. 游园路线规划,順序,4,contains
+3,inpark_aspects,4. 游园路线规划,路程,4,contains
+3,inpark_aspects,4. 游园路线规划,导航,4,contains
+3,inpark_aspects,4. 游园路线规划,導航,4,contains
+3,inpark_aspects,4. 游园路线规划,地图,4,contains
+3,inpark_aspects,4. 游园路线规划,地圖,4,contains
+3,inpark_aspects,4. 游园路线规划,走路,4,contains
+3,inpark_aspects,4. 游园路线规划,逆时针,4,contains
+3,inpark_aspects,4. 游园路线规划,逆時針,4,contains
+3,inpark_aspects,4. 游园路线规划,回头路,4,contains
+3,inpark_aspects,4. 游园路线规划,回頭路,4,contains
+3,inpark_aspects,4. 游园路线规划,一日游,4,contains
+3,inpark_aspects,4. 游园路线规划,一日遊,4,contains
+3,inpark_aspects,4. 游园路线规划,暴走,4,contains
+3,inpark_aspects,5. 天气与季节影响,天气,5,contains
+3,inpark_aspects,5. 天气与季节影响,天氣,5,contains
+3,inpark_aspects,5. 天气与季节影响,下雨,5,contains
+3,inpark_aspects,5. 天气与季节影响,落雨,5,contains
+3,inpark_aspects,5. 天气与季节影响,雨天,5,contains
+3,inpark_aspects,5. 天气与季节影响,暴雨,5,contains
+3,inpark_aspects,5. 天气与季节影响,台风,5,contains
+3,inpark_aspects,5. 天气与季节影响,颱風,5,contains
+3,inpark_aspects,5. 天气与季节影响,打风,5,contains
+3,inpark_aspects,5. 天气与季节影响,打風,5,contains
+3,inpark_aspects,5. 天气与季节影响,夏天,5,contains
+3,inpark_aspects,5. 天气与季节影响,夏季,5,contains
+3,inpark_aspects,5. 天气与季节影响,冬天,5,contains
+3,inpark_aspects,5. 天气与季节影响,冬季,5,contains
+3,inpark_aspects,5. 天气与季节影响,炎热,5,contains
+3,inpark_aspects,5. 天气与季节影响,酷热,5,contains
+3,inpark_aspects,5. 天气与季节影响,酷熱,5,contains
+3,inpark_aspects,5. 天气与季节影响,好热,5,contains
+3,inpark_aspects,5. 天气与季节影响,好熱,5,contains
+3,inpark_aspects,5. 天气与季节影响,暴晒,5,contains
+3,inpark_aspects,5. 天气与季节影响,暴曬,5,contains
+3,inpark_aspects,5. 天气与季节影响,降温,5,contains
+3,inpark_aspects,5. 天气与季节影响,降溫,5,contains
+3,inpark_aspects,5. 天气与季节影响,高温,5,contains
+3,inpark_aspects,5. 天气与季节影响,高溫,5,contains
+3,inpark_aspects,5. 天气与季节影响,晴天,5,contains
+3,inpark_aspects,5. 天气与季节影响,阴天,5,contains
+3,inpark_aspects,5. 天气与季节影响,陰天,5,contains
+3,inpark_aspects,5. 天气与季节影响,冷,5,contains
+3,inpark_aspects,5. 天气与季节影响,天热,5,contains
+3,inpark_aspects,5. 天气与季节影响,天熱,5,contains
+3,inpark_aspects,5. 天气与季节影响,中暑,5,contains
+3,inpark_aspects,5. 天气与季节影响,防晒,5,contains
+3,inpark_aspects,5. 天气与季节影响,防曬,5,contains
+3,inpark_aspects,5. 天气与季节影响,闷热,5,contains
+3,inpark_aspects,5. 天气与季节影响,悶熱,5,contains
+3,attractions,冰雪奇缘,冰雪奇缘,1,contains
+3,attractions,冰雪奇緣,冰雪奇緣,2,contains
+3,attractions,魔雪奇缘,魔雪奇缘,3,contains
+3,attractions,魔雪奇緣,魔雪奇緣,4,contains
+3,attractions,魔雪奇緣世界,魔雪奇緣世界,5,contains
+3,attractions,灰熊山,灰熊山,6,contains
+3,attractions,迷离庄园,迷离庄园,7,contains
+3,attractions,迷離莊園,迷離莊園,8,contains
+3,attractions,小小世界,小小世界,9,contains
+3,attractions,米奇幻想曲,米奇幻想曲,10,contains
+3,attractions,铁甲奇侠,铁甲奇侠,11,contains
+3,attractions,鐵甲奇俠,鐵甲奇俠,12,contains
+3,attractions,森林河流之旅,森林河流之旅,13,contains
+3,attractions,星际极速穿梭,星际极速穿梭,14,contains
+3,attractions,星際極速穿梭,星際極速穿梭,15,contains
+3,attractions,狮子王,狮子王,16,contains
+3,attractions,獅子王,獅子王,17,contains
+3,attractions,蚁侠,蚁侠,18,contains
+3,attractions,反斗奇兵,反斗奇兵,19,contains
+3,attractions,维尼,维尼,20,contains
+3,attractions,維尼,維尼,21,contains
+3,attractions,玲娜贝儿,玲娜贝儿,22,contains
+3,attractions,玲娜貝兒,玲娜貝兒,23,contains
+3,attractions,达菲,达菲,24,contains
+3,attractions,達菲,達菲,25,contains
+3,attractions,星黛露,星黛露,26,contains
+3,attractions,城堡,城堡,27,contains
+3,attractions,烟花,烟花,28,contains
+3,attractions,煙花,煙花,29,contains
+3,attractions,巡游,巡游,30,contains
+3,attractions,巡遊,巡遊,31,contains
+3,attractions,花车,花车,32,contains
+3,attractions,花車,花車,33,contains
+3,sentiment,正面,不用排,1,contains
+3,sentiment,正面,不用等,1,contains
+3,sentiment,正面,唔使排,1,contains
+3,sentiment,正面,人少,1,contains
+3,sentiment,正面,好玩,1,contains
+3,sentiment,正面,刺激,1,contains
+3,sentiment,正面,震撼,1,contains
+3,sentiment,正面,好看,1,contains
+3,sentiment,正面,漂亮,1,contains
+3,sentiment,正面,美丽,1,contains
+3,sentiment,正面,美麗,1,contains
+3,sentiment,正面,出片,1,contains
+3,sentiment,正面,惊艳,1,contains
+3,sentiment,正面,驚艷,1,contains
+3,sentiment,正面,梦幻,1,contains
+3,sentiment,正面,夢幻,1,contains
+3,sentiment,正面,精彩,1,contains
+3,sentiment,正面,好吃,1,contains
+3,sentiment,正面,好食,1,contains
+3,sentiment,正面,美味,1,contains
+3,sentiment,正面,划算,1,contains
+3,sentiment,正面,方便,1,contains
+3,sentiment,正面,顺畅,1,contains
+3,sentiment,正面,順暢,1,contains
+3,sentiment,正面,顺利,1,contains
+3,sentiment,正面,順利,1,contains
+3,sentiment,正面,值得,1,contains
+3,sentiment,正面,推荐,1,contains
+3,sentiment,正面,推薦,1,contains
+3,sentiment,正面,开心,1,contains
+3,sentiment,正面,開心,1,contains
+3,sentiment,正面,快乐,1,contains
+3,sentiment,正面,快樂,1,contains
+3,sentiment,正面,幸福,1,contains
+3,sentiment,正面,喜欢,1,contains
+3,sentiment,正面,喜歡,1,contains
+3,sentiment,正面,治愈,1,contains
+3,sentiment,正面,治癒,1,contains
+3,sentiment,正面,贴心,1,contains
+3,sentiment,正面,貼心,1,contains
+3,sentiment,正面,满意,1,contains
+3,sentiment,正面,滿意,1,contains
+3,sentiment,正面,好正,1,contains
+3,sentiment,正面,好靚,1,contains
+3,sentiment,正面,舒服,1,contains
+3,sentiment,正面,凉快,1,contains
+3,sentiment,正面,涼快,1,contains
+3,sentiment,正面,晴天,1,contains
+3,sentiment,正面,浪漫,1,contains
+3,sentiment,正面,感动,1,contains
+3,sentiment,正面,感動,1,contains
+3,sentiment,正面,可爱,1,contains
+3,sentiment,正面,可愛,1,contains
+3,sentiment,正面,轻松,1,contains
+3,sentiment,正面,輕鬆,1,contains
+3,sentiment,正面,愉快,1,contains
+3,sentiment,正面,惊喜,1,contains
+3,sentiment,正面,驚喜,1,contains
+3,sentiment,正面,宝藏,1,contains
+3,sentiment,正面,省心,1,contains
+3,sentiment,正面,好赞,1,contains
+3,sentiment,正面,超棒,1,contains
+3,sentiment,正面,圆梦,1,contains
+3,sentiment,正面,圓夢,1,contains
+3,sentiment,正面,绝美,1,contains
+3,sentiment,正面,絕美,1,contains
+3,sentiment,负面,排太久,2,contains
+3,sentiment,负面,排很久,2,contains
+3,sentiment,负面,太久,2,contains
+3,sentiment,负面,人多,2,contains
+3,sentiment,负面,拥挤,2,contains
+3,sentiment,负面,擁擠,2,contains
+3,sentiment,负面,人挤人,2,contains
+3,sentiment,负面,人擠人,2,contains
+3,sentiment,负面,太贵,2,contains
+3,sentiment,负面,太貴,2,contains
+3,sentiment,负面,好贵,2,contains
+3,sentiment,负面,好貴,2,contains
+3,sentiment,负面,刺客,2,contains
+3,sentiment,负面,难吃,2,contains
+3,sentiment,负面,難吃,2,contains
+3,sentiment,负面,不好吃,2,contains
+3,sentiment,负面,难玩,2,contains
+3,sentiment,负面,无聊,2,contains
+3,sentiment,负面,無聊,2,contains
+3,sentiment,负面,失望,2,contains
+3,sentiment,负面,失落,2,contains
+3,sentiment,负面,踩雷,2,contains
+3,sentiment,负面,后悔,2,contains
+3,sentiment,负面,後悔,2,contains
+3,sentiment,负面,太累,2,contains
+3,sentiment,负面,好累,2,contains
+3,sentiment,负面,累瘫,2,contains
+3,sentiment,负面,累癱,2,contains
+3,sentiment,负面,崩溃,2,contains
+3,sentiment,负面,崩潰,2,contains
+3,sentiment,负面,回头路,2,contains
+3,sentiment,负面,回頭路,2,contains
+3,sentiment,负面,绕路,2,contains
+3,sentiment,负面,繞路,2,contains
+3,sentiment,负面,太晒,2,contains
+3,sentiment,负面,太曬,2,contains
+3,sentiment,负面,闷热,2,contains
+3,sentiment,负面,悶熱,2,contains
+3,sentiment,负面,好热,2,contains
+3,sentiment,负面,好熱,2,contains
+3,sentiment,负面,冷死,2,contains
+3,sentiment,负面,暴雨,2,contains
+3,sentiment,负面,停运,2,contains
+3,sentiment,负面,停運,2,contains
+3,sentiment,负面,取消,2,contains
+3,sentiment,负面,不值,2,contains
+3,sentiment,负面,麻烦,2,contains
+3,sentiment,负面,麻煩,2,contains
+3,sentiment,负面,难受,2,contains
+3,sentiment,负面,難受,2,contains
+3,sentiment,负面,浪费,2,contains
+3,sentiment,负面,浪費,2,contains
+3,sentiment,负面,糟糕,2,contains
+3,sentiment,负面,吐槽,2,contains
+3,sentiment,负面,排爆,2,contains
+3,sentiment,负面,避雷,2,contains
+3,sentiment,负面,坑人,2,contains
+3,sentiment,负面,不推荐,2,contains
+3,sentiment,负面,不推薦,2,contains
+3,sentiment,负面,不好玩,2,contains
+3,sentiment,负面,不方便,2,contains
+3,sentiment,负面,不开心,2,contains
+3,sentiment,负面,不開心,2,contains
+3,sentiment,负面,不好看,2,contains
+3,sentiment,负面,不值得,2,contains
+3,sentiment,负面,一般般,2,contains
+4,weather_exposure,有天气线索,天气,1,contains
+4,weather_exposure,有天气线索,天氣,1,contains
+4,weather_exposure,有天气线索,下雨,1,contains
+4,weather_exposure,有天气线索,落雨,1,contains
+4,weather_exposure,有天气线索,雨天,1,contains
+4,weather_exposure,有天气线索,暴雨,1,contains
+4,weather_exposure,有天气线索,台风,1,contains
+4,weather_exposure,有天气线索,颱風,1,contains
+4,weather_exposure,有天气线索,打风,1,contains
+4,weather_exposure,有天气线索,打風,1,contains
+4,weather_exposure,有天气线索,夏天,1,contains
+4,weather_exposure,有天气线索,夏季,1,contains
+4,weather_exposure,有天气线索,冬天,1,contains
+4,weather_exposure,有天气线索,冬季,1,contains
+4,weather_exposure,有天气线索,炎热,1,contains
+4,weather_exposure,有天气线索,酷热,1,contains
+4,weather_exposure,有天气线索,酷熱,1,contains
+4,weather_exposure,有天气线索,好热,1,contains
+4,weather_exposure,有天气线索,好熱,1,contains
+4,weather_exposure,有天气线索,暴晒,1,contains
+4,weather_exposure,有天气线索,暴曬,1,contains
+4,weather_exposure,有天气线索,降温,1,contains
+4,weather_exposure,有天气线索,降溫,1,contains
+4,weather_exposure,有天气线索,高温,1,contains
+4,weather_exposure,有天气线索,高溫,1,contains
+4,weather_exposure,有天气线索,晴天,1,contains
+4,weather_exposure,有天气线索,阴天,1,contains
+4,weather_exposure,有天气线索,陰天,1,contains
+4,weather_exposure,有天气线索,冷,1,contains
+4,weather_exposure,有天气线索,天热,1,contains
+4,weather_exposure,有天气线索,天熱,1,contains
+4,weather_exposure,有天气线索,中暑,1,contains
+4,weather_exposure,有天气线索,防晒,1,contains
+4,weather_exposure,有天气线索,防曬,1,contains
+4,weather_exposure,有天气线索,闷热,1,contains
+4,weather_exposure,有天气线索,悶熱,1,contains
+4,dated_intent,日期线索,"(?:明天|后天|後天|下周[一二三四五六日天末]?|下週[一二三四五六日天末]?|这周末|這週末|下个月|下個月|\d{1,2}月\d{1,2}[日号號]|\d{1,2}[./-]\d{1,2}[号號日]?|\d{1,2}[号號])",1,regex
+4,dated_intent,计划出行线索,打算|准备|準備|计划|計劃|要[去来來入玩]|想[去来來入玩]|会去|會去|出[发發行]|入[园園場]|[去到玩]|订了|訂了|已[买買訂订],2,regex
