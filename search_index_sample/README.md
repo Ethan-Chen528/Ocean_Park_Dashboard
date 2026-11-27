@@ -18,6 +18,7 @@
 | `templates/calendar_windows_2026.csv` | 对齐主看板 M4 的双轨日历窗口配置（含端午、暑期、中秋、国庆、调休补班、重阳、哈啰喂，及 2026 分波次核验秋假窗 `9/11–12/22`） |
 | `templates/autumn_break_2026_details.csv` | 截至 2026-11-27 核验的全国 20 省市（含香港）中小学秋假明细表（214 行，含 175 条精确日期记录与大湾区 9+2 城市核查） |
 | `data/baidu_index_raw_20261126.json` | 原始实测归档 JSON（供复核审计） |
+| `data/autumn-break-2026.xlsx` | 2026 年中小学秋假核查原始底稿归档（含原文链接与格式，供审计查阅） |
 | `scripts/build_search_index_sample.py` | 一键聚合重算并自动同步主看板 `ocean_park_dashboard_sample_V1.html` |
 
 ---
