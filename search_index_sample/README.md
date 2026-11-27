@@ -15,7 +15,8 @@
 | `templates/search_index_daily.csv` | 720 行（180 天 × 四园）实测百度整体/移动/PC + 门票/攻略意图词 + 四园真实小红书日发帖与咨询数 |
 | `templates/search_index_region.csv` | 四园 34 省市（含香港/澳门/台湾）实测百度地域分值（max=1000）与相对占比 |
 | `templates/search_index_profile.csv` | 四园实测年龄段（0-19 / 20-29 / 30-39 / 40-49 / 50+）与性别占比、全网基准占比及 TGI |
-| `templates/calendar_windows_2026.csv` | 对齐主看板 M4 的双轨日历窗口配置（含端午、暑期、中秋、国庆、调休补班、重阳、哈啰喂、秋假） |
+| `templates/calendar_windows_2026.csv` | 对齐主看板 M4 的双轨日历窗口配置（含端午、暑期、中秋、国庆、调休补班、重阳、哈啰喂，及 2026 分波次核验秋假窗 `9/11–12/22`） |
+| `templates/autumn_break_2026_details.csv` | 截至 2026-11-27 核验的全国 20 省市（含香港）中小学秋假明细表（214 行，含 175 条精确日期记录与大湾区 9+2 城市核查） |
 | `data/baidu_index_raw_20261126.json` | 原始实测归档 JSON（供复核审计） |
 | `scripts/build_search_index_sample.py` | 一键聚合重算并自动同步主看板 `ocean_park_dashboard_sample_V1.html` |
 

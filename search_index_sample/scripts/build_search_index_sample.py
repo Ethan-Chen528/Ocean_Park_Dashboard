@@ -170,6 +170,322 @@ def load_real_xhs_daily(start_iso: str, end_iso: str) -> tuple[dict[str, dict[st
     return daily, totals
 
 
+GBA_REGIONS = {
+    "佛山市", "深圳市", "广州市", "东莞市", "珠海市",
+    "中山市", "惠州市", "江门市", "肇庆市", "香港", "澳门",
+}
+
+
+def norm_province_name(region: str) -> str:
+    if region in {"佛山市", "深圳市", "广州市", "东莞市", "珠海市", "中山市", "惠州市", "江门市", "肇庆市", "广东省"}:
+        return "广东"
+    if region in {"香港", "澳门"}:
+        return region
+    for suffix in ("维吾尔自治区", "自治区", "省", "市"):
+        if region.endswith(suffix):
+            return region[: -len(suffix)]
+    return region
+
+
+def parse_autumn_exact_dates(text: str, first_iso: str, last_iso: str) -> list[str]:
+    if not first_iso or not last_iso:
+        return []
+    s = text.replace("—", "-").replace("–", "-").replace("至", "-")
+    s_clean = re.sub(r"[（(][^）)]*[）)]", "", s)
+    dates: set[str] = set()
+
+    if re.search(r"(\d{1,2})[月/](\d{1,2})日?\s*-\s*(\d{1,2})[月/](\d{1,2})日?", s_clean):
+        for m in re.finditer(r"(\d{1,2})[月/](\d{1,2})日?\s*-\s*(\d{1,2})[月/](\d{1,2})日?", s_clean):
+            sm, sd, em, ed = map(int, m.groups())
+            cur = datetime.date(2026, sm, sd)
+            end = datetime.date(2026, em, ed)
+            while cur <= end:
+                dates.add(cur.isoformat())
+                cur += datetime.timedelta(days=1)
+        return sorted(dates)
+
+    head = re.split(r"[，。；]", s_clean)[0]
+    cur_month: int | None = None
+    for tok in re.split(r"[、及]", head):
+        tok = tok.strip()
+        m_mon = re.search(r"(\d{1,2})[月/]", tok)
+        if m_mon:
+            cur_month = int(m_mon.group(1))
+            rest = tok[m_mon.end() :]
+        else:
+            rest = tok
+        if cur_month is None:
+            continue
+        m_rng = re.search(r"(\d{1,2})\s*-\s*(\d{1,2})", rest)
+        if m_rng:
+            a, b = int(m_rng.group(1)), int(m_rng.group(2))
+            for day in range(a, b + 1):
+                dates.add(datetime.date(2026, cur_month, day).isoformat())
+        else:
+            m_day = re.search(r"(\d{1,2})", rest)
+            if m_day:
+                dates.add(datetime.date(2026, cur_month, int(m_day.group(1))).isoformat())
+
+    out = sorted(dates)
+    if not out or out[0] != first_iso or out[-1] != last_iso:
+        # Fallback to contiguous range if pattern unexpected
+        d1 = datetime.date.fromisoformat(first_iso)
+        d2 = datetime.date.fromisoformat(last_iso)
+        out = [(d1 + datetime.timedelta(days=k)).isoformat() for k in range((d2 - d1).days + 1)]
+    return out
+
+
+def shorten_city_label(region: str, city_raw: str) -> str:
+    c = re.sub(r"\s+", " ", city_raw.replace("\n", "·")).strip()
+    if region == "佛山市":
+        return "佛山(全市614校)"
+    if region == "深圳市":
+        return "深圳(全市义务教育)"
+    if "·" in c:
+        # e.g. "黄埔·广州市黄埔区玉泉学校" -> "广州玉泉学校"
+        parts = c.split("·")
+        return parts[-1].replace("广州市黄埔区", "广州").replace("外籍人员子女学校", "国际校")
+    if len(c) > 22:
+        # Keep first 3 items + 等
+        items = re.split(r"[、，]", c)
+        if len(items) > 3:
+            return "、".join(items[:3]) + f"等{len(items)}地"
+    return c
+
+
+def count_autumn_places(region: str, city_raw: str) -> int:
+    c = city_raw.replace("\n", "·").strip()
+    if region in ("佛山市", "深圳市"):
+        return 1
+    if "·" in c:
+        return 1
+    if "，" in c:
+        c = c.split("，", 1)[1]
+    parts = [p.strip() for p in re.split(r"[、]", c) if p.strip()]
+    return max(1, len(parts))
+
+
+def load_autumn_break_2026(
+    daily_by_park: dict[str, list[dict[str, Any]]],
+    region_raw: list[dict[str, str]],
+) -> dict[str, Any]:
+    path = TEMPLATES_DIR / "autumn_break_2026_details.csv"
+    if not path.exists():
+        return {}
+
+    rows = read_csv_rows(path)
+    dated_rows = [r for r in rows if (r.get("首个秋假日") or "").strip()]
+    undated_rows = [r for r in rows if not (r.get("首个秋假日") or "").strip()]
+
+    by_day_raw: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    all_provs_set: set[str] = set()
+
+    for r in dated_rows:
+        region = (r.get("所属区域") or "").strip()
+        prov = norm_province_name(region)
+        all_provs_set.add(prov)
+        is_gba = region in GBA_REGIONS
+        scope = (r.get("实施范围") or "").strip()
+        cal_basis = (r.get("校数口径") or "").strip()
+        is_single = (
+            ("单校" in scope)
+            or ("国际" in scope)
+            or ("独立校历" in scope)
+            or ("双语" in scope)
+            or (cal_basis == "单校公开通知")
+        )
+        city_short = shorten_city_label(region, r.get("具体城市/区县") or "")
+        n_places = count_autumn_places(region, r.get("具体城市/区县") or "")
+        ds = parse_autumn_exact_dates(
+            r.get("精确秋假日期") or "",
+            (r.get("首个秋假日") or "").strip(),
+            (r.get("末个秋假日") or "").strip(),
+        )
+        for d in ds:
+            by_day_raw[d].append({
+                "region": region,
+                "prov": prov,
+                "city": city_short,
+                "places": n_places,
+                "is_gba": is_gba,
+                "is_single": is_single,
+                "schools": (r.get("可核校数") or "").strip(),
+            })
+
+    # Build compact day lookup for the dashboard calendar
+    days_map: dict[str, dict[str, Any]] = {}
+    peak_day = ""
+    peak_recs = 0
+    for d in sorted(by_day_raw.keys()):
+        recs = by_day_raw[d]
+        if len(recs) > peak_recs:
+            peak_recs = len(recs)
+            peak_day = d
+        gba_unified = sorted({x["city"] for x in recs if x["is_gba"] and not x["is_single"]})
+        gba_schools = sorted({x["city"] for x in recs if x["is_gba"] and x["is_single"]})
+        prov_counts: dict[str, int] = defaultdict(int)
+        unified_provs_set: set[str] = set()
+        for x in recs:
+            prov_counts[x["prov"]] += x["places"]
+            if not x["is_single"]:
+                unified_provs_set.add(x["prov"])
+        all_provs_day = sorted(prov_counts.keys())
+
+        if gba_unified:
+            tier = "gba_peak"
+        elif len(unified_provs_set) >= 10:
+            tier = "peak"
+        elif len(unified_provs_set) >= 3:
+            tier = "wave"
+        else:
+            tier = "local"
+
+        if "2026-09-28" <= d <= "2026-09-30":
+            wave = "双节桥接秋假"
+        elif "2026-10-17" <= d <= "2026-10-25":
+            wave = "香港国际校秋假"
+        elif "2026-10-29" <= d <= "2026-11-10":
+            wave = "早波·北鲁晋川湘"
+        elif "2026-11-11" <= d <= "2026-11-15":
+            wave = "第一主峰·佛山+12省"
+        elif "2026-11-16" <= d <= "2026-11-22":
+            wave = "超级主峰·深圳+14省"
+        elif "2026-11-23" <= d <= "2026-12-02":
+            wave = "错峰尾波·甬闽苏蒙琼"
+        elif d >= "2026-12-07":
+            wave = "12月零星收尾"
+        else:
+            wave = "零星/节前后拼假"
+
+        # Ultra-concise "省份(放假地市/区校数)" sorted by count desc
+        prov_summary = [
+            f"{p}({cnt})"
+            for p, cnt in sorted(prov_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        ]
+
+        days_map[d] = {
+            "tier": tier,
+            "wave": wave,
+            "n": len(recs),
+            "prov_count": len(all_provs_day),
+            "unified_prov_count": len(unified_provs_set),
+            "provs": all_provs_day,
+            "gba_unified": gba_unified,
+            "gba_schools": gba_schools,
+            "detail": " · ".join(prov_summary),
+        }
+
+    # Add weekend连休 context for key GBA weekends (Foshan Nov 14-15, Shenzhen Nov 21-22) if not already in exact workdays
+    weekend_bridges = {
+        "2026-11-14": ("gba_weekend", "第一主峰·佛山连休周末", ["佛山连休(11/11-15第4天)"], ["广东", "浙江", "江苏", "四川", "湖南", "山东", "山西", "安徽", "福建", "重庆", "贵州", "云南", "陕西", "湖北", "内蒙古"]),
+        "2026-11-15": ("gba_weekend", "第一主峰·佛山连休周末", ["佛山连休(11/11-15末日)"], ["广东", "浙江", "江苏", "四川", "湖南", "山东", "山西", "安徽", "福建", "重庆", "贵州", "云南", "陕西", "湖北", "内蒙古"]),
+        "2026-11-21": ("gba_weekend", "超级主峰·深圳/清远连休周末", ["深圳连休(11/17-22第5天)", "清远连休"], ["广东", "江苏", "浙江", "四川", "福建", "湖南", "贵州", "安徽", "海南", "重庆", "云南", "湖北", "甘肃"]),
+        "2026-11-22": ("gba_weekend", "超级主峰·深圳/清远连休周末", ["深圳连休(11/17-22末日)", "清远连休"], ["广东", "江苏", "浙江", "四川", "福建", "湖南", "贵州", "安徽", "海南", "重庆", "云南", "湖北", "甘肃"]),
+    }
+    for d, (tier, wave, gba_u, provs_list) in weekend_bridges.items():
+        if d not in days_map:
+            days_map[d] = {
+                "tier": tier,
+                "wave": wave,
+                "n": 0,
+                "prov_count": len(provs_list),
+                "unified_prov_count": len(provs_list),
+                "provs": provs_list,
+                "gba_unified": gba_u,
+                "gba_schools": [],
+                "detail": " · ".join(provs_list) + "（周末连休）",
+            }
+
+    # Compute per-park verified wave lifts and province-weighted exposure correlation (Oct 20 - Nov 25)
+    reg_share: dict[str, dict[str, float]] = defaultdict(dict)
+    for r in region_raw:
+        if r["platform"] == "baidu_index":
+            reg_share[r["park_key"]][r["region_name"]] = float(r["relative_share_pct"])
+
+    wave_defs = [
+        {"id": "w0", "label": "双节桥接(9/28-30)", "start": "2026-09-28", "end": "2026-09-30", "key_regions": "杭州十区 · 河北3市 · 湾区9校"},
+        {"id": "w1", "label": "早波+哈啰喂(10/29-11/06)", "start": "2026-10-29", "end": "2026-11-06", "key_regions": "辽宁 · 山东大部 · 晋冀 · 川南充达州"},
+        {"id": "w2", "label": "第一主峰(11/11-15)", "start": "2026-11-11", "end": "2026-11-15", "key_regions": "佛山全市614校 + 浙川湘晋皖12省"},
+        {"id": "w3", "label": "超级主峰(11/16-22)", "start": "2026-11-16", "end": "2026-11-22", "key_regions": "深圳全市+清远549校 + 苏黔川闽14省"},
+        {"id": "w4", "label": "错峰尾波(11/23-25实测)", "start": "2026-11-23", "end": "2026-11-25", "key_regions": "宁波605校 · 厦门375校 · 泉莆琼(延至12/02)"},
+    ]
+
+    oct_nov_dates = [(datetime.date(2026, 10, 20) + datetime.timedelta(days=k)).isoformat() for k in range(37)]
+    park_waves: dict[str, Any] = {}
+    for p in PARKS:
+        pk = p["key"]
+        rows_p = daily_by_park[pk]
+        by_d = {r["date"]: r for r in rows_p}
+        base_rows = [r for r in rows_p if r["primary_window"] == "常规工作日(基准)"]
+        base_all = mean(r["baidu_all"] for r in base_rows) if base_rows else 1.0
+
+        w_stats = []
+        for wd_def in wave_defs:
+            sub = [r for r in rows_p if wd_def["start"] <= r["date"] <= wd_def["end"]]
+            if not sub:
+                continue
+            avg_b = mean(r["baidu_all"] for r in sub)
+            max_b = max(r["baidu_all"] for r in sub)
+            avg_x = mean(r["xhs_posts"] for r in sub)
+            w_stats.append({
+                "id": wd_def["id"],
+                "label": wd_def["label"],
+                "key_regions": wd_def["key_regions"],
+                "days": len(sub),
+                "baidu_avg": round(avg_b, 1),
+                "baidu_lift": round(avg_b / base_all, 2),
+                "baidu_max": int(max_b),
+                "xhs_posts_avg": round(avg_x, 1),
+            })
+
+        # Daily source-market province-weighted exposure (city-level unified breaks only)
+        exp_series = []
+        b_series = []
+        for d in oct_nov_dates:
+            provs_city = {x["prov"] for x in by_day_raw.get(d, []) if not x["is_single"]}
+            exp_series.append(sum(reg_share[pk].get(pr, 0.0) for pr in provs_city))
+            b_series.append(by_d[d]["baidu_all"] if d in by_d else base_all)
+
+        r_day0 = pearson_r(b_series, exp_series)
+        lead_corrs = [
+            (lead, pearson_r(b_series[:-lead], exp_series[lead:]) if lead > 0 else r_day0)
+            for lead in range(0, 8)
+        ]
+        best_lead_k, best_lead_r = max(lead_corrs, key=lambda x: x[1])
+
+        park_waves[pk] = {
+            "park_name": p["name"],
+            "base_baidu_all": round(base_all, 1),
+            "max_demand_exposure_pct": round(max(exp_series), 1),
+            "exposure_corr_t0": r_day0,
+            "best_lead_days": best_lead_k,
+            "best_lead_corr": best_lead_r,
+            "waves": w_stats,
+        }
+
+    return {
+        "verifiedAsOf": "2026-11-27",
+        "datedRecordsTotal": len(dated_rows),
+        "datedRecordsMainland": sum(1 for r in dated_rows if (r.get("所属区域") or "").strip() != "香港"),
+        "datedRecordsHK": sum(1 for r in dated_rows if (r.get("所属区域") or "").strip() == "香港"),
+        "undatedRecords": len(undated_rows),
+        "provincesCount": len(all_provs_set),
+        "earliestDate": min(by_day_raw.keys()),
+        "latestDate": max(by_day_raw.keys()),
+        "mainSpan": ["2026-10-29", "2026-12-02"],
+        "peakDay": peak_day,
+        "peakDayRecords": peak_recs,
+        "peakDayProvs": days_map[peak_day]["prov_count"] if peak_day in days_map else 0,
+        "gbaSummary": {
+            "unified": ["佛山(11/11–13 · 614校 · 连休5天)", "深圳(11/17–20 · 全市义务教育 · 连休6天)"],
+            "singleSchools": ["广州(7校)", "珠海(3校)", "东莞(2校)", "香港(2国际校)"],
+            "pending": ["中山", "惠州", "江门", "肇庆", "澳门"],
+        },
+        "days": days_map,
+        "parkWaves": park_waves,
+    }
+
+
 def classify_calendar_day(iso_date: str, windows: list[dict[str, str]]) -> tuple[str, list[str]]:
     d = datetime.date.fromisoformat(iso_date)
     wd = d.weekday()
@@ -189,8 +505,12 @@ def classify_calendar_day(iso_date: str, windows: list[dict[str, str]]) -> tuple
         primary = "香港公众假期(非大陆假期)"
     elif "cn_holiday" in hit_types:
         primary = "大陆法定/调休节假日"
+    elif "autumn_break_peak" in hit_types:
+        primary = "中小学秋假主峰(11/11-22·佛深+14省)"
     elif "autumn_break" in hit_types:
-        primary = "中小学秋假窗口(10月下旬-11月)"
+        primary = "中小学秋假早/尾波(10/29-11/10·11/23-12/02)"
+    elif "autumn_break_bridge" in hit_types:
+        primary = "双节桥接秋假(9/28-30·杭冀+湾区9校)"
     elif "school_break" in hit_types:
         primary = "暑期窗口(7-8月)"
     elif wd in (5, 6):
@@ -469,7 +789,9 @@ def build_snapshot() -> dict[str, Any]:
         "港陆叠假超级峰值日",
         "大陆法定/调休节假日",
         "香港公众假期(非大陆假期)",
-        "中小学秋假窗口(10月下旬-11月)",
+        "中小学秋假主峰(11/11-22·佛深+14省)",
+        "中小学秋假早/尾波(10/29-11/10·11/23-12/02)",
+        "双节桥接秋假(9/28-30·杭冀+湾区9校)",
         "暑期窗口(7-8月)",
         "常规周末(六-日)",
         "常规工作日(基准)",
@@ -549,10 +871,12 @@ def build_snapshot() -> dict[str, Any]:
             "weekday_profile": wd_profile,
         }
 
+    autumn_break_2026 = load_autumn_break_2026(daily_by_park, region_raw)
+
     return {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "branch": "main",
-        "source": "Baidu Search Index (Authenticated Web Real Data) × Real 4-Park Xiaohongshu CSVs",
+        "source": "Baidu Search Index (Authenticated Web Real Data) × Real 4-Park Xiaohongshu CSVs × Verified 2026 Autumn Break Details",
         "dataStatus": data_status,
         "xhsDataSource": "REAL_FOUR_PARK_CSV" if has_real_xhs else "TEMPLATE_CSV",
         "googleTrendsStatus": "VERIFIED" if has_gtrends else "PENDING_HTTP_429",
@@ -569,13 +893,14 @@ def build_snapshot() -> dict[str, Any]:
             "xhsAlignment": "小红书日级发帖与行前咨询曲线直连 main 分支四园真实清洗 CSV（海洋公园 / 迪士尼 / 环球影城 / 长隆）。",
             "m1Note": "百度指数地域分布（2026-10-27~2026-11-25，34省市含香港）直接补齐小红书地域 IP 盲区；人群画像（2026-10-01~2026-10-31）自带全网分布基准与 TGI。",
             "m2Note": "180 天日级百度核心词（整体/移动/PC）叠加 6 个实测已收录「门票/攻略」意图词（珠海长隆门票/攻略实测 status 10003 未收录，诚实留空），并与四园真实小红书 7 日平滑声量做 Lead-Lag 相关性扫描。",
-            "m4Note": "严格沿用主看板 M4 双轨日历优先级，以常规工作日=1.00x 实测检验端午/暑期/中秋/国庆/调休补班/哈啰喂/秋假等窗口的整体与移动端搜索倍率。",
+            "m4Note": "严格沿用主看板 M4 双轨日历优先级，结合 2026 核验的全国 20 省市（175 条精确日期记录，含佛山/深圳全市统放及大湾区单校）细化秋假波次，分离「双节桥接(9/28-30)」「秋假早/尾波(10/29-11/10·11/23-12/02)」与「秋假主峰(11/11-22·佛深+14省)」，避免哈啰喂与秋假混杂。",
             "googleTrendsNote": "Google Trends 于 2026-11-26 网页端探测触发 HTTP 429 限流，本版诚实暂不写入估算值；日后导出 Compare CSV 填入 gtrends_hk 列即可自动激活。",
         },
         "payload": {
             "m1_regions": m1_regions,
             "m2_leading": m2_leading,
             "m4_calendar": m4_calendar,
+            "autumn_break_2026": autumn_break_2026,
         },
     }
 
@@ -900,7 +1225,7 @@ function renderM2() {
     { key: "intent_norm", color: "var(--intent-color)", w: 1.8, dash: "" },
     { key: "xhs_norm", color: "var(--xhs-color)", w: 2.1, dash: "" },
   ];
-  const bands = [{ s: "2026-07-01", e: "2026-08-31", l: "暑期主旺季", f: "rgba(0,85,178,0.05)" }, { s: "2026-10-01", e: "2026-10-07", l: "国庆", f: "rgba(21,128,61,0.10)" }, { s: "2026-10-25", e: "2026-11-20", l: "秋假/哈啰喂", f: "rgba(234,88,12,0.08)" }];
+  const bands = [{ s: "2026-07-01", e: "2026-08-31", l: "暑期主旺季", f: "rgba(0,85,178,0.05)" }, { s: "2026-09-28", e: "2026-10-07", l: "双节+桥接", f: "rgba(21,128,61,0.10)" }, { s: "2026-10-29", e: "2026-11-10", l: "早波/哈啰喂", f: "rgba(245,158,11,0.09)" }, { s: "2026-11-11", e: "2026-11-22", l: "秋假主峰(佛深+14省)", f: "rgba(234,88,12,0.12)" }];
   const bandSvg = bands.map(b => dIdx[b.s] !== undefined && dIdx[b.e] !== undefined ? `<rect x="${xOf(dIdx[b.s])}" y="${padT}" width="${Math.max(4,xOf(dIdx[b.e])-xOf(dIdx[b.s]))}" height="${innerH}" fill="${b.f}"/><text x="${(xOf(dIdx[b.s])+xOf(dIdx[b.e]))/2}" y="${padT+13}" text-anchor="middle" font-size="10.5" fill="var(--text-subtle)" font-weight="600">${b.l}</text>` : "").join("");
   const gridSvg = [0,25,50,75,100].map(v => `<line x1="${padL}" y1="${yOf(v)}" x2="${W-padR}" y2="${yOf(v)}" stroke="var(--border)" stroke-dasharray="3,3"/><text x="${padL-6}" y="${yOf(v)+4}" text-anchor="end" font-size="10" fill="var(--text-subtle)">${v}</text>`).join("");
   const xTicks = series.filter((_, i) => i % 25 === 0 || i === series.length - 1).map(s => `<text x="${xOf(dIdx[s.date])}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--text-subtle)">${s.date.slice(5)}</text>`).join("");

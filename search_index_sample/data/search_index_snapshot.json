@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "2.0.0",
+  "schemaVersion": "2.1.0",
   "branch": "main",
-  "source": "Baidu Search Index (Authenticated Web Real Data) × Real 4-Park Xiaohongshu CSVs",
+  "source": "Baidu Search Index (Authenticated Web Real Data) × Real 4-Park Xiaohongshu CSVs × Verified 2026 Autumn Break Details",
   "dataStatus": "VERIFIED_REAL",
   "xhsDataSource": "REAL_FOUR_PARK_CSV",
   "googleTrendsStatus": "PENDING_HTTP_429",
@@ -287,7 +287,7 @@
     "xhsAlignment": "小红书日级发帖与行前咨询曲线直连 main 分支四园真实清洗 CSV（海洋公园 / 迪士尼 / 环球影城 / 长隆）。",
     "m1Note": "百度指数地域分布（2026-10-27~2026-11-25，34省市含香港）直接补齐小红书地域 IP 盲区；人群画像（2026-10-01~2026-10-31）自带全网分布基准与 TGI。",
     "m2Note": "180 天日级百度核心词（整体/移动/PC）叠加 6 个实测已收录「门票/攻略」意图词（珠海长隆门票/攻略实测 status 10003 未收录，诚实留空），并与四园真实小红书 7 日平滑声量做 Lead-Lag 相关性扫描。",
-    "m4Note": "严格沿用主看板 M4 双轨日历优先级，以常规工作日=1.00x 实测检验端午/暑期/中秋/国庆/调休补班/哈啰喂/秋假等窗口的整体与移动端搜索倍率。",
+    "m4Note": "严格沿用主看板 M4 双轨日历优先级，结合 2026 核验的全国 20 省市（175 条精确日期记录，含佛山/深圳全市统放及大湾区单校）细化秋假波次，分离「双节桥接(9/28-30)」「秋假早/尾波(10/29-11/10·11/23-12/02)」与「秋假主峰(11/11-22·佛深+14省)」，避免哈啰喂与秋假混杂。",
     "googleTrendsNote": "Google Trends 于 2026-11-26 网页端探测触发 HTTP 429 限流，本版诚实暂不写入估算值；日后导出 Compare CSV 填入 gtrends_hk 列即可自动激活。"
   },
   "payload": {
@@ -11970,79 +11970,97 @@
     "m4_calendar": {
       "op": {
         "park_name": "香港海洋公园",
-        "base_baidu_all": 212.9,
-        "base_baidu_wise": 130.8,
+        "base_baidu_all": 220.7,
+        "base_baidu_wise": 139.4,
         "windows": [
           {
             "window": "港陆叠假超级峰值日",
             "days": 3,
             "baidu_all_avg": 235.3,
-            "baidu_all_lift": 1.11,
+            "baidu_all_lift": 1.07,
             "baidu_wise_avg": 170.3,
-            "baidu_wise_lift": 1.3,
+            "baidu_wise_lift": 1.22,
             "xhs_posts_avg": 0.33
           },
           {
             "window": "大陆法定/调休节假日",
             "days": 10,
             "baidu_all_avg": 223.5,
-            "baidu_all_lift": 1.05,
+            "baidu_all_lift": 1.01,
             "baidu_wise_avg": 157.9,
-            "baidu_wise_lift": 1.21,
+            "baidu_wise_lift": 1.13,
             "xhs_posts_avg": 1.2
           },
           {
             "window": "香港公众假期(非大陆假期)",
             "days": 2,
             "baidu_all_avg": 235.0,
-            "baidu_all_lift": 1.1,
+            "baidu_all_lift": 1.06,
             "baidu_wise_avg": 153.5,
-            "baidu_wise_lift": 1.17,
+            "baidu_wise_lift": 1.1,
             "xhs_posts_avg": 1.0
           },
           {
-            "window": "中小学秋假窗口(10月下旬-11月)",
-            "days": 27,
-            "baidu_all_avg": 366.6,
-            "baidu_all_lift": 1.72,
-            "baidu_wise_avg": 291.0,
-            "baidu_wise_lift": 2.22,
-            "xhs_posts_avg": 2.74
+            "window": "中小学秋假主峰(11/11-22·佛深+14省)",
+            "days": 12,
+            "baidu_all_avg": 224.7,
+            "baidu_all_lift": 1.02,
+            "baidu_wise_avg": 151.8,
+            "baidu_wise_lift": 1.09,
+            "xhs_posts_avg": 2.08
+          },
+          {
+            "window": "中小学秋假早/尾波(10/29-11/10·11/23-12/02)",
+            "days": 16,
+            "baidu_all_avg": 432.7,
+            "baidu_all_lift": 1.96,
+            "baidu_wise_avg": 354.2,
+            "baidu_wise_lift": 2.54,
+            "xhs_posts_avg": 2.31
+          },
+          {
+            "window": "双节桥接秋假(9/28-30·杭冀+湾区9校)",
+            "days": 3,
+            "baidu_all_avg": 245.3,
+            "baidu_all_lift": 1.11,
+            "baidu_wise_avg": 153.0,
+            "baidu_wise_lift": 1.1,
+            "xhs_posts_avg": 2.0
           },
           {
             "window": "暑期窗口(7-8月)",
             "days": 61,
             "baidu_all_avg": 251.8,
-            "baidu_all_lift": 1.18,
+            "baidu_all_lift": 1.14,
             "baidu_wise_avg": 178.4,
-            "baidu_wise_lift": 1.36,
+            "baidu_wise_lift": 1.28,
             "xhs_posts_avg": 1.21
           },
           {
             "window": "常规周末(六-日)",
-            "days": 19,
-            "baidu_all_avg": 205.0,
-            "baidu_all_lift": 0.96,
-            "baidu_wise_avg": 140.3,
-            "baidu_wise_lift": 1.07,
-            "xhs_posts_avg": 1.37
+            "days": 18,
+            "baidu_all_avg": 203.8,
+            "baidu_all_lift": 0.92,
+            "baidu_wise_avg": 139.7,
+            "baidu_wise_lift": 1.0,
+            "xhs_posts_avg": 1.67
           },
           {
             "window": "常规工作日(基准)",
-            "days": 56,
-            "baidu_all_avg": 212.9,
+            "days": 53,
+            "baidu_all_avg": 220.7,
             "baidu_all_lift": 1.0,
-            "baidu_wise_avg": 130.8,
+            "baidu_wise_avg": 139.4,
             "baidu_wise_lift": 1.0,
-            "xhs_posts_avg": 1.2
+            "xhs_posts_avg": 1.3
           },
           {
             "window": "大陆调休补班日",
             "days": 2,
             "baidu_all_avg": 219.0,
-            "baidu_all_lift": 1.03,
+            "baidu_all_lift": 0.99,
             "baidu_wise_avg": 137.5,
-            "baidu_wise_lift": 1.05,
+            "baidu_wise_lift": 0.99,
             "xhs_posts_avg": 0.5
           }
         ],
@@ -12051,15 +12069,15 @@
             "promo": "海洋公园·哈啰喂全园祭",
             "days": 25,
             "baidu_all_avg": 299.7,
-            "baidu_all_lift": 1.41,
-            "baidu_wise_lift": 1.68
+            "baidu_all_lift": 1.36,
+            "baidu_wise_lift": 1.58
           },
           {
             "promo": "海洋公园·夏水礼",
             "days": 52,
             "baidu_all_avg": 259.7,
-            "baidu_all_lift": 1.22,
-            "baidu_wise_lift": 1.41
+            "baidu_all_lift": 1.18,
+            "baidu_wise_lift": 1.32
           }
         ],
         "weekday_tiers": [
@@ -12067,22 +12085,22 @@
             "tier": "周二-四错峰",
             "days": 77,
             "baidu_all_avg": 258.1,
-            "baidu_all_lift": 1.21,
-            "baidu_wise_lift": 1.35
+            "baidu_all_lift": 1.17,
+            "baidu_wise_lift": 1.27
           },
           {
             "tier": "周一五衔接",
             "days": 51,
             "baidu_all_avg": 245.5,
-            "baidu_all_lift": 1.15,
-            "baidu_wise_lift": 1.27
+            "baidu_all_lift": 1.11,
+            "baidu_wise_lift": 1.19
           },
           {
             "tier": "周末(六-日)",
             "days": 52,
             "baidu_all_avg": 241.1,
-            "baidu_all_lift": 1.13,
-            "baidu_wise_lift": 1.37
+            "baidu_all_lift": 1.09,
+            "baidu_wise_lift": 1.28
           }
         ],
         "weekday_profile": [
@@ -12125,8 +12143,8 @@
       },
       "hkdl": {
         "park_name": "香港迪士尼乐园",
-        "base_baidu_all": 536.4,
-        "base_baidu_wise": 371.4,
+        "base_baidu_all": 534.6,
+        "base_baidu_wise": 371.5,
         "windows": [
           {
             "window": "港陆叠假超级峰值日",
@@ -12141,7 +12159,7 @@
             "window": "大陆法定/调休节假日",
             "days": 10,
             "baidu_all_avg": 496.1,
-            "baidu_all_lift": 0.92,
+            "baidu_all_lift": 0.93,
             "baidu_wise_avg": 391.8,
             "baidu_wise_lift": 1.05,
             "xhs_posts_avg": 2.1
@@ -12156,40 +12174,58 @@
             "xhs_posts_avg": 1.0
           },
           {
-            "window": "中小学秋假窗口(10月下旬-11月)",
-            "days": 27,
-            "baidu_all_avg": 538.2,
-            "baidu_all_lift": 1.0,
-            "baidu_wise_avg": 360.2,
-            "baidu_wise_lift": 0.97,
-            "xhs_posts_avg": 6.48
+            "window": "中小学秋假主峰(11/11-22·佛深+14省)",
+            "days": 12,
+            "baidu_all_avg": 595.0,
+            "baidu_all_lift": 1.11,
+            "baidu_wise_avg": 412.2,
+            "baidu_wise_lift": 1.11,
+            "xhs_posts_avg": 10.5
+          },
+          {
+            "window": "中小学秋假早/尾波(10/29-11/10·11/23-12/02)",
+            "days": 16,
+            "baidu_all_avg": 487.9,
+            "baidu_all_lift": 0.91,
+            "baidu_wise_avg": 317.5,
+            "baidu_wise_lift": 0.85,
+            "xhs_posts_avg": 2.62
+          },
+          {
+            "window": "双节桥接秋假(9/28-30·杭冀+湾区9校)",
+            "days": 3,
+            "baidu_all_avg": 565.7,
+            "baidu_all_lift": 1.06,
+            "baidu_wise_avg": 375.7,
+            "baidu_wise_lift": 1.01,
+            "xhs_posts_avg": 1.33
           },
           {
             "window": "暑期窗口(7-8月)",
             "days": 61,
             "baidu_all_avg": 565.3,
-            "baidu_all_lift": 1.05,
+            "baidu_all_lift": 1.06,
             "baidu_wise_avg": 426.2,
             "baidu_wise_lift": 1.15,
             "xhs_posts_avg": 0.89
           },
           {
             "window": "常规周末(六-日)",
-            "days": 19,
-            "baidu_all_avg": 463.3,
-            "baidu_all_lift": 0.86,
-            "baidu_wise_avg": 363.2,
+            "days": 18,
+            "baidu_all_avg": 466.3,
+            "baidu_all_lift": 0.87,
+            "baidu_wise_avg": 365.5,
             "baidu_wise_lift": 0.98,
-            "xhs_posts_avg": 1.0
+            "xhs_posts_avg": 1.11
           },
           {
             "window": "常规工作日(基准)",
-            "days": 56,
-            "baidu_all_avg": 536.4,
+            "days": 53,
+            "baidu_all_avg": 534.6,
             "baidu_all_lift": 1.0,
-            "baidu_wise_avg": 371.4,
+            "baidu_wise_avg": 371.5,
             "baidu_wise_lift": 1.0,
-            "xhs_posts_avg": 0.98
+            "xhs_posts_avg": 1.08
           },
           {
             "window": "大陆调休补班日",
@@ -12206,7 +12242,7 @@
             "promo": "海洋公园·哈啰喂全园祭",
             "days": 25,
             "baidu_all_avg": 512.0,
-            "baidu_all_lift": 0.95,
+            "baidu_all_lift": 0.96,
             "baidu_wise_lift": 0.92
           },
           {
@@ -12222,14 +12258,14 @@
             "tier": "周二-四错峰",
             "days": 77,
             "baidu_all_avg": 554.6,
-            "baidu_all_lift": 1.03,
+            "baidu_all_lift": 1.04,
             "baidu_wise_lift": 1.05
           },
           {
             "tier": "周一五衔接",
             "days": 51,
             "baidu_all_avg": 559.9,
-            "baidu_all_lift": 1.04,
+            "baidu_all_lift": 1.05,
             "baidu_wise_lift": 1.06
           },
           {
@@ -12280,79 +12316,97 @@
       },
       "us": {
         "park_name": "环球影城(北环/USJ)",
-        "base_baidu_all": 597.1,
-        "base_baidu_wise": 415.1,
+        "base_baidu_all": 604.7,
+        "base_baidu_wise": 420.5,
         "windows": [
           {
             "window": "港陆叠假超级峰值日",
             "days": 3,
             "baidu_all_avg": 559.7,
-            "baidu_all_lift": 0.94,
+            "baidu_all_lift": 0.93,
             "baidu_wise_avg": 455.3,
-            "baidu_wise_lift": 1.1,
+            "baidu_wise_lift": 1.08,
             "xhs_posts_avg": 1.0
           },
           {
             "window": "大陆法定/调休节假日",
             "days": 10,
             "baidu_all_avg": 559.7,
-            "baidu_all_lift": 0.94,
+            "baidu_all_lift": 0.93,
             "baidu_wise_avg": 445.3,
-            "baidu_wise_lift": 1.07,
+            "baidu_wise_lift": 1.06,
             "xhs_posts_avg": 1.4
           },
           {
             "window": "香港公众假期(非大陆假期)",
             "days": 2,
             "baidu_all_avg": 612.0,
-            "baidu_all_lift": 1.02,
+            "baidu_all_lift": 1.01,
             "baidu_wise_avg": 421.5,
-            "baidu_wise_lift": 1.02,
+            "baidu_wise_lift": 1.0,
             "xhs_posts_avg": 1.0
           },
           {
-            "window": "中小学秋假窗口(10月下旬-11月)",
-            "days": 27,
-            "baidu_all_avg": 588.2,
-            "baidu_all_lift": 0.99,
-            "baidu_wise_avg": 413.2,
-            "baidu_wise_lift": 1.0,
-            "xhs_posts_avg": 2.26
+            "window": "中小学秋假主峰(11/11-22·佛深+14省)",
+            "days": 12,
+            "baidu_all_avg": 549.4,
+            "baidu_all_lift": 0.91,
+            "baidu_wise_avg": 393.3,
+            "baidu_wise_lift": 0.94,
+            "xhs_posts_avg": 1.67
+          },
+          {
+            "window": "中小学秋假早/尾波(10/29-11/10·11/23-12/02)",
+            "days": 16,
+            "baidu_all_avg": 572.5,
+            "baidu_all_lift": 0.95,
+            "baidu_wise_avg": 401.5,
+            "baidu_wise_lift": 0.95,
+            "xhs_posts_avg": 1.62
+          },
+          {
+            "window": "双节桥接秋假(9/28-30·杭冀+湾区9校)",
+            "days": 3,
+            "baidu_all_avg": 638.7,
+            "baidu_all_lift": 1.06,
+            "baidu_wise_avg": 431.7,
+            "baidu_wise_lift": 1.03,
+            "xhs_posts_avg": 1.67
           },
           {
             "window": "暑期窗口(7-8月)",
             "days": 61,
             "baidu_all_avg": 712.0,
-            "baidu_all_lift": 1.19,
+            "baidu_all_lift": 1.18,
             "baidu_wise_avg": 565.7,
-            "baidu_wise_lift": 1.36,
+            "baidu_wise_lift": 1.35,
             "xhs_posts_avg": 0.69
           },
           {
             "window": "常规周末(六-日)",
-            "days": 19,
-            "baidu_all_avg": 534.3,
-            "baidu_all_lift": 0.89,
-            "baidu_wise_avg": 431.3,
+            "days": 18,
+            "baidu_all_avg": 541.8,
+            "baidu_all_lift": 0.9,
+            "baidu_wise_avg": 437.2,
             "baidu_wise_lift": 1.04,
-            "xhs_posts_avg": 0.58
+            "xhs_posts_avg": 0.83
           },
           {
             "window": "常规工作日(基准)",
-            "days": 56,
-            "baidu_all_avg": 597.1,
+            "days": 53,
+            "baidu_all_avg": 604.7,
             "baidu_all_lift": 1.0,
-            "baidu_wise_avg": 415.1,
+            "baidu_wise_avg": 420.5,
             "baidu_wise_lift": 1.0,
-            "xhs_posts_avg": 1.14
+            "xhs_posts_avg": 1.32
           },
           {
             "window": "大陆调休补班日",
             "days": 2,
             "baidu_all_avg": 628.5,
-            "baidu_all_lift": 1.05,
+            "baidu_all_lift": 1.04,
             "baidu_wise_avg": 410.5,
-            "baidu_wise_lift": 0.99,
+            "baidu_wise_lift": 0.98,
             "xhs_posts_avg": 0.5
           }
         ],
@@ -12361,15 +12415,15 @@
             "promo": "海洋公园·哈啰喂全园祭",
             "days": 25,
             "baidu_all_avg": 592.7,
-            "baidu_all_lift": 0.99,
-            "baidu_wise_lift": 0.95
+            "baidu_all_lift": 0.98,
+            "baidu_wise_lift": 0.94
           },
           {
             "promo": "海洋公园·夏水礼",
             "days": 52,
             "baidu_all_avg": 732.3,
-            "baidu_all_lift": 1.23,
-            "baidu_wise_lift": 1.41
+            "baidu_all_lift": 1.21,
+            "baidu_wise_lift": 1.39
           }
         ],
         "weekday_tiers": [
@@ -12377,22 +12431,22 @@
             "tier": "周二-四错峰",
             "days": 77,
             "baidu_all_avg": 645.6,
-            "baidu_all_lift": 1.08,
-            "baidu_wise_lift": 1.13
+            "baidu_all_lift": 1.07,
+            "baidu_wise_lift": 1.12
           },
           {
             "tier": "周一五衔接",
             "days": 51,
             "baidu_all_avg": 645.9,
-            "baidu_all_lift": 1.08,
-            "baidu_wise_lift": 1.13
+            "baidu_all_lift": 1.07,
+            "baidu_wise_lift": 1.12
           },
           {
             "tier": "周末(六-日)",
             "days": 52,
             "baidu_all_avg": 577.1,
-            "baidu_all_lift": 0.97,
-            "baidu_wise_lift": 1.13
+            "baidu_all_lift": 0.95,
+            "baidu_wise_lift": 1.12
           }
         ],
         "weekday_profile": [
@@ -12435,79 +12489,97 @@
       },
       "cl": {
         "park_name": "珠海长隆海洋王国",
-        "base_baidu_all": 349.6,
-        "base_baidu_wise": 199.4,
+        "base_baidu_all": 346.0,
+        "base_baidu_wise": 197.4,
         "windows": [
           {
             "window": "港陆叠假超级峰值日",
             "days": 3,
             "baidu_all_avg": 326.3,
-            "baidu_all_lift": 0.93,
+            "baidu_all_lift": 0.94,
             "baidu_wise_avg": 242.3,
-            "baidu_wise_lift": 1.22,
+            "baidu_wise_lift": 1.23,
             "xhs_posts_avg": 1.67
           },
           {
             "window": "大陆法定/调休节假日",
             "days": 10,
             "baidu_all_avg": 297.9,
-            "baidu_all_lift": 0.85,
+            "baidu_all_lift": 0.86,
             "baidu_wise_avg": 216.7,
-            "baidu_wise_lift": 1.09,
+            "baidu_wise_lift": 1.1,
             "xhs_posts_avg": 1.2
           },
           {
             "window": "香港公众假期(非大陆假期)",
             "days": 2,
             "baidu_all_avg": 378.0,
-            "baidu_all_lift": 1.08,
+            "baidu_all_lift": 1.09,
             "baidu_wise_avg": 229.5,
-            "baidu_wise_lift": 1.15,
+            "baidu_wise_lift": 1.16,
             "xhs_posts_avg": 2.5
           },
           {
-            "window": "中小学秋假窗口(10月下旬-11月)",
-            "days": 27,
-            "baidu_all_avg": 367.1,
-            "baidu_all_lift": 1.05,
-            "baidu_wise_avg": 215.9,
-            "baidu_wise_lift": 1.08,
-            "xhs_posts_avg": 7.22
+            "window": "中小学秋假主峰(11/11-22·佛深+14省)",
+            "days": 12,
+            "baidu_all_avg": 374.2,
+            "baidu_all_lift": 1.08,
+            "baidu_wise_avg": 230.2,
+            "baidu_wise_lift": 1.17,
+            "xhs_posts_avg": 7.58
+          },
+          {
+            "window": "中小学秋假早/尾波(10/29-11/10·11/23-12/02)",
+            "days": 16,
+            "baidu_all_avg": 354.0,
+            "baidu_all_lift": 1.02,
+            "baidu_wise_avg": 207.6,
+            "baidu_wise_lift": 1.05,
+            "xhs_posts_avg": 5.44
+          },
+          {
+            "window": "双节桥接秋假(9/28-30·杭冀+湾区9校)",
+            "days": 3,
+            "baidu_all_avg": 429.7,
+            "baidu_all_lift": 1.24,
+            "baidu_wise_avg": 218.7,
+            "baidu_wise_lift": 1.11,
+            "xhs_posts_avg": 1.67
           },
           {
             "window": "暑期窗口(7-8月)",
             "days": 61,
             "baidu_all_avg": 423.3,
-            "baidu_all_lift": 1.21,
+            "baidu_all_lift": 1.22,
             "baidu_wise_avg": 289.8,
-            "baidu_wise_lift": 1.45,
+            "baidu_wise_lift": 1.47,
             "xhs_posts_avg": 0.82
           },
           {
             "window": "常规周末(六-日)",
-            "days": 19,
-            "baidu_all_avg": 291.6,
-            "baidu_all_lift": 0.83,
-            "baidu_wise_avg": 212.1,
-            "baidu_wise_lift": 1.06,
-            "xhs_posts_avg": 1.32
+            "days": 18,
+            "baidu_all_avg": 291.8,
+            "baidu_all_lift": 0.84,
+            "baidu_wise_avg": 212.4,
+            "baidu_wise_lift": 1.08,
+            "xhs_posts_avg": 1.61
           },
           {
             "window": "常规工作日(基准)",
-            "days": 56,
-            "baidu_all_avg": 349.6,
+            "days": 53,
+            "baidu_all_avg": 346.0,
             "baidu_all_lift": 1.0,
-            "baidu_wise_avg": 199.4,
+            "baidu_wise_avg": 197.4,
             "baidu_wise_lift": 1.0,
-            "xhs_posts_avg": 1.29
+            "xhs_posts_avg": 1.51
           },
           {
             "window": "大陆调休补班日",
             "days": 2,
             "baidu_all_avg": 338.5,
-            "baidu_all_lift": 0.97,
+            "baidu_all_lift": 0.98,
             "baidu_wise_avg": 183.0,
-            "baidu_wise_lift": 0.92,
+            "baidu_wise_lift": 0.93,
             "xhs_posts_avg": 1.0
           }
         ],
@@ -12516,15 +12588,15 @@
             "promo": "海洋公园·哈啰喂全园祭",
             "days": 25,
             "baidu_all_avg": 335.2,
-            "baidu_all_lift": 0.96,
-            "baidu_wise_lift": 0.93
+            "baidu_all_lift": 0.97,
+            "baidu_wise_lift": 0.94
           },
           {
             "promo": "海洋公园·夏水礼",
             "days": 52,
             "baidu_all_avg": 435.4,
-            "baidu_all_lift": 1.25,
-            "baidu_wise_lift": 1.5
+            "baidu_all_lift": 1.26,
+            "baidu_wise_lift": 1.51
           }
         ],
         "weekday_tiers": [
@@ -12532,22 +12604,22 @@
             "tier": "周二-四错峰",
             "days": 77,
             "baidu_all_avg": 383.4,
-            "baidu_all_lift": 1.1,
-            "baidu_wise_lift": 1.16
+            "baidu_all_lift": 1.11,
+            "baidu_wise_lift": 1.17
           },
           {
             "tier": "周一五衔接",
             "days": 51,
             "baidu_all_avg": 390.2,
-            "baidu_all_lift": 1.12,
-            "baidu_wise_lift": 1.2
+            "baidu_all_lift": 1.13,
+            "baidu_wise_lift": 1.21
           },
           {
             "tier": "周末(六-日)",
             "days": 52,
             "baidu_all_avg": 323.5,
-            "baidu_all_lift": 0.93,
-            "baidu_wise_lift": 1.2
+            "baidu_all_lift": 0.94,
+            "baidu_wise_lift": 1.21
           }
         ],
         "weekday_profile": [
@@ -12587,6 +12659,1395 @@
             "baidu_wise_avg": 237.1
           }
         ]
+      }
+    },
+    "autumn_break_2026": {
+      "verifiedAsOf": "2026-11-27",
+      "datedRecordsTotal": 175,
+      "datedRecordsMainland": 173,
+      "datedRecordsHK": 2,
+      "undatedRecords": 39,
+      "provincesCount": 21,
+      "earliestDate": "2026-09-11",
+      "latestDate": "2026-12-22",
+      "mainSpan": [
+        "2026-10-29",
+        "2026-12-02"
+      ],
+      "peakDay": "2026-11-18",
+      "peakDayRecords": 46,
+      "peakDayProvs": 14,
+      "gbaSummary": {
+        "unified": [
+          "佛山(11/11–13 · 614校 · 连休5天)",
+          "深圳(11/17–20 · 全市义务教育 · 连休6天)"
+        ],
+        "singleSchools": [
+          "广州(7校)",
+          "珠海(3校)",
+          "东莞(2校)",
+          "香港(2国际校)"
+        ],
+        "pending": [
+          "中山",
+          "惠州",
+          "江门",
+          "肇庆",
+          "澳门"
+        ]
+      },
+      "days": {
+        "2026-09-11": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "云南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "云南(1)"
+        },
+        "2026-09-23": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "河北"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "河北(2)"
+        },
+        "2026-09-24": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 2,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "云南",
+            "河北"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "河北(2) · 云南(1)"
+        },
+        "2026-09-25": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "广州美国人国际学校（AISG）"
+          ],
+          "detail": "广东(1)"
+        },
+        "2026-09-26": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "广州美国人国际学校（AISG）"
+          ],
+          "detail": "广东(1)"
+        },
+        "2026-09-27": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "广州美国人国际学校（AISG）"
+          ],
+          "detail": "广东(1)"
+        },
+        "2026-09-28": {
+          "tier": "local",
+          "wave": "双节桥接秋假",
+          "n": 11,
+          "prov_count": 3,
+          "unified_prov_count": 2,
+          "provs": [
+            "广东",
+            "河北",
+            "浙江"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞市文盛国际校（ISD）",
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "广州市耀华学校",
+            "广州玉泉学校",
+            "广州美国人国际学校（AISG）",
+            "广州誉德莱国际学校（UISG）",
+            "横琴哈罗礼德学校",
+            "珠海国际学校（ZIS）",
+            "珠海科爱赛国际校（QSI Zhuhai）"
+          ],
+          "detail": "浙江(10) · 广东(9) · 河北(3)"
+        },
+        "2026-09-29": {
+          "tier": "local",
+          "wave": "双节桥接秋假",
+          "n": 11,
+          "prov_count": 3,
+          "unified_prov_count": 2,
+          "provs": [
+            "广东",
+            "河北",
+            "浙江"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞市文盛国际校（ISD）",
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "广州市耀华学校",
+            "广州玉泉学校",
+            "广州美国人国际学校（AISG）",
+            "广州誉德莱国际学校（UISG）",
+            "横琴哈罗礼德学校",
+            "珠海国际学校（ZIS）",
+            "珠海科爱赛国际校（QSI Zhuhai）"
+          ],
+          "detail": "浙江(10) · 广东(9) · 河北(3)"
+        },
+        "2026-09-30": {
+          "tier": "local",
+          "wave": "双节桥接秋假",
+          "n": 11,
+          "prov_count": 3,
+          "unified_prov_count": 2,
+          "provs": [
+            "广东",
+            "河北",
+            "浙江"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞市文盛国际校（ISD）",
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "广州市耀华学校",
+            "广州玉泉学校",
+            "广州美国人国际学校（AISG）",
+            "广州誉德莱国际学校（UISG）",
+            "横琴哈罗礼德学校",
+            "珠海国际学校（ZIS）",
+            "珠海科爱赛国际校（QSI Zhuhai）"
+          ],
+          "detail": "浙江(10) · 广东(9) · 河北(3)"
+        },
+        "2026-10-01": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 4,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "广州美国人国际学校（AISG）",
+            "横琴哈罗礼德学校",
+            "珠海科爱赛国际校（QSI Zhuhai）"
+          ],
+          "detail": "广东(4)"
+        },
+        "2026-10-02": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 4,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "广州美国人国际学校（AISG）",
+            "横琴哈罗礼德学校",
+            "珠海科爱赛国际校（QSI Zhuhai）"
+          ],
+          "detail": "广东(4)"
+        },
+        "2026-10-03": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "横琴哈罗礼德学校"
+          ],
+          "detail": "广东(2)"
+        },
+        "2026-10-04": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "广东"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "东莞科爱赛国际校（QSI Dongguan）",
+            "横琴哈罗礼德学校"
+          ],
+          "detail": "广东(2)"
+        },
+        "2026-10-08": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 2,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "云南",
+            "海南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "云南(1) · 海南(1)"
+        },
+        "2026-10-09": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 2,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "云南",
+            "海南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "云南(1) · 海南(1)"
+        },
+        "2026-10-10": {
+          "tier": "local",
+          "wave": "零星/节前后拼假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "海南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "海南(1)"
+        },
+        "2026-10-17": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）"
+          ],
+          "detail": "香港(1)"
+        },
+        "2026-10-18": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）"
+          ],
+          "detail": "香港(1)"
+        },
+        "2026-10-19": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）",
+            "香港哈罗国际学校"
+          ],
+          "detail": "香港(2)"
+        },
+        "2026-10-20": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）",
+            "香港哈罗国际学校"
+          ],
+          "detail": "香港(2)"
+        },
+        "2026-10-21": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）",
+            "香港哈罗国际学校"
+          ],
+          "detail": "香港(2)"
+        },
+        "2026-10-22": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）",
+            "香港哈罗国际学校"
+          ],
+          "detail": "香港(2)"
+        },
+        "2026-10-23": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）",
+            "香港哈罗国际学校"
+          ],
+          "detail": "香港(2)"
+        },
+        "2026-10-24": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）"
+          ],
+          "detail": "香港(1)"
+        },
+        "2026-10-25": {
+          "tier": "local",
+          "wave": "香港国际校秋假",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 0,
+          "provs": [
+            "香港"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "新加坡国际学校（香港）"
+          ],
+          "detail": "香港(1)"
+        },
+        "2026-10-29": {
+          "tier": "local",
+          "wave": "早波·北鲁晋川湘",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "辽宁"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "辽宁(3)"
+        },
+        "2026-10-30": {
+          "tier": "local",
+          "wave": "早波·北鲁晋川湘",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "辽宁"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "辽宁(9)"
+        },
+        "2026-11-02": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 6,
+          "prov_count": 3,
+          "unified_prov_count": 3,
+          "provs": [
+            "河北",
+            "海南",
+            "辽宁"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "辽宁(14) · 河北(3) · 海南(1)"
+        },
+        "2026-11-03": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 5,
+          "prov_count": 3,
+          "unified_prov_count": 3,
+          "provs": [
+            "河北",
+            "海南",
+            "辽宁"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "辽宁(11) · 河北(3) · 海南(1)"
+        },
+        "2026-11-04": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 9,
+          "prov_count": 7,
+          "unified_prov_count": 7,
+          "provs": [
+            "四川",
+            "山东",
+            "山西",
+            "河北",
+            "海南",
+            "湖南",
+            "辽宁"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "山东(9) · 辽宁(5) · 山西(3) · 四川(2) · 河北(1) · 海南(1) · 湖南(1)"
+        },
+        "2026-11-05": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 13,
+          "prov_count": 5,
+          "unified_prov_count": 5,
+          "provs": [
+            "四川",
+            "山东",
+            "山西",
+            "湖北",
+            "湖南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "山东(17) · 山西(4) · 四川(2) · 湖北(1) · 湖南(1)"
+        },
+        "2026-11-06": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 16,
+          "prov_count": 5,
+          "unified_prov_count": 5,
+          "provs": [
+            "四川",
+            "山东",
+            "山西",
+            "湖北",
+            "湖南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "山东(21) · 山西(4) · 四川(2) · 湖北(1) · 湖南(1)"
+        },
+        "2026-11-09": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 15,
+          "prov_count": 5,
+          "unified_prov_count": 5,
+          "provs": [
+            "四川",
+            "山东",
+            "山西",
+            "广东",
+            "浙江"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "广州哈罗国际校",
+            "广州法国国际学校（LFIC）"
+          ],
+          "detail": "山东(13) · 广东(3) · 四川(2) · 山西(1) · 浙江(1)"
+        },
+        "2026-11-10": {
+          "tier": "wave",
+          "wave": "早波·北鲁晋川湘",
+          "n": 9,
+          "prov_count": 4,
+          "unified_prov_count": 4,
+          "provs": [
+            "四川",
+            "山东",
+            "广东",
+            "浙江"
+          ],
+          "gba_unified": [],
+          "gba_schools": [
+            "广州哈罗国际校",
+            "广州法国国际学校（LFIC）"
+          ],
+          "detail": "山东(5) · 广东(3) · 四川(2) · 浙江(1)"
+        },
+        "2026-11-11": {
+          "tier": "gba_peak",
+          "wave": "第一主峰·佛山+12省",
+          "n": 23,
+          "prov_count": 10,
+          "unified_prov_count": 10,
+          "provs": [
+            "云南",
+            "四川",
+            "安徽",
+            "山东",
+            "山西",
+            "广东",
+            "浙江",
+            "湖南",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [
+            "佛山(全市614校)"
+          ],
+          "gba_schools": [
+            "广州市第八十六中学",
+            "广州法国国际学校（LFIC）"
+          ],
+          "detail": "四川(12) · 浙江(12) · 山西(6) · 广东(3) · 安徽(2) · 山东(2) · 湖南(2) · 福建(2) · 云南(1) · 重庆(1)"
+        },
+        "2026-11-12": {
+          "tier": "gba_peak",
+          "wave": "第一主峰·佛山+12省",
+          "n": 29,
+          "prov_count": 11,
+          "unified_prov_count": 11,
+          "provs": [
+            "云南",
+            "四川",
+            "安徽",
+            "山东",
+            "山西",
+            "广东",
+            "浙江",
+            "湖北",
+            "湖南",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [
+            "佛山(全市614校)"
+          ],
+          "gba_schools": [
+            "广州市第八十六中学",
+            "广州法国国际学校（LFIC）"
+          ],
+          "detail": "浙江(15) · 四川(10) · 山西(6) · 湖南(6) · 广东(3) · 重庆(3) · 云南(2) · 安徽(2) · 山东(2) · 湖北(2) · 福建(2)"
+        },
+        "2026-11-13": {
+          "tier": "gba_peak",
+          "wave": "第一主峰·佛山+12省",
+          "n": 36,
+          "prov_count": 12,
+          "unified_prov_count": 12,
+          "provs": [
+            "云南",
+            "内蒙古",
+            "四川",
+            "安徽",
+            "山东",
+            "山西",
+            "广东",
+            "浙江",
+            "湖北",
+            "湖南",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [
+            "佛山(全市614校)"
+          ],
+          "gba_schools": [
+            "广州法国国际学校（LFIC）"
+          ],
+          "detail": "浙江(17) · 四川(10) · 山西(8) · 湖南(8) · 山东(4) · 云南(3) · 重庆(3) · 安徽(2) · 广东(2) · 湖北(2) · 福建(2) · 内蒙古(1)"
+        },
+        "2026-11-16": {
+          "tier": "peak",
+          "wave": "超级主峰·深圳+14省",
+          "n": 35,
+          "prov_count": 14,
+          "unified_prov_count": 14,
+          "provs": [
+            "云南",
+            "内蒙古",
+            "四川",
+            "安徽",
+            "山东",
+            "山西",
+            "江苏",
+            "浙江",
+            "湖北",
+            "湖南",
+            "福建",
+            "贵州",
+            "重庆",
+            "陕西"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "浙江(14) · 安徽(8) · 江苏(8) · 湖南(8) · 贵州(8) · 山东(4) · 福建(3) · 四川(2) · 山西(2) · 云南(1) · 内蒙古(1) · 湖北(1) · 重庆(1) · 陕西(1)"
+        },
+        "2026-11-17": {
+          "tier": "gba_peak",
+          "wave": "超级主峰·深圳+14省",
+          "n": 30,
+          "prov_count": 13,
+          "unified_prov_count": 13,
+          "provs": [
+            "内蒙古",
+            "四川",
+            "安徽",
+            "山东",
+            "山西",
+            "广东",
+            "江苏",
+            "浙江",
+            "湖北",
+            "湖南",
+            "福建",
+            "贵州",
+            "陕西"
+          ],
+          "gba_unified": [
+            "深圳(全市义务教育)"
+          ],
+          "gba_schools": [],
+          "detail": "浙江(10) · 贵州(9) · 安徽(8) · 江苏(8) · 湖南(4) · 山东(3) · 福建(3) · 四川(2) · 山西(2) · 内蒙古(1) · 广东(1) · 湖北(1) · 陕西(1)"
+        },
+        "2026-11-18": {
+          "tier": "gba_peak",
+          "wave": "超级主峰·深圳+14省",
+          "n": 46,
+          "prov_count": 14,
+          "unified_prov_count": 14,
+          "provs": [
+            "云南",
+            "四川",
+            "安徽",
+            "山东",
+            "广东",
+            "江苏",
+            "浙江",
+            "海南",
+            "湖南",
+            "甘肃",
+            "福建",
+            "贵州",
+            "重庆",
+            "陕西"
+          ],
+          "gba_unified": [
+            "深圳(全市义务教育)"
+          ],
+          "gba_schools": [],
+          "detail": "江苏(23) · 福建(19) · 四川(17) · 安徽(12) · 浙江(10) · 贵州(9) · 重庆(9) · 海南(6) · 广东(3) · 湖南(3) · 云南(1) · 山东(1) · 甘肃(1) · 陕西(1)"
+        },
+        "2026-11-19": {
+          "tier": "gba_peak",
+          "wave": "超级主峰·深圳+14省",
+          "n": 31,
+          "prov_count": 13,
+          "unified_prov_count": 13,
+          "provs": [
+            "云南",
+            "四川",
+            "安徽",
+            "广东",
+            "江苏",
+            "浙江",
+            "海南",
+            "湖北",
+            "湖南",
+            "甘肃",
+            "福建",
+            "贵州",
+            "重庆"
+          ],
+          "gba_unified": [
+            "深圳(全市义务教育)"
+          ],
+          "gba_schools": [],
+          "detail": "重庆(26) · 福建(16) · 四川(15) · 江苏(15) · 安徽(6) · 海南(6) · 云南(5) · 广东(3) · 浙江(2) · 湖北(2) · 湖南(1) · 甘肃(1) · 贵州(1)"
+        },
+        "2026-11-20": {
+          "tier": "gba_peak",
+          "wave": "超级主峰·深圳+14省",
+          "n": 33,
+          "prov_count": 12,
+          "unified_prov_count": 12,
+          "provs": [
+            "云南",
+            "四川",
+            "安徽",
+            "广东",
+            "江苏",
+            "浙江",
+            "海南",
+            "湖北",
+            "湖南",
+            "甘肃",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [
+            "深圳(全市义务教育)"
+          ],
+          "gba_schools": [],
+          "detail": "重庆(30) · 福建(16) · 四川(15) · 江苏(15) · 云南(7) · 安徽(6) · 海南(6) · 广东(3) · 浙江(2) · 湖北(2) · 湖南(1) · 甘肃(1)"
+        },
+        "2026-11-23": {
+          "tier": "wave",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 9,
+          "prov_count": 5,
+          "unified_prov_count": 5,
+          "provs": [
+            "云南",
+            "四川",
+            "安徽",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "重庆(20) · 福建(9) · 四川(7) · 云南(3) · 安徽(2)"
+        },
+        "2026-11-24": {
+          "tier": "wave",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 6,
+          "prov_count": 4,
+          "unified_prov_count": 4,
+          "provs": [
+            "云南",
+            "四川",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "福建(9) · 四川(7) · 重庆(3) · 云南(1)"
+        },
+        "2026-11-25": {
+          "tier": "wave",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 15,
+          "prov_count": 6,
+          "unified_prov_count": 6,
+          "provs": [
+            "云南",
+            "四川",
+            "浙江",
+            "海南",
+            "湖南",
+            "福建"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "福建(28) · 四川(12) · 海南(7) · 云南(1) · 浙江(1) · 湖南(1)"
+        },
+        "2026-11-26": {
+          "tier": "peak",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 20,
+          "prov_count": 10,
+          "unified_prov_count": 10,
+          "provs": [
+            "云南",
+            "四川",
+            "新疆",
+            "江苏",
+            "浙江",
+            "海南",
+            "湖北",
+            "湖南",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "福建(21) · 海南(7) · 四川(5) · 云南(2) · 江苏(2) · 重庆(2) · 新疆(1) · 浙江(1) · 湖北(1) · 湖南(1)"
+        },
+        "2026-11-27": {
+          "tier": "peak",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 22,
+          "prov_count": 10,
+          "unified_prov_count": 10,
+          "provs": [
+            "云南",
+            "四川",
+            "新疆",
+            "江苏",
+            "浙江",
+            "海南",
+            "湖北",
+            "湖南",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "福建(22) · 海南(7) · 四川(5) · 云南(4) · 江苏(2) · 重庆(2) · 新疆(1) · 浙江(1) · 湖北(1) · 湖南(1)"
+        },
+        "2026-11-30": {
+          "tier": "wave",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 16,
+          "prov_count": 6,
+          "unified_prov_count": 6,
+          "provs": [
+            "云南",
+            "内蒙古",
+            "新疆",
+            "江苏",
+            "福建",
+            "重庆"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "内蒙古(15) · 福建(5) · 云南(2) · 江苏(2) · 新疆(1) · 重庆(1)"
+        },
+        "2026-12-01": {
+          "tier": "local",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 7,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "内蒙古",
+            "福建"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "内蒙古(10) · 福建(4)"
+        },
+        "2026-12-02": {
+          "tier": "local",
+          "wave": "错峰尾波·甬闽苏蒙琼",
+          "n": 7,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "内蒙古",
+            "福建"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "内蒙古(10) · 福建(4)"
+        },
+        "2026-12-07": {
+          "tier": "local",
+          "wave": "12月零星收尾",
+          "n": 2,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "内蒙古"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "内蒙古(2)"
+        },
+        "2026-12-08": {
+          "tier": "local",
+          "wave": "12月零星收尾",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "内蒙古"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "内蒙古(1)"
+        },
+        "2026-12-09": {
+          "tier": "local",
+          "wave": "12月零星收尾",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "内蒙古"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "内蒙古(1)"
+        },
+        "2026-12-18": {
+          "tier": "local",
+          "wave": "12月零星收尾",
+          "n": 1,
+          "prov_count": 1,
+          "unified_prov_count": 1,
+          "provs": [
+            "海南"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "海南(2)"
+        },
+        "2026-12-21": {
+          "tier": "local",
+          "wave": "12月零星收尾",
+          "n": 2,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "海南",
+            "福建"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "海南(2) · 福建(1)"
+        },
+        "2026-12-22": {
+          "tier": "local",
+          "wave": "12月零星收尾",
+          "n": 2,
+          "prov_count": 2,
+          "unified_prov_count": 2,
+          "provs": [
+            "海南",
+            "福建"
+          ],
+          "gba_unified": [],
+          "gba_schools": [],
+          "detail": "海南(2) · 福建(1)"
+        },
+        "2026-11-14": {
+          "tier": "gba_weekend",
+          "wave": "第一主峰·佛山连休周末",
+          "n": 0,
+          "prov_count": 15,
+          "unified_prov_count": 15,
+          "provs": [
+            "广东",
+            "浙江",
+            "江苏",
+            "四川",
+            "湖南",
+            "山东",
+            "山西",
+            "安徽",
+            "福建",
+            "重庆",
+            "贵州",
+            "云南",
+            "陕西",
+            "湖北",
+            "内蒙古"
+          ],
+          "gba_unified": [
+            "佛山连休(11/11-15第4天)"
+          ],
+          "gba_schools": [],
+          "detail": "广东 · 浙江 · 江苏 · 四川 · 湖南 · 山东 · 山西 · 安徽 · 福建 · 重庆 · 贵州 · 云南 · 陕西 · 湖北 · 内蒙古（周末连休）"
+        },
+        "2026-11-15": {
+          "tier": "gba_weekend",
+          "wave": "第一主峰·佛山连休周末",
+          "n": 0,
+          "prov_count": 15,
+          "unified_prov_count": 15,
+          "provs": [
+            "广东",
+            "浙江",
+            "江苏",
+            "四川",
+            "湖南",
+            "山东",
+            "山西",
+            "安徽",
+            "福建",
+            "重庆",
+            "贵州",
+            "云南",
+            "陕西",
+            "湖北",
+            "内蒙古"
+          ],
+          "gba_unified": [
+            "佛山连休(11/11-15末日)"
+          ],
+          "gba_schools": [],
+          "detail": "广东 · 浙江 · 江苏 · 四川 · 湖南 · 山东 · 山西 · 安徽 · 福建 · 重庆 · 贵州 · 云南 · 陕西 · 湖北 · 内蒙古（周末连休）"
+        },
+        "2026-11-21": {
+          "tier": "gba_weekend",
+          "wave": "超级主峰·深圳/清远连休周末",
+          "n": 0,
+          "prov_count": 13,
+          "unified_prov_count": 13,
+          "provs": [
+            "广东",
+            "江苏",
+            "浙江",
+            "四川",
+            "福建",
+            "湖南",
+            "贵州",
+            "安徽",
+            "海南",
+            "重庆",
+            "云南",
+            "湖北",
+            "甘肃"
+          ],
+          "gba_unified": [
+            "深圳连休(11/17-22第5天)",
+            "清远连休"
+          ],
+          "gba_schools": [],
+          "detail": "广东 · 江苏 · 浙江 · 四川 · 福建 · 湖南 · 贵州 · 安徽 · 海南 · 重庆 · 云南 · 湖北 · 甘肃（周末连休）"
+        },
+        "2026-11-22": {
+          "tier": "gba_weekend",
+          "wave": "超级主峰·深圳/清远连休周末",
+          "n": 0,
+          "prov_count": 13,
+          "unified_prov_count": 13,
+          "provs": [
+            "广东",
+            "江苏",
+            "浙江",
+            "四川",
+            "福建",
+            "湖南",
+            "贵州",
+            "安徽",
+            "海南",
+            "重庆",
+            "云南",
+            "湖北",
+            "甘肃"
+          ],
+          "gba_unified": [
+            "深圳连休(11/17-22末日)",
+            "清远连休"
+          ],
+          "gba_schools": [],
+          "detail": "广东 · 江苏 · 浙江 · 四川 · 福建 · 湖南 · 贵州 · 安徽 · 海南 · 重庆 · 云南 · 湖北 · 甘肃（周末连休）"
+        }
+      },
+      "parkWaves": {
+        "op": {
+          "park_name": "香港海洋公园",
+          "base_baidu_all": 220.7,
+          "max_demand_exposure_pct": 56.2,
+          "exposure_corr_t0": -0.246,
+          "best_lead_days": 6,
+          "best_lead_corr": 0.265,
+          "waves": [
+            {
+              "id": "w0",
+              "label": "双节桥接(9/28-30)",
+              "key_regions": "杭州十区 · 河北3市 · 湾区9校",
+              "days": 3,
+              "baidu_avg": 245.3,
+              "baidu_lift": 1.11,
+              "baidu_max": 254,
+              "xhs_posts_avg": 2.0
+            },
+            {
+              "id": "w1",
+              "label": "早波+哈啰喂(10/29-11/06)",
+              "key_regions": "辽宁 · 山东大部 · 晋冀 · 川南充达州",
+              "days": 9,
+              "baidu_avg": 540.2,
+              "baidu_lift": 2.45,
+              "baidu_max": 788,
+              "xhs_posts_avg": 3.0
+            },
+            {
+              "id": "w2",
+              "label": "第一主峰(11/11-15)",
+              "key_regions": "佛山全市614校 + 浙川湘晋皖12省",
+              "days": 5,
+              "baidu_avg": 224.6,
+              "baidu_lift": 1.02,
+              "baidu_max": 250,
+              "xhs_posts_avg": 1.8
+            },
+            {
+              "id": "w3",
+              "label": "超级主峰(11/16-22)",
+              "key_regions": "深圳全市+清远549校 + 苏黔川闽14省",
+              "days": 7,
+              "baidu_avg": 224.7,
+              "baidu_lift": 1.02,
+              "baidu_max": 250,
+              "xhs_posts_avg": 2.3
+            },
+            {
+              "id": "w4",
+              "label": "错峰尾波(11/23-25实测)",
+              "key_regions": "宁波605校 · 厦门375校 · 泉莆琼(延至12/02)",
+              "days": 3,
+              "baidu_avg": 214.3,
+              "baidu_lift": 0.97,
+              "baidu_max": 218,
+              "xhs_posts_avg": 0.0
+            }
+          ]
+        },
+        "hkdl": {
+          "park_name": "香港迪士尼乐园",
+          "base_baidu_all": 534.6,
+          "max_demand_exposure_pct": 67.4,
+          "exposure_corr_t0": 0.622,
+          "best_lead_days": 0,
+          "best_lead_corr": 0.622,
+          "waves": [
+            {
+              "id": "w0",
+              "label": "双节桥接(9/28-30)",
+              "key_regions": "杭州十区 · 河北3市 · 湾区9校",
+              "days": 3,
+              "baidu_avg": 565.7,
+              "baidu_lift": 1.06,
+              "baidu_max": 617,
+              "xhs_posts_avg": 1.3
+            },
+            {
+              "id": "w1",
+              "label": "早波+哈啰喂(10/29-11/06)",
+              "key_regions": "辽宁 · 山东大部 · 晋冀 · 川南充达州",
+              "days": 9,
+              "baidu_avg": 478.3,
+              "baidu_lift": 0.89,
+              "baidu_max": 526,
+              "xhs_posts_avg": 3.4
+            },
+            {
+              "id": "w2",
+              "label": "第一主峰(11/11-15)",
+              "key_regions": "佛山全市614校 + 浙川湘晋皖12省",
+              "days": 5,
+              "baidu_avg": 606.0,
+              "baidu_lift": 1.13,
+              "baidu_max": 646,
+              "xhs_posts_avg": 8.2
+            },
+            {
+              "id": "w3",
+              "label": "超级主峰(11/16-22)",
+              "key_regions": "深圳全市+清远549校 + 苏黔川闽14省",
+              "days": 7,
+              "baidu_avg": 587.1,
+              "baidu_lift": 1.1,
+              "baidu_max": 729,
+              "xhs_posts_avg": 12.1
+            },
+            {
+              "id": "w4",
+              "label": "错峰尾波(11/23-25实测)",
+              "key_regions": "宁波605校 · 厦门375校 · 泉莆琼(延至12/02)",
+              "days": 3,
+              "baidu_avg": 530.7,
+              "baidu_lift": 0.99,
+              "baidu_max": 548,
+              "xhs_posts_avg": 0.0
+            }
+          ]
+        },
+        "us": {
+          "park_name": "环球影城(北环/USJ)",
+          "base_baidu_all": 604.7,
+          "max_demand_exposure_pct": 46.4,
+          "exposure_corr_t0": 0.093,
+          "best_lead_days": 7,
+          "best_lead_corr": 0.216,
+          "waves": [
+            {
+              "id": "w0",
+              "label": "双节桥接(9/28-30)",
+              "key_regions": "杭州十区 · 河北3市 · 湾区9校",
+              "days": 3,
+              "baidu_avg": 638.7,
+              "baidu_lift": 1.06,
+              "baidu_max": 675,
+              "xhs_posts_avg": 1.7
+            },
+            {
+              "id": "w1",
+              "label": "早波+哈啰喂(10/29-11/06)",
+              "key_regions": "辽宁 · 山东大部 · 晋冀 · 川南充达州",
+              "days": 9,
+              "baidu_avg": 627.7,
+              "baidu_lift": 1.04,
+              "baidu_max": 724,
+              "xhs_posts_avg": 1.4
+            },
+            {
+              "id": "w2",
+              "label": "第一主峰(11/11-15)",
+              "key_regions": "佛山全市614校 + 浙川湘晋皖12省",
+              "days": 5,
+              "baidu_avg": 571.2,
+              "baidu_lift": 0.94,
+              "baidu_max": 622,
+              "xhs_posts_avg": 3.0
+            },
+            {
+              "id": "w3",
+              "label": "超级主峰(11/16-22)",
+              "key_regions": "深圳全市+清远549校 + 苏黔川闽14省",
+              "days": 7,
+              "baidu_avg": 533.9,
+              "baidu_lift": 0.88,
+              "baidu_max": 668,
+              "xhs_posts_avg": 0.7
+            },
+            {
+              "id": "w4",
+              "label": "错峰尾波(11/23-25实测)",
+              "key_regions": "宁波605校 · 厦门375校 · 泉莆琼(延至12/02)",
+              "days": 3,
+              "baidu_avg": 488.0,
+              "baidu_lift": 0.81,
+              "baidu_max": 499,
+              "xhs_posts_avg": 0.0
+            }
+          ]
+        },
+        "cl": {
+          "park_name": "珠海长隆海洋王国",
+          "base_baidu_all": 346.0,
+          "max_demand_exposure_pct": 76.0,
+          "exposure_corr_t0": 0.695,
+          "best_lead_days": 7,
+          "best_lead_corr": 0.696,
+          "waves": [
+            {
+              "id": "w0",
+              "label": "双节桥接(9/28-30)",
+              "key_regions": "杭州十区 · 河北3市 · 湾区9校",
+              "days": 3,
+              "baidu_avg": 429.7,
+              "baidu_lift": 1.24,
+              "baidu_max": 435,
+              "xhs_posts_avg": 1.7
+            },
+            {
+              "id": "w1",
+              "label": "早波+哈啰喂(10/29-11/06)",
+              "key_regions": "辽宁 · 山东大部 · 晋冀 · 川南充达州",
+              "days": 9,
+              "baidu_avg": 349.2,
+              "baidu_lift": 1.01,
+              "baidu_max": 407,
+              "xhs_posts_avg": 6.0
+            },
+            {
+              "id": "w2",
+              "label": "第一主峰(11/11-15)",
+              "key_regions": "佛山全市614校 + 浙川湘晋皖12省",
+              "days": 5,
+              "baidu_avg": 397.4,
+              "baidu_lift": 1.15,
+              "baidu_max": 458,
+              "xhs_posts_avg": 11.0
+            },
+            {
+              "id": "w3",
+              "label": "超级主峰(11/16-22)",
+              "key_regions": "深圳全市+清远549校 + 苏黔川闽14省",
+              "days": 7,
+              "baidu_avg": 357.6,
+              "baidu_lift": 1.03,
+              "baidu_max": 437,
+              "xhs_posts_avg": 5.1
+            },
+            {
+              "id": "w4",
+              "label": "错峰尾波(11/23-25实测)",
+              "key_regions": "宁波605校 · 厦门375校 · 泉莆琼(延至12/02)",
+              "days": 3,
+              "baidu_avg": 344.7,
+              "baidu_lift": 1.0,
+              "baidu_max": 359,
+              "xhs_posts_avg": 0.0
+            }
+          ]
+        }
       }
     }
   }
