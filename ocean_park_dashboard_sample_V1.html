@@ -965,7 +965,7 @@
       <!-- Pure Xiaohongshu Data Provenance Banner -->
       <div class="sample-banner">
         <div class="sample-banner-left">
-          <span class="tag tag-lime">20,229条 LLM加权 (17,890有效)</span>
+          <span class="tag tag-lime">20,229条 (17,890有效)</span>
           <span class="tag tag-blue">海洋公园 (467帖 / 3,390评)</span>
           <span class="tag tag-rose">香港迪士尼 (540帖 / 2,797评)</span>
           <span class="tag tag-indigo">环球影城 (499帖 / 6,923评)</span>
@@ -1071,7 +1071,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title" id="m1LeftTitle">已识别主客群 MECE 占比对比（四园对标）</div>
-                <div class="card-desc" id="m1LeftDesc">正交双轴：五大互斥主客群（亲子家庭 / 暴走式游玩 / 打卡出片 / 长辈同行 / 泛大众）</div>
+                <div class="card-desc" id="m1LeftDesc">五大客群（亲子家庭 / 打卡出片 / 暴走式游玩 / 长辈同行 / 泛大众）</div>
               </div>
               <span class="tag tag-muted" id="m1ParkBadge">四园对标</span>
             </div>
@@ -1082,7 +1082,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title" id="m1RightTitle">跨城/跨境旅居渗透率 &amp; 三段式星期分布</div>
-                <div class="card-desc">横向 100%：周二-四错峰 / 周一五衔接 / 周末(六-日)</div>
+                <div class="card-desc">周二-四错峰 / 周一五衔接 / 周末(六-日)</div>
               </div>
             </div>
             <div id="weekdaySplitBox" style="display:flex;flex-direction:column;gap:13px;"></div>
@@ -1114,11 +1114,11 @@
           <div class="card-header">
             <div>
               <div class="card-title">
-                <span id="siM1Title">百度搜索指数实测：地域 IP 盲区补齐 &amp; 人群画像 TGI</span>
+                <span id="siM1Title">百度搜索指数：地域 IP &amp; 人群画像</span>
                 <span class="tag tag-green" id="siM1StatusTag">网页端实测 · 已核验</span>
                 <span class="tag tag-muted">百度搜索指数 34 省市(含香港) × 全网分布 TGI</span>
               </div>
-              <div class="card-desc">直接补齐小红书样本缺失地域 IP 的短板，对比四园广东/香港/跨省搜索分布与年龄/性别 TGI（实测采集 2026-11-26）</div>
+              <div class="card-desc">对比四园广东/香港/跨省搜索分布与年龄/性别</div>
             </div>
             <div class="segmented" id="siM1ParkTabs">
               <button class="seg-btn active" data-sipark="op">海洋公园</button>
@@ -1157,7 +1157,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title" id="m2LeftTitle">游前决策动因（四园对标）</div>
-                <div class="card-desc" id="m2LeftDesc">对比四园入园拉力、劝退阻滞与消费升级覆盖率，定位核心决策卡点</div>
+                <div class="card-desc" id="m2LeftDesc"></div>
               </div>
               <span class="tag tag-muted" id="m2ParkBadge">四园对标</span>
             </div>
@@ -1168,7 +1168,6 @@
             <div class="card-header">
               <div>
                 <div class="card-title" id="m2RightTitle">评论区行前咨询漏斗（Pre-Visit Q&amp;A）</div>
-                <div class="card-desc">高转化潜客在小红书评论区问得最多的 Top 卡点</div>
               </div>
             </div>
             <div id="consultFunnelBox" style="display:flex;flex-direction:column;gap:11px;"></div>
@@ -1180,11 +1179,10 @@
           <div class="card-header">
             <div>
               <div class="card-title">
-                <span id="siM2Title">百度搜索指数 180 天先导预警 &amp; 门票/攻略意图词实测</span>
+                <span id="siM2Title">百度搜索指数 180 天先导预警 &amp; 意图词</span>
                 <span class="tag tag-green" id="siM2StatusTag">网页端实测 · 已核验</span>
                 <span class="tag tag-blue">180 天日级百度 × 四园真实小红书</span>
               </div>
-              <div class="card-desc">整合百度整体/移动日级搜索与实测已收录的「门票」「攻略」意图词，叠加四园真实小红书 7 日平滑发帖/咨询曲线，测算 Lead-Lag 相关性与近 7 日预警</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <div class="segmented" id="siM2ParkTabs">
@@ -1552,7 +1550,7 @@
 // 0. BAKED TEXT OVERRIDES (UPDATED AUTOMATICALLY ON HTML EXPORT)
 // =========================================================================
 /* __TEXT_OVERRIDES_START__ */
-const BAKED_STAMP = 1795680851712;
+const BAKED_STAMP = 1795842805784;
 const BAKED_TEXT_OVERRIDES = {};
 /* __TEXT_OVERRIDES_END__ */
 // =========================================================================
@@ -1849,11 +1847,11 @@ const PREVISIT_SINGLE = {
       { group: "3. 消费升级", name: "3.1 交通接驳、年卡及含餐消费方案", pct: 15.2, meta: "71 帖 · 远低于长隆(46.6%)与港迪(28.7%)，商业化蓝海" },
     ],
     consult: [
-      { t: "门票/年卡优惠、团购渠道与预约购票规则", n: "252 条", pct: 100 },
-      { t: "南港岛线/口岸跨境接驳与缆车/海洋列车", n: "81 条", pct: 32 },
-      { t: "天气穿搭、人流择期与周中/周末对比", n: "79 条", pct: 31 },
-      { t: "大熊猫馆/机动项目开放与儿童身高要求", n: "63 条", pct: 25 },
-      { t: "山上/山下动线游玩顺序与一日游耗时", n: "54 条", pct: 21 },
+      { t: "门票/年卡优惠、团购渠道与预约购票规则", n: "252 条 (22.6%)", pct: 100, qPct: 22.6 },
+      { t: "南港岛线/口岸跨境接驳与缆车/海洋列车", n: "81 条 (7.3%)", pct: 32, qPct: 7.3 },
+      { t: "天气穿搭、人流择期与周中/周末对比", n: "79 条 (7.1%)", pct: 31, qPct: 7.1 },
+      { t: "大熊猫馆/机动项目开放与儿童身高要求", n: "63 条 (5.7%)", pct: 25, qPct: 5.7 },
+      { t: "山上/山下动线游玩顺序与一日游耗时", n: "54 条 (4.9%)", pct: 21, qPct: 4.9 },
     ]
   },
   hkdl: {
@@ -1870,11 +1868,11 @@ const PREVISIT_SINGLE = {
       { group: "3. 消费升级", name: "3.1 尊享卡 / 早享卡 / 酒店 / 餐券升级", pct: 28.7, meta: "155 帖 · 含三合一餐券与高铁接驳" },
     ],
     consult: [
-      { t: "择期人流预测与开园/烟花时间确认", n: "68 条", pct: 100 },
-      { t: "深圳口岸/地铁换乘、周边酒店与交通接驳", n: "66 条", pct: 97 },
-      { t: "官方 App 绑票、入园预约与改期规则", n: "54 条", pct: 79 },
-      { t: "三合一餐券推荐、自带零食与存包安检", n: "53 条", pct: 78 },
-      { t: "降雨/台风天气穿搭与烟花取消应急", n: "43 条", pct: 63 },
+      { t: "择期人流预测与开园/烟花时间确认", n: "68 条 (6.2%)", pct: 100, qPct: 6.2 },
+      { t: "深圳口岸/地铁换乘、周边酒店与交通接驳", n: "66 条 (6.0%)", pct: 97, qPct: 6.0 },
+      { t: "官方 App 绑票、入园预约与改期规则", n: "54 条 (4.9%)", pct: 79, qPct: 4.9 },
+      { t: "三合一餐券推荐、自带零食与存包安检", n: "53 条 (4.8%)", pct: 78, qPct: 4.8 },
+      { t: "降雨/台风天气穿搭与烟花取消应急", n: "43 条 (3.9%)", pct: 63, qPct: 3.9 },
     ]
   },
   us: {
@@ -1891,11 +1889,11 @@ const PREVISIT_SINGLE = {
       { group: "3. 消费升级", name: "3.1 优速通/官方酒店/行李寄存/交通", pct: 45.9, meta: "229 帖 · 评论提及 749 条" },
     ],
     consult: [
-      { t: "择期人流与开园时间确认", n: "368 条", pct: 100 },
-      { t: "优速通 / 快通 / 早享卡购买决策", n: "292 条", pct: 79 },
-      { t: "整理券抢票与 App 绑票规则", n: "237 条", pct: 64 },
-      { t: "餐饮推荐、自带食品与存包安检", n: "201 条", pct: 55 },
-      { t: "天气穿搭与降雨/大风开闭影响", n: "187 条", pct: 51 },
+      { t: "择期人流与开园时间确认", n: "368 条 (29.2%)", pct: 100, qPct: 29.2 },
+      { t: "优速通 / 快通 / 早享卡购买决策", n: "292 条 (23.2%)", pct: 79, qPct: 23.2 },
+      { t: "整理券抢票与 App 绑票规则", n: "237 条 (18.8%)", pct: 64, qPct: 18.8 },
+      { t: "餐饮推荐、自带食品与存包安检", n: "201 条 (15.9%)", pct: 55, qPct: 15.9 },
+      { t: "天气穿搭与降雨/大风开闭影响", n: "187 条 (14.8%)", pct: 51, qPct: 14.8 },
     ]
   },
   cl: {
@@ -1912,10 +1910,10 @@ const PREVISIT_SINGLE = {
       { group: "3. 消费升级", name: "3.1 住玩酒店套票/年卡/接驳车/童车", pct: 46.6, meta: "219 帖 · 篇均点赞 517" },
     ],
     consult: [
-      { t: "酒店套票、年卡回本与优速通选购", n: "75 条 (5.8%)", pct: 100 },
-      { t: "3 岁免票 / 身高限制与剧场抢座规则", n: "58 条 (4.5%)", pct: 77 },
-      { t: "择期人流、演出场次与开园时间", n: "43 条 (3.3%)", pct: 57 },
-      { t: "餐饮推荐、自带食品、雨衣与童车租赁", n: "29 条 (2.2%)", pct: 39 },
+      { t: "酒店套票、年卡回本与优速通选购", n: "75 条 (5.8%)", pct: 100, qPct: 5.8 },
+      { t: "3 岁免票 / 身高限制与剧场抢座规则", n: "58 条 (4.5%)", pct: 77, qPct: 4.5 },
+      { t: "择期人流、演出场次与开园时间", n: "43 条 (3.3%)", pct: 57, qPct: 3.3 },
+      { t: "餐饮推荐、自带食品、雨衣与童车租赁", n: "29 条 (2.2%)", pct: 39, qPct: 2.2 },
     ]
   }
 };
@@ -2608,7 +2606,7 @@ function renderPersonaView() {
 
   if (pk === "all") {
     setTxt("m1LeftTitle", "已识别主客群 MECE 占比对比（四园对标）");
-    setTxt("m1LeftDesc", "正交双轴：五大互斥主客群（亲子家庭 / 打卡出片 / 暴走式游玩 / 长辈同行 / 泛大众）");
+    setTxt("m1LeftDesc", "五大客群（亲子家庭 / 打卡出片 / 暴走式游玩 / 长辈同行 / 泛大众）");
     if (b1) { b1._scText = undefined; b1.className = "tag tag-muted"; b1.textContent = "四园实测"; }
     const comp = [
       { n:"亲子家庭", op:36.8, hkdl:38.1, us:26.9, cl:69.7 },
@@ -2682,7 +2680,7 @@ function renderPrevisitView() {
 
   if (pk === "all") {
     setTxt("m2LeftTitle", "游前决策动因（四园小红书对标）");
-    setTxt("m2LeftDesc", "对比四园入园拉力、劝退阻滞与消费升级覆盖率，定位核心决策卡点");
+    setTxt("m2LeftDesc", "");
     if (b2) { b2._scText = undefined; b2.className = "tag tag-muted"; b2.textContent = "四园实测"; }
     const comp = [
       { g:"1. 入园拉力", n:"1.1 IP情怀 / 独家动物与项目", op:69.8, hkdl:61.9, us:64.3, cl:63.0 },
@@ -2704,6 +2702,13 @@ function renderPrevisitView() {
       </div>
     </div>`).join("");
 
+    const top1Parks = [
+      { key: "op", label: "海洋公园", tag: "tag-blue", color: "var(--op-color)" },
+      { key: "hkdl", label: "香港迪士尼", tag: "tag-rose", color: "var(--hkdl-color)" },
+      { key: "us", label: "环球影城", tag: "tag-indigo", color: "var(--us-color)" },
+      { key: "cl", label: "长隆", tag: "tag-green", color: "var(--cl-color)" },
+    ];
+    const maxTop1Pct = Math.max(...top1Parks.map(p => PREVISIT_SINGLE[p.key].consult[0].qPct));
     document.getElementById("consultFunnelBox").innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
         <div style="padding:10px;border-radius:9px;background:var(--op-soft);"><div style="font-size:10.5px;color:var(--op-color);font-weight:700;">海洋公园提问率</div><div style="font-size:19px;font-weight:800;">32.8%</div><div style="font-size:10.5px;color:var(--text-muted);">1,113 / 3,390 评</div></div>
@@ -2711,8 +2716,18 @@ function renderPrevisitView() {
         <div style="padding:10px;border-radius:9px;background:var(--us-soft);"><div style="font-size:10.5px;color:var(--us-color);font-weight:700;">环球提问率</div><div style="font-size:19px;font-weight:800;">18.2%</div><div style="font-size:10.5px;color:var(--text-muted);">1,261 / 6,923 评</div></div>
         <div style="padding:10px;border-radius:9px;background:var(--cl-soft);"><div style="font-size:10.5px;color:var(--cl-color);font-weight:700;">长隆提问率</div><div style="font-size:19px;font-weight:800;">25.1%</div><div style="font-size:10.5px;color:var(--text-muted);">1,292 / 5,143 评</div></div>
       </div>
-      <div style="font-size:12px;font-weight:650;margin-top:4px;">海洋公园真实行前咨询卡点 Top 5（建议置顶官方 FAQ）</div>
-      ${PREVISIT_SINGLE.op.consult.map(c => `<div class="h-bar-item"><div class="h-bar-meta"><span>${c.t}</span><span style="color:var(--op-color);font-weight:650;">${c.n}</span></div><div class="h-bar-track"><div class="h-bar-fill" style="width:${c.pct}%;background:var(--op-color);"></div></div></div>`).join("")}
+      <div style="font-size:12px;font-weight:650;margin-top:4px;">四园 Top 1 行前咨询卡点对比 <span style="font-size:11px;font-weight:500;color:var(--text-subtle);">（括号为占本园全部提问评论比）</span></div>
+      ${top1Parks.map(p => {
+        const c = PREVISIT_SINGLE[p.key].consult[0];
+        const w = Math.max(12, Math.round((c.qPct / maxTop1Pct) * 100));
+        return `<div class="h-bar-item">
+          <div class="h-bar-meta" style="gap:6px;">
+            <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;"><span class="tag ${p.tag}" style="flex-shrink:0;">${p.label}</span><span style="overflow:hidden;text-overflow:ellipsis;">${c.t}</span></span>
+            <span style="color:${p.color};font-weight:650;white-space:nowrap;">${c.n}</span>
+          </div>
+          <div class="h-bar-track"><div class="h-bar-fill" style="width:${w}%;background:${p.color};"></div></div>
+        </div>`;
+      }).join("")}
     `;
     return;
   }
@@ -2738,7 +2753,7 @@ function renderPrevisitView() {
       <div style="font-size:28px;font-weight:800;margin:4px 0;">${cfg.kpiVal}</div>
       <div style="font-size:12px;color:var(--text-muted);">${cfg.kpiSub}</div>
     </div>
-    <div style="font-size:12.5px;font-weight:650;margin-top:4px;">${cfg.consultTitle}</div>
+    <div style="font-size:12.5px;font-weight:650;margin-top:4px;">${cfg.consultTitle} <span style="font-size:11px;font-weight:500;color:var(--text-subtle);">（括号为占本园全部提问评论比）</span></div>
     ${cfg.consult.map(c => `<div class="h-bar-item"><div class="h-bar-meta"><span>${c.t}</span><strong style="color:${cfg.color};">${c.n}</strong></div><div class="h-bar-track" style="height:9px;"><div class="h-bar-fill" style="width:${c.pct}%;background:${cfg.color};"></div></div></div>`).join("")}
   `;
 }
@@ -3520,7 +3535,7 @@ function renderSearchIndexModules() {
   // --- M1: Region Top 10 (incl. HK) & Verified Age/Gender TGI vs All-Net ---
   const m1 = P.m1_regions[pk];
   if (m1) {
-    document.getElementById("siM1Title").textContent = `百度搜索指数实测：地域 IP 盲区补齐 & 人群画像 TGI（${m1.park_name}）`;
+    document.getElementById("siM1Title").textContent = "百度搜索指数：地域 IP & 人群画像";
     document.getElementById("siM1RegLabel").textContent = `百度地域分布 Top 10（${m1.region_period} · max=1000）`;
     document.getElementById("siM1ProfLabel").textContent = `年龄分布 vs 百度全网（${m1.profile_period}）`;
     document.getElementById("siM1CrossTag").textContent = `本地核心 ${m1.local_core_share}% / 跨省 ${m1.cross_province_share}%`;
@@ -3571,7 +3586,7 @@ function renderSearchIndexModules() {
   // --- M2: 180-Day Real Baidu Trend + Ticket/Guide Intent + Real XHS ---
   const m2 = P.m2_leading[pk];
   if (m2) {
-    document.getElementById("siM2Title").textContent = `百度搜索指数 180 天先导预警 & 意图词实测（${m2.park_name}）`;
+    document.getElementById("siM2Title").textContent = `百度搜索指数 180 天先导预警 & 意图词（${m2.park_name}）`;
     document.getElementById("siM2BestLeadTag").textContent = `峰值相关：${m2.best_lead.label} (r=${m2.best_lead.pearson_r})`;
 
     document.getElementById("siM2AlertStrip").innerHTML = snap.parks.map(p => {
