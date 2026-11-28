@@ -170,25 +170,27 @@
     padding: 1px 6px; border-radius: 99px;
   }
   .brand-sub { font-size: 11px; color: var(--text-muted); }
+  .brand-sub:empty { display: none; }
   .sidebar.collapsed .brand-text,
   .sidebar.collapsed .nav-group-label,
   .sidebar.collapsed .nav-label,
   .sidebar.collapsed .nav-badge,
   .sidebar.collapsed .sidebar-footer-text { display: none; }
 
-  .sidebar-nav { flex: 1; padding: 12px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
-  .nav-group { display: flex; flex-direction: column; gap: 3px; }
+  .sidebar-nav { flex: 1; padding: 12px clamp(7px, 0.75vw, 10px); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 15px; }
+  .nav-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .nav-group-label { font-size: 10.5px; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; }
   .nav-item {
-    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; gap: clamp(6px, 0.7vw, 10px); padding: 8px clamp(7px, 0.75vw, 10px); border-radius: var(--radius-sm);
     color: var(--text-muted); cursor: pointer; border: 1px solid transparent; background: transparent;
-    width: 100%; text-align: left; font-size: 13px; font-weight: 500; transition: all 0.15s; white-space: nowrap;
+    width: 100%; min-width: 0; overflow: hidden; text-align: left; font-size: clamp(11.5px, 0.9vw, 13px); font-weight: 500; transition: all 0.15s; white-space: nowrap;
   }
   .sidebar.collapsed .nav-item { justify-content: center; padding: 9px 0; }
   .nav-item:hover { background: var(--surface-hover); color: var(--text); }
   .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 650; border-color: rgba(0, 85, 178, 0.20); }
-  .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; stroke-width: 1.85; }
-  .nav-badge { margin-left: auto; font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; }
+  .nav-item svg { width: clamp(15px, 1.2vw, 17px); height: clamp(15px, 1.2vw, 17px); flex-shrink: 0; stroke-width: 1.85; }
+  .nav-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-badge { margin-left: auto; flex-shrink: 0; font-size: clamp(9.5px, 0.74vw, 10.5px); padding: 1px 6px; border-radius: 99px; background: var(--surface-2); color: var(--text-muted); font-weight: 600; white-space: nowrap; }
   .nav-item.active .nav-badge { background: rgba(0, 85, 178, 0.14); color: var(--primary); }
 
   .sidebar-footer { padding: 11px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
@@ -740,6 +742,30 @@
   }
   .drawer-section { padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.65; }
   .drawer-section h4 { font-size: 13px; color: var(--primary); margin-bottom: 5px; }
+  .algo-callout {
+    margin: 9px 0; padding: 10px 12px; border-radius: 8px;
+    background: rgba(0, 85, 178, 0.06); border: 1px solid rgba(0, 85, 178, 0.22);
+    border-left: 3.5px solid var(--primary); font-size: 12px; line-height: 1.6;
+  }
+  .algo-callout-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .math-box {
+    margin: 8px 0 6px; padding: 8px 10px; border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--text);
+  }
+  .math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.3; }
+  .math-num { border-bottom: 1.5px solid var(--text); padding: 0 8px 3px; text-align: center; }
+  .math-den { padding: 3px 8px 0; text-align: center; color: var(--text-muted); }
+  .algo-eg {
+    font-size: 11px; color: var(--text-muted); margin-top: 4px;
+    padding-top: 5px; border-top: 1px dashed var(--border);
+  }
+  .algo-link {
+    background: transparent; border: none; padding: 0; color: var(--primary);
+    font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .algo-link:hover { opacity: 0.8; }
 
   /* ===== Open-Slide Presentation Mode ===== */
   .slide-overlay { display: none; position: fixed; inset: 0; z-index: 100; background: #09090b; color: #fafafa; flex-direction: column; }
@@ -906,33 +932,51 @@
     border-color: var(--primary);
   }
   .info-tip .tip-pop {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
     position: absolute;
-    top: calc(100% + 5px);
+    top: calc(100% + 6px);
     left: 0;
     z-index: 90;
-    width: 216px;
+    width: 224px;
     max-width: 72vw;
-    padding: 6px 8px;
+    padding: 7px 9px;
     border-radius: 7px;
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(15, 23, 42, 0.96);
     color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
     font-size: 10.5px;
     font-weight: 450;
-    line-height: 1.42;
+    line-height: 1.45;
     letter-spacing: 0;
     white-space: normal;
     text-align: left;
     pointer-events: none;
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: text;
+    transition: opacity 0.12s ease 0.15s, visibility 0.12s ease 0.15s;
+  }
+  .info-tip .tip-pop::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    top: -12px;
+    height: 14px;
   }
   .info-tip.tip-right .tip-pop {
     left: auto;
     right: 0;
   }
-  .info-tip:hover .tip-pop, .info-tip:focus-within .tip-pop {
-    display: block;
+  .info-tip:hover .tip-pop,
+  .info-tip:focus-within .tip-pop,
+  .info-tip .tip-pop:hover {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
   .kpi-mini-visual {
     margin-top: auto;
@@ -993,7 +1037,7 @@
 
   /* ===== Global Fluid Auto-Adaptation Across All Modules ===== */
   .sidebar {
-    width: clamp(208px, 17vw, 244px);
+    width: clamp(216px, 17.8vw, 256px);
   }
   .topbar {
     padding: 8px clamp(12px, 1.8vw, 20px);
@@ -1167,7 +1211,7 @@
       <div class="brand-mark">OP</div>
       <div class="brand-text">
         <span class="brand-title">Ocean Park <span class="lime-pill">小红书版</span></span>
-        <span class="brand-sub">海洋公园 × 港迪 × 环球 × 长隆</span>
+        <span class="brand-sub"></span>
       </div>
     </div>
 
@@ -1532,7 +1576,7 @@
               <div>
                 <div class="card-title">
                   <span id="m3LeftTitle">园内 5 大体验维度：宣传预期 vs 入园实测</span>
-                  <span class="info-tip" tabindex="0">i<span class="tip-pop">满分 100 分，60 分为及格线（低于 60 分说明差评占优）。“预期”取自游记主帖评分，“实测”取自评论区真实反馈；切换顶栏单个园区可展开好中差比例条与代表赞/槽原声。</span></span>
+                  <span class="info-tip" tabindex="0">i<span class="tip-pop">满分 100 分，60 分为及格线（低于 60 分说明差评占优）。“预期”取自游记主帖，“实测”取自评论区真实反馈；单园视图中的绿/灰/红百分比均为按点赞/收藏对数加权后的声量占比（非简单条数比例），点击「方法与口径」可查完整公式。</span></span>
                 </div>
                 <div class="card-desc" id="m3LeftDesc">四园对标展示各园实测满意度与预期落差；切换顶栏单园可展开好中差双条与赞/槽原声</div>
               </div>
@@ -1739,8 +1783,21 @@
     </div>
 
     <div class="drawer-section">
-      <h4>2. 游客满意度评分、热度加权与 60 分及格线公式</h4>
-      <div>• <strong>AI 逐条语义评估（20,229 条）</strong>：逐条识别粤语/网络用语、反讽及“先夸后贬”转折句式，输出 5 大体验维度与情绪得分 <code>base_score ∈ [-1.00, +1.00]</code>；自动剔除 <strong>2,339 条</strong>广告/代购/无关闲聊噪音（11.6%），保留 <strong>17,890 条</strong>有效样本（1,902 帖 + 15,988 评）。<br/>• <strong>点赞/收藏热度加权</strong>：帖文权重 <code>w = 1 + ln(1 + likes) + ln(1 + 1.5 × collects)</code>，评论权重 <code>w = 1 + ln(1 + likes)</code>；维度加权均分 <code>w_avg = Σ(base_score × w) / Σ(w) ∈ [-1.00, +1.00]</code>。<br/>• <strong>百分制换算与 60 分及格线</strong>：<code>满意度得分 = 60 + 40 × w_avg</code>（<code>-1.00 → 20分</code>、<code>0.00 → 60分及格线</code>、<code>+1.00 → 100分</code>），主界面展示直观百分制，鼠标悬停可查原始加权值；<code>心理落差 = 评论区入园实测分 − 游记种草预期分</code>。<br/>• <strong>核心客群不重复归类</strong>：每篇已识别人群特征的游记仅归入最主要的一类（亲子家庭 / 暴走式游玩 / 打卡出片 / 长辈同行），不重复统计，并提取外地/跨境出行占比与周中/周末入园分布。</div>
+      <h4>2. 游客满意度评分、互动对数加权与 60 分及格线公式</h4>
+      <div>• <strong>AI 逐条语义评估（20,229 条）</strong>：逐条识别粤语/网络用语、反讽及“先夸后贬”转折句式，输出 5 大体验维度与情绪得分 <code>base_score ∈ [-1.00, +1.00]</code>（并归类为正面/中性/负面）；自动剔除 <strong>2,339 条</strong>广告/代购/无关闲聊噪音（11.6%），保留 <strong>17,890 条</strong>有效样本（1,902 帖 + 15,988 评）。<br/>• <strong>点赞/收藏对数加权</strong>：帖文权重 <code>W = 1 + ln(1 + likes) + ln(1 + 1.5 × collects)</code>，评论权重 <code>W = 1 + ln(1 + likes)</code>；维度加权均分 <code>w_avg = Σ(base_score × W) / Σ(W) ∈ [-1.00, +1.00]</code>。
+        <div class="algo-callout">
+          <div class="algo-callout-title"><span>条形图好中差 100% 堆叠占比（Weighted Stacked Bar %）</span></div>
+          <div>预期条（帖文）与实测条（评论）中的<strong style="color:var(--pos);">绿（正面）</strong>、<strong style="color:var(--text-muted);">灰（中性）</strong>、<strong style="color:var(--neg);">红（负面）</strong>比例，<strong>并非简单的样本条数占比</strong>，而是经过互动量对数加权后的<strong>声量占比</strong>：</div>
+          <div class="math-box" aria-label="某情感加权声量占比等于该情感分类下所有样本的对数权重之和除以该维度下全部有效样本的对数权重之和乘以百分之百">
+            <span>某情感加权声量占比 =</span>
+            <span class="math-frac">
+              <span class="math-num">Σ(该情感分类下所有样本的对数权重 <em>W</em>)</span>
+              <span class="math-den">Σ(该维度下全部有效样本的对数权重 <em>W</em>)</span>
+            </span>
+            <span>× 100%</span>
+          </div>
+          <div class="algo-eg">💡 <strong>直觉示例</strong>：若某维度有 1 条 1,000 赞差评（<code>W ≈ 7.9</code>）和 1 条 0 赞好评（<code>W = 1.0</code>），简单条数是 50% / 50%，对数加权后为 <strong>89% / 11%</strong>——既凸显高赞共识痛点，又避免单条爆款把普通游客声音完全淹没。</div>
+        </div>• <strong>百分制换算与 60 分及格线</strong>：<code>满意度得分 = 60 + 40 × w_avg</code>（<code>-1.00 → 20分</code>、<code>0.00 → 60分及格线</code>、<code>+1.00 → 100分</code>），主界面展示直观百分制，鼠标悬停可查原始加权值；<code>心理落差 = 评论区入园实测分 − 游记种草预期分</code>。<br/>• <strong>核心客群不重复归类</strong>：每篇已识别人群特征的游记仅归入最主要的一类（亲子家庭 / 暴走式游玩 / 打卡出片 / 长辈同行），不重复统计，并提取外地/跨境出行占比与周中/周末入园分布。</div>
     </div>
 
     <div class="drawer-section">
@@ -3007,11 +3064,11 @@ function renderExperienceList(targetId) {
   const bCls = pk === "op" ? "tag-blue" : pk === "hkdl" ? "tag-rose" : pk === "us" ? "tag-indigo" : "tag-green";
   const parkRedlines = rows.filter(r => r.cScore < 60).length;
   setTxt("m3LeftTitle", `${labelMap[pk]}：宣传预期 vs 入园实测口碑`);
-  setTxt("m3LeftDesc", "上条=游记种草预期，下条=评论区入园实测（绿=好评 / 灰=中性 / 红=差评）；60 分为及格线");
+  setTxt("m3LeftDesc", "上条=游记种草预期，下条=评论区入园实测（绿=好评 / 灰=中性 / 红=差评）；百分比为互动热度加权声量占比（非简单条数比例），60 分为及格线");
   setBadge("m3ParkBadge", `tag ${bCls}`, `${labelMap[pk]} · ${parkRedlines ? parkRedlines + "项不及格" : "全部及格"}`);
 
   const pctL = (v) => (v >= 18 ? `${v}%` : v >= 12 ? `${v}` : "");
-  el.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;">当前单园明细：<strong>${labelMap[pk]}</strong>（已剔除无关广告与闲聊，按点赞/收藏热度加权）</div>` +
+  el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--text-muted);margin-bottom:4px;"><span>当前单园明细：<strong>${labelMap[pk]}</strong>（绿/灰/红百分比为<strong>互动热度加权声量占比</strong>，非简单条数比例）</span><button type="button" class="algo-link" onclick="openAuditDrawer()">查看完整公式 ↗</button></div>` +
     rows.map(r => {
       const gapVal = r.cScore - r.pScore;
       const gap = (gapVal >= 0 ? "+" : "") + gapVal.toFixed(1);
@@ -3022,8 +3079,8 @@ function renderExperienceList(targetId) {
           <div style="font-size:10.5px;color:var(--text-subtle);margin-top:2px;">有效 ${r.pN}帖/${r.cN}评 · 差评 ${r.negCnt}条 (${r.negLikes.toLocaleString()}赞)</div>
         </div>
         <div class="dual-bars">
-          <div class="bar-line"><span class="bar-tag">预期</span><div class="stacked-track"><div class="st-pos" style="width:${r.pPos}%">${pctL(r.pPos)}</div><div class="st-neu" style="width:${r.pNeu}%">${pctL(r.pNeu)}</div><div class="st-neg" style="width:${r.pNeg}%">${pctL(r.pNeg)}</div></div></div>
-          <div class="bar-line"><span class="bar-tag">实测</span><div class="stacked-track"><div class="st-pos" style="width:${r.cPos}%">${pctL(r.cPos)}</div><div class="st-neu" style="width:${r.cNeu}%">${pctL(r.cNeu)}</div><div class="st-neg" style="width:${r.cNeg}%">${pctL(r.cNeg)}</div></div></div>
+          <div class="bar-line"><span class="bar-tag">预期</span><div class="stacked-track"><div class="st-pos" style="width:${r.pPos}%" title="宣传预期 · 正面声量占比 ${r.pPos}%（互动热度对数加权，非简单条数比例）">${pctL(r.pPos)}</div><div class="st-neu" style="width:${r.pNeu}%" title="宣传预期 · 中性声量占比 ${r.pNeu}%（互动热度对数加权，非简单条数比例）">${pctL(r.pNeu)}</div><div class="st-neg" style="width:${r.pNeg}%" title="宣传预期 · 负面声量占比 ${r.pNeg}%（互动热度对数加权，非简单条数比例）">${pctL(r.pNeg)}</div></div></div>
+          <div class="bar-line"><span class="bar-tag">实测</span><div class="stacked-track"><div class="st-pos" style="width:${r.cPos}%" title="入园实测 · 正面声量占比 ${r.cPos}%（互动热度对数加权，非简单条数比例）">${pctL(r.cPos)}</div><div class="st-neu" style="width:${r.cNeu}%" title="入园实测 · 中性声量占比 ${r.cNeu}%（互动热度对数加权，非简单条数比例）">${pctL(r.cNeu)}</div><div class="st-neg" style="width:${r.cNeg}%" title="入园实测 · 负面声量占比 ${r.cNeg}%（互动热度对数加权，非简单条数比例）">${pctL(r.cNeg)}</div></div></div>
         </div>
         <div class="score-box" title="原始加权情绪值：预期 ${fmtW(r.pWScore)} → 实测 ${fmtW(r.cWScore)}">
           <div class="score-main ${danger?"score-danger":""}">${r.pScore.toFixed(1)} → ${r.cScore.toFixed(1)}</div>
