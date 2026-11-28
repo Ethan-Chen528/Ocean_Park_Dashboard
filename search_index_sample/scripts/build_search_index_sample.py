@@ -760,9 +760,13 @@ def build_snapshot() -> dict[str, Any]:
             for i in range(len(dates_list))
         ]
 
+        ticket_kw_row = next((k for k in keywords if k["park_key"] == pk and k["platform"] == "baidu_index" and k["keyword_role"] == "intent_ticket"), None)
+        guide_kw_row = next((k for k in keywords if k["park_key"] == pk and k["platform"] == "baidu_index" and k["keyword_role"] == "intent_guide"), None)
         m2_leading[pk] = {
             "park_name": p["name"],
             "core_keyword": p["core_kw"],
+            "ticket_keyword": ticket_kw_row["keyword"] if ticket_kw_row else f"{p['core_kw']}门票",
+            "guide_keyword": guide_kw_row["keyword"] if guide_kw_row else f"{p['core_kw']}攻略",
             "xhs_window_totals": real_xhs_totals[pk],
             "xhs_overlap_end": latest_xhs,
             "has_intent_keywords": has_intent,
@@ -892,7 +896,7 @@ def build_snapshot() -> dict[str, Any]:
             "collectionMode": "网页端实测采集与本地标准化 CSV 落盘（百度指数认证会话实时拉取，零伪造、零占位）",
             "xhsAlignment": "小红书日级发帖与行前咨询曲线直连 main 分支四园真实清洗 CSV（海洋公园 / 迪士尼 / 环球影城 / 长隆）。",
             "m1Note": "百度指数地域分布（2026-10-27~2026-11-25，34省市含香港）直接补齐小红书地域 IP 盲区；人群画像（2026-10-01~2026-10-31）自带全网分布基准与 TGI。",
-            "m2Note": "180 天日级百度核心词（整体/移动/PC）叠加 6 个实测已收录「门票/攻略」意图词（珠海长隆门票/攻略实测 status 10003 未收录，诚实留空），并与四园真实小红书 7 日平滑声量做 Lead-Lag 相关性扫描。",
+            "m2Note": "180 天日级百度核心词（整体/移动/PC）叠加四园 8 个实测已收录「门票/攻略」意图词（珠海长隆采用全称词「珠海长隆海洋王国门票 / 攻略」，短词「珠海长隆门票 / 攻略」百度未收录），并与四园真实小红书 7 日平滑声量做 Lead-Lag 相关性扫描。",
             "m4Note": "严格沿用主看板 M4 双轨日历优先级，结合 2026 核验的全国 20 省市（175 条精确日期记录，含佛山/深圳全市统放及大湾区单校）细化秋假波次，分离「双节桥接(9/28-30)」「秋假早/尾波(10/29-11/10·11/23-12/02)」与「秋假主峰(11/11-22·佛深+14省)」，避免哈啰喂与秋假混杂。",
             "googleTrendsNote": "Google Trends 于 2026-11-26 网页端探测触发 HTTP 429 限流，本版诚实暂不写入估算值；日后导出 Compare CSV 填入 gtrends_hk 列即可自动激活。",
         },
@@ -1246,8 +1250,8 @@ function renderM2() {
   }).join("");
   document.getElementById("m2AlertBox").innerHTML = `<strong>${m2.alert_tag}（近7日均指 ${m2.last7_baidu_avg} vs 前7日 ${m2.prev7_baidu_avg}，环比 ${m2.wow_pct>=0?'+':''}${m2.wow_pct}%）：</strong><br/>${m2.alert_advice}`;
   document.getElementById("m2IntentBox").innerHTML = m2.has_intent_keywords
-    ? `<strong>门票/攻略意图词实测：</strong>「门票」180天均值 <strong>${m2.avg_ticket_index}</strong>、「攻略」均值 <strong>${m2.avg_guide_index}</strong>；意图词浓度 <strong>${m2.base_intent_ratio}%</strong>（近7日 ${m2.last7_intent_ratio}%，较基线 ${m2.intent_lift_pp>=0?'+':''}${m2.intent_lift_pp}pp），与核心词 7 日平滑相关系数 <strong>r = ${m2.intent_core_corr}</strong>。`
-    : `<strong>意图词收录核验：</strong>实测百度指数返回 status <code>10003</code>，「珠海长隆门票」「珠海长隆攻略」当前未被收录，看板诚实留空不估算。`;
+    ? `<strong>门票/攻略意图词实测：</strong>「${m2.ticket_keyword || (m2.core_keyword + '门票')}」180天均值 <strong>${m2.avg_ticket_index}</strong>、「${m2.guide_keyword || (m2.core_keyword + '攻略')}」均值 <strong>${m2.avg_guide_index}</strong>；意图词浓度 <strong>${m2.base_intent_ratio}%</strong>（近7日 ${m2.last7_intent_ratio}%，较基线 ${m2.intent_lift_pp>=0?'+':''}${m2.intent_lift_pp}pp），与核心词 7 日平滑相关系数 <strong>r = ${m2.intent_core_corr}</strong>。`
+    : `<strong>意图词收录核验：</strong>实测百度指数返回 status <code>10003</code>，当前意图词未被收录，看板诚实留空不估算。`;
 }
 
 function renderM4() {

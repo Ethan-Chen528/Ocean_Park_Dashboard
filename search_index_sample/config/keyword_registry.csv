@@ -12,6 +12,6 @@ us,环球影城(北环/USJ),baidu_index,intent_ticket,北京环球影城门票,�
 us,环球影城(北环/USJ),baidu_index,intent_guide,北京环球影城攻略,全国(含香港),简体中文,实测已收录(180天均值190.11),1,VERIFIED,190.11
 us,环球影城(北环/USJ),google_trends,core_hk,日本環球影城|北京環球影城,香港(geo=HK),繁体中文,可选补充源：2026-11-26访问触发HTTP 429限流，暂未纳入实测,0,PENDING_429,
 cl,珠海长隆海洋王国,baidu_index,core,珠海长隆,全国(含香港),简体中文,禁用泛词「长隆」(避免广州长隆与珠海长隆混杂),1,VERIFIED,368.02
-cl,珠海长隆海洋王国,baidu_index,intent_ticket,珠海长隆门票,全国(含香港),简体中文,实测百度指数返回status 10003(未被收录)，诚实留空不伪造,0,NOT_INDEXED,
-cl,珠海长隆海洋王国,baidu_index,intent_guide,珠海长隆攻略,全国(含香港),简体中文,实测百度指数返回status 10003(未被收录)，诚实留空不伪造,0,NOT_INDEXED,
+cl,珠海长隆海洋王国,baidu_index,intent_ticket,珠海长隆海洋王国门票,全国(含香港),简体中文,全称意图词实测已收录(180天均值72.67；短词「珠海长隆门票」百度返回10003未收录),1,VERIFIED,72.67
+cl,珠海长隆海洋王国,baidu_index,intent_guide,珠海长隆海洋王国攻略,全国(含香港),简体中文,全称意图词实测已收录(180天均值63.94；短词「珠海长隆攻略」百度返回10003未收录),1,VERIFIED,63.94
 cl,珠海长隆海洋王国,google_trends,core_hk,珠海長隆,香港(geo=HK),繁体中文,可选补充源：2026-11-26访问触发HTTP 429限流，暂未纳入实测,0,PENDING_429,
