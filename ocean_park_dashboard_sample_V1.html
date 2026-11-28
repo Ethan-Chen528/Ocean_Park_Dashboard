@@ -1089,27 +1089,7 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title" id="m1TableTitle">各主客群精细指标与管理策略矩阵</div>
-              <div class="card-desc">随顶栏「园区」选项卡实时联动</div>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>园区</th><th>互斥主客群</th><th>占比（已识别/全量）</th><th>跨城/跨境渗透</th>
-                  <th>周二-四错峰</th><th>周一/五衔接</th><th>周末(六-日)</th><th>管理层运营策略</th>
-                </tr>
-              </thead>
-              <tbody id="personaTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- M1 Row 3: Real Baidu Search Index Region & Crowd Profile (34 Provinces incl. HK) -->
+        <!-- M1 Row 2: Real Baidu Search Index Region & Crowd Profile (34 Provinces incl. HK) -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -2665,12 +2645,6 @@ function renderPersonaView() {
       <div style="width:${w.wk}%;background:#f59e0b;display:grid;place-items:center;overflow:hidden;white-space:nowrap;">末 ${w.wk}%</div>
     </div>
   </div>`).join("");
-
-  document.getElementById("personaTableBody").innerHTML = tblRows.map(r => `<tr>
-    <td><span class="tag ${r.tag}">${r.park}</span></td><td><strong>${r.name}</strong></td><td>${r.share}</td>
-    <td><strong>${r.cross}</strong></td><td>${r.mid}%</td><td>${r.mf}%</td><td>${r.wk}%</td>
-    <td style="color:var(--text-muted);">${r.tip}</td>
-  </tr>`).join("");
 }
 
 function renderPrevisitView() {
@@ -3853,7 +3827,6 @@ function syncEditableElements() {
   registerEditableList(document.querySelectorAll("#overviewExpList strong, #overviewExpList .vp, #overviewExpList .score-main, #overviewExpList .exp-row > div:first-child > div"), `ovExp:${pk}`);
   registerEditableList(document.querySelectorAll("#fullExpList strong, #fullExpList .vp, #fullExpList .score-main, #fullExpList .exp-row > div:first-child > div"), `m3Exp:${pk}`);
   registerEditableList(document.querySelectorAll("#personaCompareBars strong, #personaCompareBars .h-bar-meta span, #personaCompareBars div[style*='color:var(--text-muted)']"), `m1Bars:${pk}`);
-  registerEditableList(document.querySelectorAll("#personaTableBody td"), `m1Tbl:${pk}`);
   registerEditableList(document.querySelectorAll("#previsitBars span[style*='font-weight'], #previsitBars .h-bar-meta span, #consultFunnelBox .h-bar-meta span, #consultFunnelBox div[style*='font-weight:650']"), `m2:${pk}`);
   registerEditableList(document.querySelectorAll("#weatherCards .w-tip"), "wxTip");
   registerEditableList(document.querySelectorAll("#slideCanvas h1, #slideCanvas p, #slideCanvas .slide-box > div, #slideNotesText"), `slide:${state.slideIdx}`);
