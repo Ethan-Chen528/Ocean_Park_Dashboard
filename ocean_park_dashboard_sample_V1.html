@@ -922,14 +922,215 @@
     flex-direction: column;
     gap: 5px;
     padding-top: 4px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+  .kpi-pills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+  .kpi-pills-grid.pills-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .kpi-pills-grid .tag {
+    justify-content: center;
+    padding: 2px 4px;
+    font-size: 10.5px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @container (max-width: 245px) {
+    .kpi-pills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kpi-pills-grid.pills-5 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .proj-footer-grid {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .pv-4grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    font-size: 11px;
+  }
+  .exp-all-row {
+    display: grid;
+    grid-template-columns: 88px minmax(64px, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
   }
 
-  @media (max-width: 1120px) {
+  /* ===== Global Fluid Auto-Adaptation Across All Modules ===== */
+  .sidebar {
+    width: clamp(208px, 17vw, 244px);
+  }
+  .topbar {
+    padding: 8px clamp(12px, 1.8vw, 20px);
+  }
+  .content {
+    padding: clamp(12px, 1.6vw, 18px) clamp(12px, 2vw, 24px) 36px;
+    gap: clamp(12px, 1.3vw, 16px);
+  }
+  .sample-banner {
+    flex-wrap: wrap;
+    padding: 9px clamp(11px, 1.4vw, 15px);
+  }
+  .card {
+    padding: clamp(12px, 1.4vw, 16px) clamp(13px, 1.6vw, 18px);
+    gap: clamp(9px, 1vw, 12px);
+  }
+  .card-header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .card-header > div:first-child {
+    min-width: 0;
+    flex: 1 1 210px;
+  }
+  .segmented {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.2vw, 14px);
+  }
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 16px);
+  }
+  .grid-12 {
+    gap: clamp(12px, 1.4vw, 16px);
+  }
+  .kpi-card {
+    padding: clamp(12px, 1.2vw, 15px) clamp(13px, 1.3vw, 16px) 12px;
+    overflow: visible;
+  }
+  .kpi-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 6px;
+  }
+  .kpi-top-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .kpi-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-top .tag {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-num {
+    font-size: clamp(20px, 1.85vw, 25px);
+  }
+  .event-detail-box {
+    flex-wrap: wrap;
+  }
+  .si-kpi-strip,
+  .queue-kpi-strip,
+  .transit-banner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ride-grid {
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  }
+  /* 7-Day Weather: Always 1 stable single horizontal row */
+  .weather-row {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(4px, 0.55vw, 7px);
+  }
+  .weather-day {
+    min-width: 0;
+    padding: 8px 4px !important;
+  }
+  .weather-day .w-date { font-size: clamp(10.5px, 0.9vw, 11.5px); }
+  .weather-day .w-wk { font-size: clamp(9.5px, 0.8vw, 10.5px); }
+  .weather-day .w-temp { font-size: clamp(10.5px, 0.95vw, 12.5px); white-space: nowrap; }
+  .weather-day .tag { padding: 1px 5px; font-size: 10px; }
+  .weather-day .w-tip { font-size: clamp(9px, 0.78vw, 10px); }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Smooth Symmetrical Breakpoints (Always 4 -> 2x2 -> 1, Never 3+1) */
+  @media (max-width: 1460px) and (min-width: 1181px) {
+    .proj-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1340px) {
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2, .grid-12 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1280px) {
+    .exp-row {
+      grid-template-columns: minmax(140px, 1fr) minmax(180px, 1.5fr);
+      gap: 8px 12px;
+    }
+    .score-box { text-align: left; }
+  }
+  @media (max-width: 1180px) {
+    .grid-12 { grid-template-columns: 1fr; }
     .span-7, .span-5, .span-8, .span-4 { grid-column: span 1; }
+  }
+  @media (max-width: 1080px) {
+    .si-kpi-strip, .queue-kpi-strip, .transit-banner, .pv-4grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 1024px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .sidebar:not(.collapsed) {
+      width: 68px;
+    }
+    .sidebar:not(.collapsed) .brand-text,
+    .sidebar:not(.collapsed) .nav-group-label,
+    .sidebar:not(.collapsed) .nav-label,
+    .sidebar:not(.collapsed) .nav-badge,
+    .sidebar:not(.collapsed) .sidebar-footer-text {
+      display: none;
+    }
+    .sidebar:not(.collapsed) .nav-item {
+      justify-content: center;
+      padding: 9px 0;
+    }
+  }
+  @media (max-width: 760px) {
     .exp-row { grid-template-columns: 1fr; gap: 8px; }
-    .weather-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .exp-all-row { grid-template-columns: 76px minmax(48px, 1fr) auto; gap: 6px; }
+    .topbar-right { width: 100%; justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .proj-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .weather-row {
+      grid-template-columns: repeat(7, minmax(76px, 1fr));
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+  }
+  @media (max-width: 540px) {
+    .grid-4 { grid-template-columns: 1fr; }
+    .si-kpi-strip, .queue-kpi-strip, .transit-banner, .ride-grid { grid-template-columns: 1fr; }
   }
   @media print {
     .sidebar, .topbar, .sample-banner, .slide-topbar, .slide-footer, .slide-notes, .drawer-backdrop, .edit-toolbar, .edit-toast { display: none !important; }
@@ -1124,7 +1325,7 @@
               </div>
             </div>
             <div style="flex:1;min-height:248px;width:100%;display:flex;flex-direction:column;" id="projectionChartWrap"></div>
-            <div id="projFooter" style="margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:12px;border-top:1px solid var(--border);"></div>
+            <div id="projFooter" class="proj-footer-grid"></div>
           </div>
         </div>
 
@@ -1431,7 +1632,7 @@
               </div>
               <div class="card-desc" id="queueMetaText">监控登山缆车、海洋列车及热门机动项目的等候分钟数与开放状态，辅助上下山分流调度</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex-shrink:0;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <div class="segmented" id="queueParkTabs">
                 <button class="seg-btn active" data-qpark="op">海洋公园</button>
                 <button class="seg-btn" data-qpark="hkdl">香港迪士尼</button>
@@ -2278,8 +2479,8 @@ function renderKPIs() {
     if (k.visualType === "pills") {
       bottomHtml = `
         <div class="kpi-mini-visual">
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            ${k.pills.map(p => `<span class="tag ${p.cls}" style="font-size:10.5px;padding:2px 6px;">${p.name} ${p.txt}</span>`).join("")}
+          <div class="kpi-pills-grid ${k.pills.length === 5 ? "pills-5" : ""}">
+            ${k.pills.map(p => `<span class="tag ${p.cls}">${p.name} ${p.txt}</span>`).join("")}
           </div>
         </div>
         <div class="kpi-foot"><span>${k.footText || ""}</span></div>`;
@@ -2302,7 +2503,7 @@ function renderKPIs() {
     return `
       <div class="card kpi-card">
         <div class="kpi-top">
-          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="kpi-label">${k.label}</span>${tipHtml}</span>
+          <span class="kpi-top-left"><span class="kpi-label">${k.label}</span>${tipHtml}</span>
           <span class="tag ${tagCls}">${k.delta}</span>
         </div>
         <div class="kpi-num">${k.val}</div>
@@ -2765,7 +2966,7 @@ function renderExperienceList(targetId) {
             const gapVal = d.cScore - d.pScore;
             const gap = (gapVal >= 0 ? "+" : "") + gapVal.toFixed(1);
             const danger = d.cScore < 60;
-            return `<div style="display:grid;grid-template-columns:96px 1fr 146px;align-items:center;gap:10px;font-size:11.5px;" title="宣传预期 ${d.pScore.toFixed(1)}分 → 入园实测 ${d.cScore.toFixed(1)}分（原始加权值 ${fmtW(d.cWScore)}）">
+            return `<div class="exp-all-row" title="宣传预期 ${d.pScore.toFixed(1)}分 → 入园实测 ${d.cScore.toFixed(1)}分（原始加权值 ${fmtW(d.cWScore)}）">
               <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:${danger?"var(--neg)":"var(--text)"};"><span class="dot ${p.dot}"></span>${p.label}</span>
               <div style="position:relative;height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden;">
                 <div style="width:${Math.max(5, Math.min(100, d.cScore))}%;height:100%;background:${danger?"var(--neg)":p.color};border-radius:99px;"></div>
@@ -2949,7 +3150,7 @@ function renderPrevisitView() {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px;">
         <span style="font-size:12.5px;font-weight:650;">${f.n}</span><span class="tag tag-muted">${f.g}</span>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:11px;">
+      <div class="pv-4grid">
         <div><div style="display:flex;justify-content:space-between;"><span>海洋</span><strong>${f.op}%</strong></div><div class="h-bar-track"><div class="h-bar-fill" style="width:${f.op}%;background:var(--op-color);"></div></div></div>
         <div><div style="display:flex;justify-content:space-between;"><span>港迪</span><strong>${f.hkdl}%</strong></div><div class="h-bar-track"><div class="h-bar-fill" style="width:${f.hkdl}%;background:var(--hkdl-color);"></div></div></div>
         <div><div style="display:flex;justify-content:space-between;"><span>环球</span><strong>${f.us}%</strong></div><div class="h-bar-track"><div class="h-bar-fill" style="width:${f.us}%;background:var(--us-color);"></div></div></div>
