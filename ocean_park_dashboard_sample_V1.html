@@ -480,11 +480,11 @@
     line-height: 1.55;
   }
 
-  /* ===== Experience Dual Bars (overflow-safe) ===== */
+  /* ===== Experience Dual Bars (overflow-safe, full voice visibility) ===== */
   .exp-row {
     display: grid;
-    grid-template-columns: minmax(138px, 1.2fr) minmax(164px, 1.75fr) minmax(108px, 0.92fr) minmax(140px, 1.25fr);
-    gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); width: 100%;
+    grid-template-columns: minmax(156px, 1.15fr) minmax(200px, 1.85fr) minmax(112px, 0.8fr);
+    gap: 8px 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); width: 100%;
   }
   .exp-row > * { min-width: 0; }
   .exp-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -501,8 +501,26 @@
   .score-box { text-align: right; font-variant-numeric: tabular-nums; min-width: 0; }
   .score-main { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
   .score-danger { color: var(--neg); }
-  .voice-pills { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
-  .vp { font-size: 11px; line-height: 1.35; padding: 2.5px 7px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
+  .voice-pills {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+  .vp {
+    font-size: 11px;
+    line-height: 1.45;
+    padding: 4.5px 9px;
+    border-radius: 6px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+    max-width: 100%;
+    display: block;
+  }
   .vp-pos { background: var(--pos-soft); color: var(--pos); }
   .vp-neg { background: var(--neg-soft); color: var(--neg); }
 
@@ -1083,10 +1101,9 @@
   }
   @media (max-width: 1280px) {
     .exp-row {
-      grid-template-columns: minmax(140px, 1fr) minmax(180px, 1.5fr);
-      gap: 8px 12px;
+      grid-template-columns: minmax(140px, 1fr) minmax(170px, 1.5fr) auto;
+      gap: 8px 10px;
     }
-    .score-box { text-align: left; }
   }
   @media (max-width: 1180px) {
     .grid-12 { grid-template-columns: 1fr; }
@@ -1116,6 +1133,8 @@
   }
   @media (max-width: 760px) {
     .exp-row { grid-template-columns: 1fr; gap: 8px; }
+    .score-box { text-align: left; }
+    .voice-pills { grid-template-columns: 1fr; gap: 5px; }
     .exp-all-row { grid-template-columns: 76px minmax(48px, 1fr) auto; gap: 6px; }
     .topbar-right { width: 100%; justify-content: flex-start; }
   }
@@ -1168,9 +1187,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           <span class="nav-label">行前顾虑与热搜</span>
         </button>
-        <button class="nav-item" data-view="experience" title="园内五维口碑">
+        <button class="nav-item" data-view="experience" title="园内体验与情绪落差">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-          <span class="nav-label">园内五维口碑</span>
+          <span class="nav-label">园内体验与情绪落差</span>
           <span class="nav-badge" style="color:var(--neg);background:var(--neg-soft);">及格线</span>
         </button>
         <button class="nav-item" data-view="weather" title="假期天气与排队">
@@ -1335,7 +1354,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title" id="ovExpTitle">
-                  <span id="ovExpTitleText">园内五维口碑：及格线速览表（四园对标）</span>
+                  <span id="ovExpTitleText">园内体验与情绪落差：及格线速览表（四园对标）</span>
                   <span class="tag tag-red" id="ovExpBadge">6项低于60分</span>
                   <span class="info-tip" tabindex="0">i<span class="tip-pop">60 分为满意度及格线，低于 60 分代表差评多于好评（标红预警）；“落差”= 评论区入园实测分 − 帖文种草预期分，负值越大说明游客心理落差越重。</span></span>
                 </div>
@@ -2272,7 +2291,7 @@ const VIEW_TITLES = {
   overview: "管理总览",
   persona: "客群与客源地",
   previsit: "行前顾虑与热搜",
-  experience: "园内五维口碑",
+  experience: "园内体验与情绪落差",
   weather: "假期天气与排队",
   voices: "游客原声库"
 };
@@ -2866,7 +2885,7 @@ function renderOverviewExpMatrix() {
   if (pk === "all") {
     let totalRedlines = 0;
     parks.forEach(p => EXP_DATA[p.key].forEach(d => { if (d.cScore < 60) totalRedlines++; }));
-    setTxt("ovExpTitleText", "园内五维口碑：及格线速览表（四园对标）");
+    setTxt("ovExpTitleText", "园内体验与情绪落差：及格线速览表（四园对标）");
     setTxt("ovExpDesc", "一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；点击右侧按钮可看详情与原声");
     setBadge("ovExpBadge", "tag tag-red", `${totalRedlines}项低于60分`);
 
@@ -2911,7 +2930,7 @@ function renderOverviewExpMatrix() {
   const rows = EXP_DATA[pk];
   const labelMap = { op: "香港海洋公园", hkdl: "香港迪士尼乐园", us: "环球影城", cl: "长隆" };
   const parkRedlines = rows.filter(r => r.cScore < 60).length;
-  setTxt("ovExpTitleText", `园内五维口碑：${labelMap[pk]}及格线速览`);
+  setTxt("ovExpTitleText", `园内体验与情绪落差：${labelMap[pk]}及格线速览`);
   setTxt("ovExpDesc", "汇总各维度宣传预期→入园实测分、心理落差与差评量；点击右侧按钮查看完整好中差比例与原声");
   setBadge("ovExpBadge", parkRedlines ? "tag tag-red" : "tag tag-green", parkRedlines ? `${parkRedlines}项低于60分` : "5项全部及格");
 
