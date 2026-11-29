@@ -676,7 +676,28 @@
   }
   .urban-fest-event.is-active { border-color: rgba(0, 85, 178, 0.35); background: var(--primary-soft); }
   .urban-fest-event-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
-  .urban-cell-tag { font-size: 8.5px; font-weight: 700; line-height: 1.1; margin-top: 1px; white-space: nowrap; }
+  .urban-fest-cal-wrap .cal-cell { overflow: hidden; }
+  .urban-cell-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 3px;
+    max-width: 100%;
+    margin-top: 1px;
+    overflow: hidden;
+    line-height: 1.15;
+  }
+  .urban-cell-tag {
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .urban-cell-tag.is-pause { color: #c2410c; }
   .cal-dot-urban { background: #7c3aed; box-shadow: 0 0 0 1.5px var(--surface); }
   .cal-cell.urban-pause { box-shadow: inset 0 0 0 1.5px rgba(202, 63, 6, 0.55); }
   .cal-day-detail {
@@ -1857,7 +1878,7 @@
                 <div class="cal-grid" id="urbanCalendarMatrix"></div>
                 <div class="cal-legend">
                   <span><span class="cal-dot cal-dot-urban"></span>&nbsp;已公布市区庆典</span>
-                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>尖沙咀光影暂停提示</span>
+                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>格内「暂停」= 尖沙咀光影暂停（点开看完整说明）</span>
                   <span><i class="lg-box" style="background:var(--cal-weekend-bg);"></i>周末</span>
                 </div>
                 <div id="urbanCalHoverDetail" class="cal-day-detail" style="margin-top:8px;">悬停可预览当日已公布的市区庆典；点击日期可固定说明以便截图。未公布项目不展示。</div>
@@ -3522,7 +3543,7 @@ const SEASONAL_BREAKS = {
 
 const URBAN_FEST_EVENTS = [
   { id: "central", area: "中环", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#0055B2", name: "冬日小镇．中环 / Winter Wonderland in Central", source: "旅发局 discoverhongkong.com 冬日小镇．中环；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "市集至 2027-01-03（周四至周日）。常规：平日 16:00–23:30，周末及 12-23 日 11:00–23:30。延长：12-24 至 26 日、12-31 至 01-02，11:00 至次日 01:30。光影秀 18:00–23:00，延长日至 01:00；亮灯 18:00 起。免费入场，最后入场为闭场前 30 分钟。场地：皇后像广场花园南北；圣诞市集由置地主办。" },
-  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停" }] },
+  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停", cellLabel: "暂停", detailLabel: "尖沙咀光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停", cellLabel: "暂停", detailLabel: "尖沙咀光影因跨年倒数全部暂停" }] },
   { id: "cwb", area: "铜锣湾／利园", primary: true, start: "2026-11-27", end: "2027-01-03", color: "#db2777", name: "冬日小镇．铜锣湾 - Elves on the Loose", source: "利园 leegardens.com.hk；旅发局铜锣湾专页，检索 2026-11-29", note: "户外投影 18:00–22:00。精灵外吧自 11-28 起 17:30–22:00。圣诞市集官方仅标「12 月中旬」，开始日与时段未公布，不写入具体开市时间。夜间巡游日期未列，故不展示。范围：自希慎广场至利园六期。" },
   { id: "harbour", area: "海港城", primary: false, start: "2026-11-19", end: "2027-01-03", color: "#0f766e", name: "Christmas Togetherness @ Harbour City", source: "harbourcity.com.hk 官网文章 2026-11-19，检索 2026-11-29", note: "海运大厦前院与地下中庭。装置免费；部分礼遇须消费。官网未单列亮灯仪式日期。" },
   { id: "ifc", area: "ifc", primary: false, start: "2026-11-20", end: "2027-01-01", color: "#0369a1", name: "Santa Central Terminal / Santa's Christmas Airways", source: "ifc.com.hk/xmas2026，检索 2026-11-29", note: "ifc mall Oval Atrium，Podium Level 1。每日 10:30–22:00。音乐表演：12-04、12、19–20、24–25，18:30–19:00。装置免费。飞行挑战捐款 HK$60；与圣诞老人见面捐款 HK$200 并须预约。" },
@@ -3676,8 +3697,11 @@ function buildUrbanDayDetailHTML(iso, wd, pinned) {
     body += `<div class="cal-event-block"><div class="cal-event-name">当日无已公布的市区庆典档期。</div></div>`;
   } else {
     body += evs.map(ev => {
-      const flag = flags.filter(f => f.area === ev.area).map(f => f.label);
-      const flagHtml = flag.length ? `<div class="cal-event-note">${escHtml(flag.join("；"))}</div>` : "";
+      const flagHtml = flags.filter(f => f.area === ev.area).map(f => {
+        const text = f.detailLabel || f.label;
+        const src = f.source ? `<div class="cal-event-source">来源：${escHtml(f.source)}</div>` : "";
+        return `<div class="cal-event-note">${escHtml(text)}</div>${src}`;
+      }).join("");
       return `<div class="cal-event-block"><div class="cal-event-name">${escHtml(ev.area)} · ${escHtml(ev.name)}</div><div class="cal-event-dates">${escHtml(ev.start)} 至 ${escHtml(ev.end)}</div><div class="cal-event-source">来源：${escHtml(ev.source)}</div>${flagHtml}</div>`;
     }).join("");
   }
@@ -3887,7 +3911,7 @@ function urbanFlagsOn(iso) {
   for (const ev of URBAN_FEST_EVENTS) {
     if (!ev.flags) continue;
     for (const f of ev.flags) {
-      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label });
+      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label, cellLabel: f.cellLabel || "暂停", detailLabel: f.detailLabel || f.label, source: ev.source });
     }
   }
   return flags;
@@ -3954,7 +3978,10 @@ function renderUrbanFestCalendar() {
     if (wd === 0 || wd === 6) cls.push("weekend");
     if (flags.length) cls.push("urban-pause");
     const dots = evs.slice(0, 4).map(ev => `<span class="cal-dot" style="background:${escHtml(ev.color)};box-shadow:0 0 0 1.5px var(--surface);"></span>`);
-    const tag = flags.length ? `<span class="urban-cell-tag" style="color:#c2410c;">${escHtml(flags[0].label)}</span>` : (evs.length ? `<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>` : "");
+    const tags = [];
+    if (evs.length) tags.push(`<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>`);
+    if (flags.length) tags.push(`<span class="urban-cell-tag is-pause">${escHtml(flags[0].cellLabel || "暂停")}</span>`);
+    const tag = tags.length ? `<span class="urban-cell-tags">${tags.join("")}</span>` : "";
     html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" onmouseenter="previewUrbanCalDay(this)" onclick="pinUrbanCalDay(this, event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
