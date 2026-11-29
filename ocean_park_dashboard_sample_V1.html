@@ -1691,7 +1691,7 @@
               <div class="card-title">
                 <span id="liveQueueTitle">热门项目与缆车实时排队时长（香港海洋公园）</span>
                 <span class="tag tag-blue" id="queueSourceTag">已核验实时快照</span>
-                <span class="info-tip" tabindex="0">i<span class="tip-pop">对接公开主题乐园排队数据接口（ThemeParks.wiki），直接查看登山缆车、海洋列车及热门机动项目的现场等候分钟数与开放状态。</span></span>
+                <span class="info-tip" tabindex="0">i<span class="tip-pop">支持双源实时切换：配置免费 ParkQueueTimes API Key（仅存本机浏览器，不入库）后可实时拉取海洋公园等四园分钟级排队；未配置时自动使用 ThemeParks.wiki 公开接口并由快照兜底。</span></span>
               </div>
               <div class="card-desc" id="queueMetaText">监控登山缆车、海洋列车及热门机动项目的等候分钟数与开放状态，辅助上下山分流调度</div>
             </div>
@@ -1702,6 +1702,7 @@
                 <button class="seg-btn" data-qpark="us">北京环球</button>
                 <button class="seg-btn" data-qpark="cl">珠海长隆</button>
               </div>
+              <button class="btn-outline" id="btnPqtKey" title="配置 ParkQueueTimes 免费 API Key（仅存本机浏览器 localStorage）">🔑 PQT Key</button>
               <button class="btn-outline" id="btnRefreshQueue">↻ 刷新实时排队</button>
             </div>
           </div>
@@ -3762,6 +3763,37 @@ const OP_RIDE_ZH = {
   "Hong Kong Disneyland Railroad - Main Street Station": ["香港迪士尼乐园铁路", "美国小镇大街"],
 };
 
+const PQT_PARK_IDS = { op: 106, hkdl: 102, us: 103, cl: 100 };
+const PQT_KEY_STORAGE = "op_pqt_api_key_v1";
+function getPqtApiKey() {
+  try { return (localStorage.getItem(PQT_KEY_STORAGE) || "").trim(); } catch (_) { return ""; }
+}
+function updatePqtKeyBtn() {
+  const btn = document.getElementById("btnPqtKey");
+  if (!btn) return;
+  const hasKey = !!getPqtApiKey();
+  btn._scText = undefined;
+  btn.textContent = hasKey ? "🔑 PQT 已连" : "🔑 PQT Key";
+  btn.style.borderColor = hasKey ? "rgba(4,122,64,0.45)" : "";
+  btn.style.color = hasKey ? "var(--pos)" : "";
+}
+function promptPqtApiKey() {
+  const cur = getPqtApiKey();
+  const masked = cur ? (cur.slice(0, 12) + "..." + cur.slice(-4)) : "未配置";
+  const input = window.prompt(
+    `请输入 ParkQueueTimes 免费 API Key（当前：${masked}）\n• 仅保存在当前浏览器 localStorage，不会写入代码或上传仓库\n• 留空并确定可清除已保存 Key，恢复使用 ThemeParks.wiki`,
+    cur
+  );
+  if (input === null) return;
+  const cleaned = input.trim();
+  try {
+    if (cleaned) localStorage.setItem(PQT_KEY_STORAGE, cleaned);
+    else localStorage.removeItem(PQT_KEY_STORAGE);
+  } catch (_) {}
+  updatePqtKeyBtn();
+  refreshLiveQueues();
+}
+
 let activeQueuePark = "op";
 let liveQueueState = {
   op: (window.QUEUE_SNAPSHOT && window.QUEUE_SNAPSHOT.parks.op) || [],
@@ -3850,22 +3882,27 @@ function renderLiveQueueWidget() {
   // Dedicated Ocean Park Cable Car vs Ocean Express transit monitor (echoes M3!)
   const transitBox = document.getElementById("queueTransitBox");
   if (pk === "op") {
-    const transitKeys = [
-      "Cable Car (The Waterfront)", "Cable Car (The Summit)",
-      "Ocean Express (The Waterfront)", "Ocean Express (The Summit)"
-    ];
-    const tCards = transitKeys.map(k => {
-      const found = items.find(x => x.name === k);
-      const isOpen = found && found.status === "OPERATING";
-      const w = found && typeof found.wait === "number" ? found.wait : null;
-      const badgeCls = !isOpen ? "wait-closed" : w >= 30 ? "wait-high" : w >= 15 ? "wait-mid" : "wait-low";
-      const badgeTxt = !isOpen ? "暂闭/检修" : (w == null ? "开放" : `${w} 分钟`);
-      return `<div class="transit-item">
-        <div style="min-width:0;"><div style="font-weight:700;font-size:12px;">${translateRide(k)[0]}</div><div style="font-size:10px;color:var(--text-subtle);">上下山核心接驳</div></div>
-        <span class="wait-badge ${badgeCls}">${badgeTxt}</span>
-      </div>`;
-    }).join("");
-    transitBox.innerHTML = `<div class="transit-banner">${tCards}</div>`;
+    const hasTransit = items.some(x => x.name.startsWith("Cable Car") || x.name.startsWith("Ocean Express"));
+    if (hasTransit) {
+      const transitKeys = [
+        "Cable Car (The Waterfront)", "Cable Car (The Summit)",
+        "Ocean Express (The Waterfront)", "Ocean Express (The Summit)"
+      ];
+      const tCards = transitKeys.map(k => {
+        const found = items.find(x => x.name === k);
+        const isOpen = found && found.status === "OPERATING";
+        const w = found && typeof found.wait === "number" ? found.wait : null;
+        const badgeCls = !isOpen ? "wait-closed" : w >= 30 ? "wait-high" : w >= 15 ? "wait-mid" : "wait-low";
+        const badgeTxt = !isOpen ? "暂闭/检修" : (w == null ? "开放" : `${w} 分钟`);
+        return `<div class="transit-item">
+          <div style="min-width:0;"><div style="font-weight:700;font-size:12px;">${translateRide(k)[0]}</div><div style="font-size:10px;color:var(--text-subtle);">上下山核心接驳</div></div>
+          <span class="wait-badge ${badgeCls}">${badgeTxt}</span>
+        </div>`;
+      }).join("");
+      transitBox.innerHTML = `<div class="transit-banner">${tCards}</div>`;
+    } else {
+      transitBox.innerHTML = "";
+    }
   } else {
     transitBox.innerHTML = "";
   }
@@ -3875,7 +3912,7 @@ function renderLiveQueueWidget() {
     ? ["Hair Raiser", "Arctic Blast", "The Flash", "Wild Twister", "The Rapids", "Hong Kong Jockey Club Sichuan Treasures", "The Grand Aquarium", "Monkey Tree presents South Pole Spectacular", "Ferris Wheel", "Crazy Galleon", "Rev Booster", "Ocean Park Tower"]
     : [];
   let displayList;
-  if (pk === "op") {
+  if (pk === "op" && items.length > 16) {
     const prio = priorityNames.map(n => items.find(x => x.name === n)).filter(Boolean);
     const rest = items.filter(x => !priorityNames.includes(x.name) && !x.name.startsWith("Cable Car") && !x.name.startsWith("Ocean Express"));
     displayList = [...prio, ...rest].slice(0, 12);
@@ -3884,7 +3921,7 @@ function renderLiveQueueWidget() {
       const ao = a.status === "OPERATING" ? 1 : 0, bo = b.status === "OPERATING" ? 1 : 0;
       if (bo !== ao) return bo - ao;
       return (b.wait ?? -1) - (a.wait ?? -1);
-    }).slice(0, 12);
+    }).slice(0, pk === "op" ? 16 : 12);
   }
 
   document.getElementById("queueRideGrid").innerHTML = displayList.map(r => {
@@ -3905,7 +3942,48 @@ function renderLiveQueueWidget() {
   localizeDOM(document.getElementById("view-weather"));
 }
 
-function fetchParkLiveQueue(pk) {
+function fetchParkLiveQueueFromPqt(pk, apiKey) {
+  const pqtId = PQT_PARK_IDS[pk];
+  if (!pqtId || !apiKey) return Promise.reject(new Error("no_pqt_key"));
+  return fetch(`https://api.parkqueuetimes.com/v1/parks/${pqtId}/live?api_key=${encodeURIComponent(apiKey)}`)
+    .then(r => { if (!r.ok) throw new Error("PQT HTTP " + r.status); return r.json(); })
+    .then(payload => {
+      if (!payload || !payload.success || !payload.data) throw new Error((payload && payload.error) || "PQT error");
+      const rides = payload.data.rides || [];
+      if (!rides.length) throw new Error("PQT empty");
+      const genIso = (payload.meta && payload.meta.generated) || "";
+      const list = rides.map(x => ({
+        name: x.name || "",
+        status: String(x.status || "CLOSED").toUpperCase(),
+        wait: typeof x.waitMinutes === "number" ? x.waitMinutes : null,
+        upd: (x.lastOperatedAt || genIso || "").slice(0, 19).replace("T", " ")
+      }));
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const openCount = list.filter(x => x.status === "OPERATING").length;
+      liveQueueState[pk] = list;
+      if (openCount === 0) {
+        queueParkStatus[pk] = {
+          mode: "closed_live",
+          tagText: "在线实时 · 已闭园",
+          tagClass: "tag tag-muted",
+          sourceTitle: "ParkQueueTimes 实时",
+          sourceLabel: `在线实时 (${nowStr}) · Powered by ParkQueueTimes.com`,
+          metaText: `${nowStr} · 已闭园（0/${list.length} 项开放）`
+        };
+      } else {
+        queueParkStatus[pk] = {
+          mode: "live",
+          tagText: "在线实时 · PQT",
+          tagClass: "tag tag-green",
+          sourceTitle: "ParkQueueTimes 实时",
+          sourceLabel: `在线实时 (${nowStr}) · Powered by ParkQueueTimes.com`,
+          metaText: `${nowStr} · ${openCount}/${list.length} 项开放`
+        };
+      }
+    });
+}
+
+function fetchParkLiveQueueFromWiki(pk) {
   const entityId = window.QUEUE_SNAPSHOT && window.QUEUE_SNAPSHOT.entities && window.QUEUE_SNAPSHOT.entities[pk];
   if (!entityId) return Promise.resolve();
   return fetch(`https://api.themeparks.wiki/v1/entity/${entityId}/live`)
@@ -3976,6 +4054,14 @@ function fetchParkLiveQueue(pk) {
         metaText: `在线刷新失败（${err.message || "离线"}），已降级为已核验实时快照（${QUEUE_SNAP_TIME}）`
       };
     });
+}
+
+function fetchParkLiveQueue(pk) {
+  const pqtKey = getPqtApiKey();
+  if (pqtKey && PQT_PARK_IDS[pk]) {
+    return fetchParkLiveQueueFromPqt(pk, pqtKey).catch(() => fetchParkLiveQueueFromWiki(pk));
+  }
+  return fetchParkLiveQueueFromWiki(pk);
 }
 
 function refreshLiveQueues() {
@@ -4581,6 +4667,8 @@ document.querySelectorAll("#calLayerBar .cal-layer-pill").forEach(btn => btn.add
 }));
 document.getElementById("btnRefreshHko").addEventListener("click", refreshLiveHKO);
 document.getElementById("btnRefreshQueue").addEventListener("click", refreshLiveQueues);
+document.getElementById("btnPqtKey").addEventListener("click", promptPqtApiKey);
+updatePqtKeyBtn();
 document.querySelectorAll("#queueParkTabs .seg-btn").forEach(btn => btn.addEventListener("click", () => {
   activeQueuePark = btn.dataset.qpark;
   document.querySelectorAll("#queueParkTabs .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
