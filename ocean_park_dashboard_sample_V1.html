@@ -619,6 +619,66 @@
   .cal-legend span { display: inline-flex; align-items: center; white-space: nowrap; }
   .lg-box { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-strong); flex-shrink: 0; margin-right: 4px; background: var(--surface); }
 
+  /* ===== Urban festival expansion panel (hover attachment to reveal calendar) ===== */
+  .urban-fest-card { position: relative; overflow: visible; }
+  .urban-fest-attach {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px dashed var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 650;
+    cursor: default;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .urban-fest-attach svg { flex-shrink: 0; }
+  .urban-fest-card.is-open .urban-fest-attach,
+  .urban-fest-attach:hover,
+  .urban-fest-attach:focus-visible {
+    border-color: rgba(0, 85, 178, 0.45);
+    border-style: solid;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .urban-fest-face {
+    display: none;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .urban-fest-card.is-open .urban-fest-face { display: block; }
+  .urban-fest-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.05fr) minmax(280px, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .urban-fest-layout { grid-template-columns: 1fr; }
+  }
+  .urban-fest-cal-wrap { min-width: 0; }
+  .urban-fest-notes { min-width: 0; }
+  .urban-fest-event {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    margin-bottom: 7px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .urban-fest-event.is-active { border-color: rgba(0, 85, 178, 0.35); background: var(--primary-soft); }
+  .urban-fest-event-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+  .urban-cell-tag { font-size: 8.5px; font-weight: 700; line-height: 1.1; margin-top: 1px; white-space: nowrap; }
+  .cal-dot-urban { background: #7c3aed; box-shadow: 0 0 0 1.5px var(--surface); }
+  .cal-cell.urban-pause { box-shadow: inset 0 0 0 1.5px rgba(202, 63, 6, 0.55); }
+
   /* ===== HKO 7-Day Weather Cards ===== */
   .weather-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
   .weather-day {
@@ -1611,7 +1671,7 @@
                   <span>港陆官方假期与秋假热度日历</span>
                   <span class="info-tip" tabindex="0">i<span class="tip-pop">合并香港公众假期、内地法定节假日/补班及 2026 年全国 20 省市核验中小学秋假排期，方便提前排布跨境营销与现场运力。</span></span>
                 </div>
-                <div class="card-desc">底红=香港公假 · 顶条=内地节假/补班 · 左条=秋假/寒暑假（颜色越深放假省份越多，绿点=大湾区秋假）</div>
+                <div class="card-desc">底红=香港公假 · 顶条=内地节假/补班 · 左条=秋假/寒暑假（颜色越深放假省份越多，绿点=大湾区秋假）· 橙点=当前园区已公布大促（随顶栏园区切换）</div>
               </div>
             </div>
             <div class="cal-nav">
@@ -1680,6 +1740,41 @@
                 2. <strong>降雨/强风日</strong>：导流至<strong>海洋奇观 + 大熊猫之旅 + 南极奇观</strong>室内闭环，推送海洋列车替代强风停运缆车。<br/>
                 3. <strong>晴好与叠假窗</strong>：主推登山缆车山海景 + 动感天地，前置周二至周四大湾区错峰票削峰填谷。
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card urban-fest-card" id="urbanFestCard">
+          <div class="card-header">
+            <div>
+              <div class="card-title">
+                <span>香港市区其他节日庆典</span>
+                <span class="info-tip tip-right" tabindex="0">i<span class="tip-pop">仅收录 2026 年已公布的市区节庆（检索 2026-11-29）。中环、尖沙咀、铜锣湾、利园不是乐园页签，故单独放在此扩展面板。将光标移到右侧「附件」后才会展开市区庆典日历。未公布项目（如铜锣湾市集精确开市日、夜间巡游日期、跨年烟花时刻与观看点）不展示；本轮未见去年官方人流数据，故不写入人流预测。</span></span>
+              </div>
+              <div class="card-desc">旅发局「香港缤纷冬日巡礼」已公布街区活动。将光标移到右侧附件，才会显示市区庆典日历面。</div>
+            </div>
+            <button type="button" class="urban-fest-attach" id="urbanFestAttach" aria-expanded="false" aria-controls="urbanFestFace" title="将光标移到附件，显示香港市区其他节日庆典日历">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              附件
+            </button>
+          </div>
+          <div class="urban-fest-face" id="urbanFestFace" role="region" aria-label="香港市区其他节日庆典日历">
+            <div class="urban-fest-layout">
+              <div class="urban-fest-cal-wrap">
+                <div class="cal-nav">
+                  <button class="btn-outline" id="urbanCalPrevBtn" type="button">← 上月</button>
+                  <strong id="urbanCalMonthTitle" style="font-size:14px;">2026年12月</strong>
+                  <button class="btn-outline" id="urbanCalNextBtn" type="button">下月 →</button>
+                </div>
+                <div class="cal-grid" id="urbanCalendarMatrix"></div>
+                <div class="cal-legend">
+                  <span><span class="cal-dot cal-dot-urban"></span>&nbsp;已公布市区庆典</span>
+                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>尖沙咀光影暂停提示</span>
+                  <span><i class="lg-box" style="background:var(--cal-weekend-bg);"></i>周末</span>
+                </div>
+                <div id="urbanCalHoverDetail" style="margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;color:var(--text-muted);line-height:1.55;min-height:54px;">悬停或点击日期，查看当日已公布的市区庆典与来源。未公布项目不展示。</div>
+              </div>
+              <div class="urban-fest-notes" id="urbanFestNotes"></div>
             </div>
           </div>
         </div>
@@ -1803,7 +1898,7 @@
 
     <div class="drawer-section">
       <h4>3. 日历、天气核验与 7 日拥挤度参考模型</h4>
-      <div>• <strong>双轨官方假期（2025–2027）</strong>：覆盖香港公共假期、大陆节假日/调休/补班、2026 核验 20 省市秋假、寒暑假及港陆叠假/园区大促/香港校假图层。<br/>• <strong>香港天文台 (HKO) 预报</strong>：内置已核验快照并支持在线刷新官方公开 API（<code>data.weather.gov.hk</code>）；离线时诚实降级为快照。<br/>• <strong>未来 7 日园区拥挤度参考（0–100，经验参考模型，非实际售票人数）</strong>：<code>参考指数 = 季节基准 × 星期系数 × 假期/大促系数 × HKO天气修正(降雨概率+气温)</code>，刷新天气后自动重算。<br/>• <strong>热门项目与缆车实时排队时长</strong>：直连公开接口 <code>ThemeParks.wiki</code> (<code>api.themeparks.wiki/v1</code>) 拉取香港海洋公园、香港迪士尼、北京环球与珠海长隆真实设施排队分钟数与开放状态；离线时自动降级至已核验快照。</div>
+      <div>• <strong>双轨官方假期（2025–2027）</strong>：覆盖香港公共假期、大陆节假日/调休/补班、2026 核验 20 省市秋假、寒暑假及港陆叠假/园区大促/香港校假图层。2026 圣诞／冬季档仅写入已公布资料，并随顶栏园区切换；海洋公园主档标注为旅发局登记（非公园官网旧版节目页）。中环、尖沙咀、铜锣湾、利园等非园区街区见「香港市区其他节日庆典」扩展面板（光标移到附件后展开日历）。未公布项目与人流预测不展示。<br/>• <strong>香港天文台 (HKO) 预报</strong>：内置已核验快照并支持在线刷新官方公开 API（<code>data.weather.gov.hk</code>）；离线时诚实降级为快照。<br/>• <strong>未来 7 日园区拥挤度参考（0–100，经验参考模型，非实际售票人数）</strong>：<code>参考指数 = 季节基准 × 星期系数 × 假期/大促系数 × HKO天气修正(降雨概率+气温)</code>，刷新天气后自动重算。<br/>• <strong>热门项目与缆车实时排队时长</strong>：直连公开接口 <code>ThemeParks.wiki</code> (<code>api.themeparks.wiki/v1</code>) 拉取香港海洋公园、香港迪士尼、北京环球与珠海长隆真实设施排队分钟数与开放状态；离线时自动降级至已核验快照。</div>
     </div>
 
     <div class="drawer-section">
@@ -3316,17 +3411,37 @@ const SEASONAL_BREAKS = {
     { start: "2027-12-20", end: "2027-12-31", name: "香港圣诞/新年校假" },
   ],
   promo: [
-    { start: "2025-07-05", end: "2025-08-25", name: "海洋公园·夏水礼" },
-    { start: "2025-10-10", end: "2025-11-02", name: "海洋公园·哈啰喂全园祭" },
-    { start: "2025-12-12", end: "2026-01-02", name: "海洋公园·圣诞全城HOHOHO" },
-    { start: "2026-07-04", end: "2026-08-24", name: "海洋公园·夏水礼" },
-    { start: "2026-10-09", end: "2026-11-02", name: "海洋公园·哈啰喂全园祭" },
-    { start: "2026-12-11", end: "2027-01-02", name: "海洋公园·圣诞全城HOHOHO" },
-    { start: "2027-07-03", end: "2027-08-23", name: "海洋公园·夏水礼" },
-    { start: "2027-10-08", end: "2027-11-01", name: "海洋公园·哈啰喂全园祭" },
-    { start: "2027-12-10", end: "2027-12-31", name: "海洋公园·圣诞全城HOHOHO" },
+    { start: "2025-07-05", end: "2025-08-25", name: "海洋公园·夏水礼", park: "op", parkName: "海洋公园" },
+    { start: "2025-10-10", end: "2025-11-02", name: "海洋公园·哈啰喂全园祭", park: "op", parkName: "海洋公园" },
+    { start: "2025-12-12", end: "2026-01-02", name: "海洋公园·圣诞全城HOHOHO", park: "op", parkName: "海洋公园" },
+    { start: "2026-07-04", end: "2026-08-24", name: "海洋公园·夏水礼", park: "op", parkName: "海洋公园" },
+    { start: "2026-10-09", end: "2026-11-02", name: "海洋公园·哈啰喂全园祭", park: "op", parkName: "海洋公园" },
+    /* 2026 Christmas/winter: only officially published windows (retrieved 2026-11-29).
+       Removed unverified 2026-12-11–2027-01-02 and 2027 rolled-forward「圣诞全城HOHOHO」rows.
+       Ocean Park 2026 main window is HKTB PartnerNet registration, not the park official programme page (still 2024–25 when researched).
+       No Chimelong 2026 Christmas theme was announced — none is written here.
+       Universal items are clearly labeled by city; the dashboard has a single 环球影城 tab. */
+    { start: "2026-12-12", end: "2027-01-10", name: "海洋公园·冬日典礼（旅发局登记）", park: "op", parkName: "海洋公园", source: "旅发局 PartnerNet 登记（eventID 91542），检索 2026-11-29", note: "档期采自旅发局 PartnerNet，不是公园官网节目页。检索日官网 Wondrous Winter Gala 专页仍为 2024–25 年内容，故不采用该页节目与日期。" },
+    { start: "2026-12-24", end: "2026-12-25", name: "Club Panda 圣诞晚餐自助", park: "op", parkName: "海洋公园", source: "海洋公园官网 2026 活动页，检索 2026-11-29", note: "12-24 至 12-25，18:00–21:30。原价成人／长者 HK$788、儿童 HK$398（含 10% 服务费）；12-08 前订金可享折扣。" },
+    { start: "2026-11-17", end: "2027-01-03", name: "奇妙圣诞 / A Disney Christmas", park: "hkdl", parkName: "香港迪士尼", source: "香港迪士尼新闻室 2026-11-02，检索 2026-11-29", note: "全园连续档。城堡舞台 11-19 起；音乐会 11-21–22、12-05–06；除夕城堡倒数 12-31。官方新闻稿另列 Winterfest 自 2027-01-05 起，不在本档期内。" },
+    { start: "2026-11-20", end: "2027-01-03", name: "北京环球·冬季假日", park: "us", parkName: "环球影城", usSite: "beijing", source: "北京环球官网新闻 2026-11-09，检索 2026-11-29", note: "北京环球度假区全园连续档，勿与新加坡或大阪园区混淆。新闻稿点名平安夜晚宴与跨年酒店餐饮，未列单场时刻。" },
+    { start: "2026-11-27", end: "2027-01-03", name: "新加坡环球·A Universal Christmas", park: "us", parkName: "环球影城", usSite: "singapore", source: "RWS Season of Joy 指南（更新 2026-11-27），检索 2026-11-29", note: "新加坡环球影城，圣淘沙名胜世界 Season of Joy 中的乐园子档。需乐园入园票。官方指南提及烟花夜，本轮未核实具体日期，故不展示场次。" },
+    { start: "2026-11-13", end: "2027-01-17", name: "日本环球（大阪 USJ）·Universal Holiday Wonders", park: "us", parkName: "环球影城", usSite: "osaka", source: "usj.co.jp 公司新闻 2026-09-14，检索 2026-11-29", note: "日本环球影城（大阪），与北京、新加坡不是同一园区。Light Up the Night 与 Joy of Lights：2026-11-25 至 2027-01-11。" },
+    { start: "2027-07-03", end: "2027-08-23", name: "海洋公园·夏水礼", park: "op", parkName: "海洋公园" },
+    { start: "2027-10-08", end: "2027-11-01", name: "海洋公园·哈啰喂全园祭", park: "op", parkName: "海洋公园" },
   ]
 };
+
+const URBAN_FEST_EVENTS = [
+  { id: "central", area: "中环", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#0055B2", name: "冬日小镇．中环 / Winter Wonderland in Central", source: "旅发局 discoverhongkong.com 冬日小镇．中环；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "市集至 2027-01-03（周四至周日）。常规：平日 16:00–23:30，周末及 12-23 日 11:00–23:30。延长：12-24 至 26 日、12-31 至 01-02，11:00 至次日 01:30。光影秀 18:00–23:00，延长日至 01:00；亮灯 18:00 起。免费入场，最后入场为闭场前 30 分钟。场地：皇后像广场花园南北；圣诞市集由置地主办。" },
+  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停" }] },
+  { id: "cwb", area: "铜锣湾／利园", primary: true, start: "2026-11-27", end: "2027-01-03", color: "#db2777", name: "冬日小镇．铜锣湾 - Elves on the Loose", source: "利园 leegardens.com.hk；旅发局铜锣湾专页，检索 2026-11-29", note: "户外投影 18:00–22:00。精灵外吧自 11-28 起 17:30–22:00。圣诞市集官方仅标「12 月中旬」，开始日与时段未公布，不写入具体开市时间。夜间巡游日期未列，故不展示。范围：自希慎广场至利园六期。" },
+  { id: "harbour", area: "海港城", primary: false, start: "2026-11-19", end: "2027-01-03", color: "#0f766e", name: "Christmas Togetherness @ Harbour City", source: "harbourcity.com.hk 官网文章 2026-11-19，检索 2026-11-29", note: "海运大厦前院与地下中庭。装置免费；部分礼遇须消费。官网未单列亮灯仪式日期。" },
+  { id: "ifc", area: "ifc", primary: false, start: "2026-11-20", end: "2027-01-01", color: "#0369a1", name: "Santa Central Terminal / Santa's Christmas Airways", source: "ifc.com.hk/xmas2026，检索 2026-11-29", note: "ifc mall Oval Atrium，Podium Level 1。每日 10:30–22:00。音乐表演：12-04、12、19–20、24–25，18:30–19:00。装置免费。飞行挑战捐款 HK$60；与圣诞老人见面捐款 HK$200 并须预约。" },
+  { id: "gloucester", area: "置地广场", primary: false, start: "2026-11-20", end: "2027-01-03", color: "#a16207", name: "Christmas at The Gloucester Hotel", source: "LANDMARK 新闻稿 2026-11-23，检索 2026-11-29", note: "置地广场 ATRIUM 地下。10:30–19:30；12-24 至 27 日及 12-31 延至 21:00。广场层面免费。Stage Pass：12 岁或以上 HK$80，11 岁或以下免费（每名成人最多携两名儿童）。工作坊 HK$450／场。" },
+  { id: "timessquare", area: "时代广场", primary: false, start: "2026-11-27", end: "2026-12-27", color: "#c2410c", name: "city'super 欧陆圣诞市集", source: "timessquare.com.hk 活动页，检索 2026-11-29", note: "铜锣湾时代广场地库中庭。每日 10:00–22:00。零售市集，无入场票。" },
+  { id: "langham", area: "朗豪坊", primary: false, start: "2026-11-28", end: "2027-01-10", color: "#be185d", name: "Langham Place Hello Kitty Bowtiful Christmas", source: "langhamplace.com.hk，检索 2026-11-29", note: "朗豪坊 L4 中庭。官网确认档期，未列明细开放时段与入场票价。" }
+];
 
 function getAutumn2026Day(iso) {
   const days = window.SEARCH_INDEX_SNAPSHOT && window.SEARCH_INDEX_SNAPSHOT.payload && window.SEARCH_INDEX_SNAPSHOT.payload.autumn_break_2026 && window.SEARCH_INDEX_SNAPSHOT.payload.autumn_break_2026.days;
@@ -3395,14 +3510,19 @@ function getHolidayInfo(iso, wd) {
       break;
     }
   }
+  const promos = [];
+  const parkKey = (typeof state !== "undefined" && state.park) ? state.park : "all";
   for (const r of SEASONAL_BREAKS.promo) {
+    if (r.park && parkKey !== "all" && r.park !== parkKey) continue;
     if (iso >= r.start && iso <= r.end) {
-      types.push("park_promo");
-      labels.push("园区大促：" + r.name);
-      break;
+      if (!types.includes("park_promo")) types.push("park_promo");
+      const scope = (parkKey === "all" && r.parkName) ? (r.parkName + " · ") : "";
+      const src = r.source ? ("；" + r.source) : "";
+      labels.push("园区大促：" + scope + r.name + "（" + r.start + " 至 " + r.end + src + "）");
+      promos.push(r);
     }
   }
-  return { types, labels, autumn2026 };
+  return { types, labels, autumn2026, promos };
 }
 
 function renderCalendar() {
@@ -3485,10 +3605,18 @@ window.showCalDetail = (iso, wd, cnt) => {
   const wdName = ["日","一","二","三","四","五","六"][wd] || "";
   const baseDay = (wd === 0 || wd === 6) ? "常规周末" : "常规工作日";
   const header = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong style="color:var(--text);">${iso}（周${wdName}）</strong><span style="color:var(--primary);font-weight:600;">${cnt ? `小红书 ${cnt} 帖` : baseDay}</span></div>`;
-  const otherLabels = info.labels.filter(l => !l.startsWith("秋假("));
+  const otherLabels = info.labels.filter(l => !l.startsWith("秋假(") && !l.startsWith("园区大促："));
   let body = "";
   if (otherLabels.length) {
     body += `<div style="margin-bottom:3px;">${escHtml(otherLabels.join(" ｜ "))}</div>`;
+  }
+  if (info.promos && info.promos.length) {
+    body += info.promos.map(r => {
+      const scope = (state.park === "all" && r.parkName) ? escHtml(r.parkName) + " · " : "";
+      const src = r.source ? `<div style="margin-top:2px;">来源：${escHtml(r.source)}</div>` : "";
+      const note = r.note ? `<div style="margin-top:2px;color:var(--text-subtle);">${escHtml(r.note)}</div>` : "";
+      return `<div style="margin-top:4px;padding:6px 8px;border-radius:7px;background:var(--surface);border:1px solid var(--border);"><strong style="color:var(--text);">${scope}${escHtml(r.name)}</strong><div>${escHtml(r.start)} 至 ${escHtml(r.end)}</div>${src}${note}</div>`;
+    }).join("");
   }
   if (info.autumn2026) {
     const a = info.autumn2026;
@@ -3497,12 +3625,169 @@ window.showCalDetail = (iso, wd, cnt) => {
     else if (a.gba_schools && a.gba_schools.length) gbaParts.push(`<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">湾区单校 ${a.gba_schools.length} 所</span>`);
     body += `<div style="margin-top:2px;"><span class="tag tag-warn" style="font-size:10px;padding:1px 6px;">${escHtml(a.wave)}</span> 共 <strong>${a.prov_count}</strong> 省市${gbaParts.length ? " ｜ " + gbaParts.join(" ") : ""}</div>`;
     if (a.detail) body += `<div style="margin-top:3px;color:var(--text-subtle);font-size:11px;"><strong>放假省份(地区数)：</strong>${escHtml(a.detail)}</div>`;
-  } else if (!otherLabels.length) {
+  } else if (!otherLabels.length && !(info.promos && info.promos.length)) {
     body += `<div>${baseDay} · 无特殊公众假期或秋假安排</div>`;
   }
   el.innerHTML = header + body;
   applyI18n();
 };
+
+let urbanCalYear = 2026;
+let urbanCalMonth = 12;
+let urbanFestPinned = false;
+let urbanFestHideTimer = null;
+
+function urbanEventsOn(iso) {
+  return URBAN_FEST_EVENTS.filter(ev => iso >= ev.start && iso <= ev.end);
+}
+
+function urbanFlagsOn(iso) {
+  const flags = [];
+  for (const ev of URBAN_FEST_EVENTS) {
+    if (!ev.flags) continue;
+    for (const f of ev.flags) {
+      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label });
+    }
+  }
+  return flags;
+}
+
+function renderUrbanFestNotes(activeIso) {
+  const wrap = document.getElementById("urbanFestNotes");
+  if (!wrap) return;
+  const activeIds = new Set(activeIso ? urbanEventsOn(activeIso).map(e => e.id) : []);
+  const groups = [
+    { title: "旅发局冬日小镇（中环、尖沙咀、铜锣湾／利园）", items: URBAN_FEST_EVENTS.filter(e => e.primary) },
+    { title: "同期已公布商场装置（补充）", items: URBAN_FEST_EVENTS.filter(e => !e.primary) }
+  ];
+  wrap.innerHTML = groups.map(g => {
+    const cards = g.items.map(ev => {
+      const on = activeIds.has(ev.id);
+      return `<div class="urban-fest-event${on ? " is-active" : ""}" data-eid="${escHtml(ev.id)}">
+        <div class="urban-fest-event-head">
+          <strong style="color:var(--text);"><span class="cal-dot" style="background:${escHtml(ev.color)};box-shadow:0 0 0 1.5px var(--surface);vertical-align:middle;margin-right:5px;"></span>${escHtml(ev.area)}</strong>
+          <span style="font-size:11px;white-space:nowrap;">${escHtml(ev.start)} 至 ${escHtml(ev.end)}</span>
+        </div>
+        <div style="font-weight:650;color:var(--text);margin-bottom:2px;">${escHtml(ev.name)}</div>
+        <div>${escHtml(ev.note)}</div>
+        <div style="margin-top:3px;color:var(--text-subtle);">来源：${escHtml(ev.source)}</div>
+      </div>`;
+    }).join("");
+    return `<div style="font-size:12px;font-weight:700;color:var(--text);margin:0 0 7px;">${g.title}</div>${cards}`;
+  }).join("") + `<div style="font-size:11px;color:var(--text-subtle);line-height:1.55;margin-top:2px;">资料检索于 2026-11-29。铜锣湾圣诞市集精确开市日、夜间巡游日期、跨年烟花时刻与观看点均未公布，故不展示。本轮未见去年官方人流数据，不写入人流预测。</div>`;
+}
+
+window.showUrbanCalDetail = (iso, wd) => {
+  const el = document.getElementById("urbanCalHoverDetail");
+  if (!el) return;
+  el._scText = undefined;
+  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
+  const evs = urbanEventsOn(iso);
+  const flags = urbanFlagsOn(iso);
+  let body = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong style="color:var(--text);">${escHtml(iso)}（周${wdName}）</strong></div>`;
+  if (!evs.length) {
+    body += `<div>当日无已公布的市区庆典档期。</div>`;
+  } else {
+    body += evs.map(ev => {
+      const flag = flags.filter(f => f.area === ev.area).map(f => ` · ${f.label}`).join("");
+      return `<div style="margin-top:3px;"><strong style="color:var(--text);">${escHtml(ev.area)} · ${escHtml(ev.name)}</strong>（${escHtml(ev.start)} 至 ${escHtml(ev.end)}${escHtml(flag)}）<div style="color:var(--text-subtle);">来源：${escHtml(ev.source)}</div></div>`;
+    }).join("");
+  }
+  el.innerHTML = body;
+  renderUrbanFestNotes(iso);
+  applyI18n();
+};
+
+function renderUrbanFestCalendar() {
+  const title = document.getElementById("urbanCalMonthTitle");
+  const grid = document.getElementById("urbanCalendarMatrix");
+  if (!title || !grid) return;
+  const y = urbanCalYear, m = urbanCalMonth;
+  title._scText = undefined;
+  title.textContent = `${y}年${m}月`;
+
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const startOffset = (first.getUTCDay() + 6) % 7;
+  const startDate = new Date(Date.UTC(y, m - 1, 1 - startOffset));
+
+  let html = ["一","二","三","四","五","六","日"].map(d => `<div class="cal-head">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++) {
+    const dt = new Date(startDate.getTime() + i * 86400000);
+    const iy = dt.getUTCFullYear(), im = dt.getUTCMonth() + 1, id = dt.getUTCDate();
+    const iso = `${iy}-${String(im).padStart(2,"0")}-${String(id).padStart(2,"0")}`;
+    const inM = im === m;
+    const wd = dt.getUTCDay();
+    const evs = urbanEventsOn(iso);
+    const flags = urbanFlagsOn(iso);
+    const cls = ["cal-cell"];
+    if (!inM) cls.push("out");
+    if (wd === 0 || wd === 6) cls.push("weekend");
+    if (flags.length) cls.push("urban-pause");
+    const dots = evs.slice(0, 4).map(ev => `<span class="cal-dot" style="background:${escHtml(ev.color)};box-shadow:0 0 0 1.5px var(--surface);"></span>`);
+    const tipParts = evs.map(ev => ev.area + "：" + ev.name + "（" + ev.start + " 至 " + ev.end + "）");
+    if (flags.length) tipParts.push(...flags.map(f => f.area + " " + f.label));
+    const tip = tipParts.length ? `${iso} · ${tipParts.join(" ｜ ")}` : `${iso} · 无已公布市区庆典`;
+    const tag = flags.length ? `<span class="urban-cell-tag" style="color:#c2410c;">${escHtml(flags[0].label)}</span>` : (evs.length ? `<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>` : "");
+    html += `<div class="${cls.join(" ")}" title="${escHtml(tip)}" onmouseenter="showUrbanCalDetail('${iso}', ${wd})" onclick="showUrbanCalDetail('${iso}', ${wd})">
+      ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
+      <span>${id}</span>
+      ${tag}
+    </div>`;
+  }
+  grid.innerHTML = html;
+  const hover = document.getElementById("urbanCalHoverDetail");
+  if (hover && !hover.dataset.ready) {
+    hover.dataset.ready = "1";
+    renderUrbanFestNotes();
+  }
+}
+
+function setUrbanFestOpen(open) {
+  const card = document.getElementById("urbanFestCard");
+  const btn = document.getElementById("urbanFestAttach");
+  if (!card || !btn) return;
+  card.classList.toggle("is-open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) renderUrbanFestCalendar();
+}
+
+function initUrbanFestPanel() {
+  const card = document.getElementById("urbanFestCard");
+  const btn = document.getElementById("urbanFestAttach");
+  if (!card || !btn || btn.dataset.bound) return;
+  btn.dataset.bound = "1";
+
+  const cancelHide = () => { if (urbanFestHideTimer) { clearTimeout(urbanFestHideTimer); urbanFestHideTimer = null; } };
+  const scheduleHide = () => {
+    cancelHide();
+    if (urbanFestPinned) return;
+    urbanFestHideTimer = setTimeout(() => setUrbanFestOpen(false), 160);
+  };
+
+  btn.addEventListener("mouseenter", () => { cancelHide(); setUrbanFestOpen(true); });
+  btn.addEventListener("focus", () => { cancelHide(); setUrbanFestOpen(true); });
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    urbanFestPinned = !urbanFestPinned;
+    cancelHide();
+    if (urbanFestPinned) setUrbanFestOpen(true);
+    else if (!card.matches(":hover")) setUrbanFestOpen(false);
+  });
+  card.addEventListener("mouseenter", () => { if (card.classList.contains("is-open")) cancelHide(); });
+  card.addEventListener("mouseleave", scheduleHide);
+
+  document.getElementById("urbanCalPrevBtn").addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    urbanCalMonth--; if (urbanCalMonth < 1) { urbanCalMonth = 12; urbanCalYear--; }
+    renderUrbanFestCalendar(); applyI18n();
+  });
+  document.getElementById("urbanCalNextBtn").addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    urbanCalMonth++; if (urbanCalMonth > 12) { urbanCalMonth = 1; urbanCalYear++; }
+    renderUrbanFestCalendar(); applyI18n();
+  });
+  renderUrbanFestNotes();
+}
 
 function weatherIconAndTip(desc, psr) {
   const s = String(desc || "");
@@ -4361,6 +4646,7 @@ function renderAll() {
   renderPersonaView();
   renderPrevisitView();
   renderCalendar();
+  renderUrbanFestCalendar();
   renderCrowdForecast7D();
   renderSearchIndexModules();
   renderVoiceTable();
@@ -4659,6 +4945,7 @@ document.getElementById("voiceSearch").addEventListener("input", (e) => { state.
 
 document.getElementById("calPrevBtn").addEventListener("click", () => { state.calMonth--; if (state.calMonth < 1) { state.calMonth = 12; state.calYear--; } renderCalendar(); applyI18n(); });
 document.getElementById("calNextBtn").addEventListener("click", () => { state.calMonth++; if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; } renderCalendar(); applyI18n(); });
+initUrbanFestPanel();
 document.querySelectorAll("#calLayerBar .cal-layer-pill").forEach(btn => btn.addEventListener("click", () => {
   const key = btn.dataset.layer;
   state.calLayers[key] = !state.calLayers[key];
@@ -4705,7 +4992,7 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
 
 document.addEventListener("keydown", (e) => {
   if (document.activeElement && document.activeElement.isContentEditable) return;
-  if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); }
+  if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); urbanFestPinned = false; setUrbanFestOpen(false); }
   if (!document.getElementById("slideOverlay").classList.contains("open")) return;
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goSlide(state.slideIdx + 1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); goSlide(state.slideIdx - 1); }
