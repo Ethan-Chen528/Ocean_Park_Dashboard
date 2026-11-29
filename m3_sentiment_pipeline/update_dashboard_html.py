@@ -616,6 +616,8 @@ def sync_raw_arrays(html: str, scored_rows: list):
             p_matched += 1
             base[5] = rec["sentiment_cn"]
             base[6] = f"{rec['aspect']}（无关）" if rec["is_off_topic"] else rec["aspect"]
+            base[7] = int(round(float(rec["like_count"])))
+            base[8] = int(round(float(rec["collect_count"])))
             base.extend([
                 round(float(rec["base_score"]), 2),
                 round(float(rec["weighted_score"]), 2),
@@ -641,6 +643,7 @@ def sync_raw_arrays(html: str, scored_rows: list):
             c_matched += 1
             base[4] = f"{rec['aspect']}（无关）" if rec["is_off_topic"] else rec["aspect"]
             base[5] = rec["sentiment_cn"]
+            base[6] = int(round(float(rec["like_count"])))
             base.extend([
                 round(float(rec["base_score"]), 2),
                 round(float(rec["weighted_score"]), 2),
