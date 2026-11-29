@@ -539,13 +539,14 @@
   .cal-cell {
     min-height: 44px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 11.5px; font-weight: 700; position: relative; padding: 3px 2px; cursor: default; transition: border-color 0.12s;
+    font-size: 11.5px; font-weight: 700; position: relative; padding: 3px 2px; cursor: pointer; transition: border-color 0.12s;
     --sh-top: inset 0 0 0 transparent;
     --sh-bot: inset 0 0 0 transparent;
     --sh-left: inset 0 0 0 transparent;
     box-shadow: var(--sh-top), var(--sh-bot), var(--sh-left);
   }
   .cal-cell:hover { border-color: var(--primary); }
+  .cal-cell.is-pinned { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0, 85, 178, 0.28); }
   .cal-cell.out { opacity: 0.36; background: var(--surface-2); font-weight: 500; }
   .cal-cell.weekend { background: var(--cal-weekend-bg); }
   .cal-cell.autumn-break { background: var(--cal-autumn-bg); --sh-left: inset 3px 0 0 var(--cal-autumn); }
@@ -675,9 +676,118 @@
   }
   .urban-fest-event.is-active { border-color: rgba(0, 85, 178, 0.35); background: var(--primary-soft); }
   .urban-fest-event-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
-  .urban-cell-tag { font-size: 8.5px; font-weight: 700; line-height: 1.1; margin-top: 1px; white-space: nowrap; }
+  .urban-fest-cal-wrap .cal-cell {
+    overflow: hidden;
+    min-height: 54px;
+    padding: 4px 2px 3px;
+  }
+  .urban-cell-tags {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 1px;
+    overflow: visible;
+    line-height: 1.15;
+  }
+  .urban-cell-tag {
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .urban-cell-tag.is-adjust {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    color: #c2410c;
+    font-size: 6px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    padding: 1px 2px;
+    border: 1px solid rgba(194, 65, 12, 0.5);
+    border-radius: 3px;
+    background: rgba(194, 65, 12, 0.06);
+  }
   .cal-dot-urban { background: #7c3aed; box-shadow: 0 0 0 1.5px var(--surface); }
   .cal-cell.urban-pause { box-shadow: inset 0 0 0 1.5px rgba(202, 63, 6, 0.55); }
+  .cal-day-detail {
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    min-height: 54px;
+    max-height: min(36vh, 280px);
+    overflow-y: auto;
+  }
+  .cal-day-detail.is-pinned,
+  .cal-day-pop {
+    border-color: rgba(0, 85, 178, 0.35);
+  }
+  .cal-day-pop {
+    position: fixed;
+    z-index: 80;
+    width: min(440px, calc(100vw - 24px));
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.18);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .cal-day-pop[hidden] { display: none !important; }
+  .cal-day-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .cal-day-close {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .cal-day-close:hover { border-color: var(--border-strong); color: var(--text); }
+  .cal-event-block {
+    margin-top: 6px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .cal-day-detail .cal-event-block:first-of-type,
+  .cal-day-pop .cal-event-block:first-of-type { margin-top: 0; }
+  .cal-event-name { font-weight: 700; color: var(--text); }
+  .cal-event-dates, .cal-event-source, .cal-event-note { margin-top: 2px; }
+  .cal-event-note, .cal-event-source { color: var(--text-subtle); }
   .urban-fest-footfall {
     padding: 9px 11px;
     border-radius: 8px;
@@ -1705,8 +1815,8 @@
               <button class="cal-layer-pill" data-layer="hkSchool"><span style="width:8px;height:8px;border:1.5px dashed #db2777;border-radius:2px;display:inline-block;"></span>香港校假</button>
             </div>
             <div class="cal-grid" id="calendarMatrix"></div>
-            <div id="calHoverDetail" style="padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;color:var(--text-muted);line-height:1.55;min-height:54px;">
-              悬停或点击任意日期，查看当日港陆假期、秋假放假省份（地区数）与小红书发帖数。
+            <div id="calHoverDetail" class="cal-day-detail">
+              悬停可预览当日说明；点击日期可固定（移开指针或打开截图工具后仍会保留）。Esc、点「关闭」或点空白处取消固定。
             </div>
             <div class="cal-legend">
               <span><i class="lg-box" style="box-shadow:inset 0 -3px 0 var(--neg);"></i>香港公假</span>
@@ -1766,9 +1876,9 @@
                 <span>香港市区其他节日庆典</span>
                 <span class="info-tip tip-right" tabindex="0">i<span class="tip-pop">仅收录 2026 年已公布的市区节庆（检索 2026-11-29）。中环、尖沙咀、铜锣湾、利园不是乐园页签，故单独放在此扩展面板。将光标移到右侧「附件」后才会展开市区庆典日历。未公布项目（如铜锣湾市集精确开市日、夜间巡游日期、跨年烟花时刻与观看点）不展示。面板内「历史官方人流（非今年预测）」仅为 2024–25 年西九场次官方对照，不是今年预测。</span></span>
               </div>
-              <div class="card-desc">旅发局「香港缤纷冬日巡礼」已公布街区活动。将光标移到右侧附件，才会显示市区庆典日历面。</div>
+              <div class="card-desc">旅发局「香港缤纷冬日巡礼」已公布街区活动。将光标移到右侧附件才会显示日历面；点击附件可固定面板以便截图。点击日期可固定当日说明。</div>
             </div>
-            <button type="button" class="urban-fest-attach" id="urbanFestAttach" aria-expanded="false" aria-controls="urbanFestFace" title="将光标移到附件，显示香港市区其他节日庆典日历">
+            <button type="button" class="urban-fest-attach" id="urbanFestAttach" aria-expanded="false" aria-controls="urbanFestFace" title="悬停打开市区庆典日历；点击附件可固定面板以便截图">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
               附件
             </button>
@@ -1791,10 +1901,10 @@
                 <div class="cal-grid" id="urbanCalendarMatrix"></div>
                 <div class="cal-legend">
                   <span><span class="cal-dot cal-dot-urban"></span>&nbsp;已公布市区庆典</span>
-                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>尖沙咀光影暂停提示</span>
+                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>格内「节目调整」：点击日期查看完整说明</span>
                   <span><i class="lg-box" style="background:var(--cal-weekend-bg);"></i>周末</span>
                 </div>
-                <div id="urbanCalHoverDetail" style="margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;color:var(--text-muted);line-height:1.55;min-height:54px;">悬停或点击日期，查看当日已公布的市区庆典与来源。未公布项目不展示。</div>
+                <div id="urbanCalHoverDetail" class="cal-day-detail" style="margin-top:8px;">悬停可预览当日已公布的市区庆典；点击日期可固定说明以便截图。未公布项目不展示。</div>
               </div>
               <div class="urban-fest-notes" id="urbanFestNotes"></div>
             </div>
@@ -3456,7 +3566,7 @@ const SEASONAL_BREAKS = {
 
 const URBAN_FEST_EVENTS = [
   { id: "central", area: "中环", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#0055B2", name: "冬日小镇．中环 / Winter Wonderland in Central", source: "旅发局 discoverhongkong.com 冬日小镇．中环；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "市集至 2027-01-03（周四至周日）。常规：平日 16:00–23:30，周末及 12-23 日 11:00–23:30。延长：12-24 至 26 日、12-31 至 01-02，11:00 至次日 01:30。光影秀 18:00–23:00，延长日至 01:00；亮灯 18:00 起。免费入场，最后入场为闭场前 30 分钟。场地：皇后像广场花园南北；圣诞市集由置地主办。" },
-  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停" }] },
+  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停", cellLabel: "节目调整", detailLabel: "尖沙咀光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停", cellLabel: "节目调整", detailLabel: "尖沙咀光影因跨年倒数全部暂停" }] },
   { id: "cwb", area: "铜锣湾／利园", primary: true, start: "2026-11-27", end: "2027-01-03", color: "#db2777", name: "冬日小镇．铜锣湾 - Elves on the Loose", source: "利园 leegardens.com.hk；旅发局铜锣湾专页，检索 2026-11-29", note: "户外投影 18:00–22:00。精灵外吧自 11-28 起 17:30–22:00。圣诞市集官方仅标「12 月中旬」，开始日与时段未公布，不写入具体开市时间。夜间巡游日期未列，故不展示。范围：自希慎广场至利园六期。" },
   { id: "harbour", area: "海港城", primary: false, start: "2026-11-19", end: "2027-01-03", color: "#0f766e", name: "Christmas Togetherness @ Harbour City", source: "harbourcity.com.hk 官网文章 2026-11-19，检索 2026-11-29", note: "海运大厦前院与地下中庭。装置免费；部分礼遇须消费。官网未单列亮灯仪式日期。" },
   { id: "ifc", area: "ifc", primary: false, start: "2026-11-20", end: "2027-01-01", color: "#0369a1", name: "Santa Central Terminal / Santa's Christmas Airways", source: "ifc.com.hk/xmas2026，检索 2026-11-29", note: "ifc mall Oval Atrium，Podium Level 1。每日 10:30–22:00。音乐表演：12-04、12、19–20、24–25，18:30–19:00。装置免费。飞行挑战捐款 HK$60；与圣诞老人见面捐款 HK$200 并须预约。" },
@@ -3538,14 +3648,200 @@ function getHolidayInfo(iso, wd) {
     if (r.park && parkKey !== "all" && r.park !== parkKey) continue;
     if (iso >= r.start && iso <= r.end) {
       if (!types.includes("park_promo")) types.push("park_promo");
-      const scope = (parkKey === "all" && r.parkName) ? (r.parkName + " · ") : "";
       const src = r.source ? ("；" + r.source) : "";
-      labels.push("园区大促：" + scope + r.name + "（" + r.start + " 至 " + r.end + src + "）");
+      labels.push("园区大促：" + formatPromoDisplayName(r, parkKey) + "（" + r.start + " 至 " + r.end + src + "）");
       promos.push(r);
     }
   }
   return { types, labels, autumn2026, promos };
 }
+
+function formatPromoDisplayName(r, parkKey) {
+  const name = String((r && r.name) || "");
+  const parkName = String((r && r.parkName) || "");
+  const key = parkKey || ((typeof state !== "undefined" && state.park) ? state.park : "all");
+  if (key === "all" && parkName) {
+    if (name.startsWith(parkName) || name.includes(parkName)) return name;
+    const stem = parkName.replace(/(乐园度假区|度假区|乐园|影城|海洋王国)$/u, "");
+    if (stem && stem.length >= 2 && name.includes(stem)) return name;
+    return parkName + " · " + name;
+  }
+  return name;
+}
+
+function calDayCloseBtn() {
+  return `<button type="button" class="cal-day-close" onclick="event.stopPropagation(); unpinCalDay();">关闭</button>`;
+}
+
+function calDayHeadHTML(iso, wd, extraRight, pinned) {
+  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
+  const pinTag = pinned
+    ? `<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">已固定 · 可截图</span>`
+    : `<span style="font-size:11px;color:var(--text-subtle);">点击日期可固定</span>`;
+  return `<div class="cal-day-head"><div><strong style="color:var(--text);">${escHtml(iso)}（周${wdName}）</strong>${extraRight ? `<div style="margin-top:2px;color:var(--primary);font-weight:600;">${extraRight}</div>` : ""}</div><div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${pinTag}${pinned ? calDayCloseBtn() : ""}</div></div>`;
+}
+
+function renderPromoEventBlock(r, parkKey) {
+  const title = formatPromoDisplayName(r, parkKey);
+  const src = r.source ? `<div class="cal-event-source">来源：${escHtml(r.source)}</div>` : "";
+  const note = r.note ? `<div class="cal-event-note">${escHtml(r.note)}</div>` : "";
+  return `<div class="cal-event-block"><div class="cal-event-name">${escHtml(title)}</div><div class="cal-event-dates">${escHtml(r.start)} 至 ${escHtml(r.end)}</div>${src}${note}</div>`;
+}
+
+function buildParkDayDetailHTML(iso, wd, cnt, pinned) {
+  const info = getHolidayInfo(iso, wd);
+  const baseDay = (wd === 0 || wd === 6) ? "常规周末" : "常规工作日";
+  const extra = cnt ? `小红书 ${cnt} 帖` : baseDay;
+  let body = calDayHeadHTML(iso, wd, extra, pinned);
+  const otherLabels = (info.labels || []).filter(l => !l.startsWith("秋假(") && !l.startsWith("园区大促："));
+  otherLabels.forEach(label => {
+    body += `<div class="cal-event-block"><div class="cal-event-name">${escHtml(label)}</div></div>`;
+  });
+  if (info.promos && info.promos.length) {
+    body += info.promos.map(r => renderPromoEventBlock(r, state.park)).join("");
+  }
+  if (info.autumn2026) {
+    const a = info.autumn2026;
+    const gbaParts = [];
+    if (a.gba_unified && a.gba_unified.length) gbaParts.push(`<span class="tag tag-green" style="font-size:10px;padding:1px 6px;">大湾区</span> <strong>${escHtml(a.gba_unified.join("、"))}</strong>`);
+    else if (a.gba_schools && a.gba_schools.length) gbaParts.push(`<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">湾区单校 ${a.gba_schools.length} 所</span>`);
+    body += `<div class="cal-event-block"><div class="cal-event-name"><span class="tag tag-warn" style="font-size:10px;padding:1px 6px;">${escHtml(a.wave)}</span> 共 <strong>${a.prov_count}</strong> 省市${gbaParts.length ? " · " + gbaParts.join(" ") : ""}</div>${a.detail ? `<div class="cal-event-note"><strong>放假省份(地区数)：</strong>${escHtml(a.detail)}</div>` : ""}</div>`;
+  } else if (!otherLabels.length && !(info.promos && info.promos.length)) {
+    body += `<div class="cal-event-block"><div class="cal-event-name">${baseDay} · 无特殊公众假期或秋假安排</div></div>`;
+  }
+  return body;
+}
+
+function buildUrbanDayDetailHTML(iso, wd, pinned) {
+  const evs = urbanEventsOn(iso);
+  const flags = urbanFlagsOn(iso);
+  let body = calDayHeadHTML(iso, wd, evs.length ? `已公布 ${evs.length} 项` : "", pinned);
+  if (!evs.length) {
+    body += `<div class="cal-event-block"><div class="cal-event-name">当日无已公布的市区庆典档期。</div></div>`;
+  } else {
+    body += evs.map(ev => {
+      const flagHtml = flags.filter(f => f.area === ev.area).map(f => {
+        if (pinned) {
+          const text = f.detailLabel || f.label;
+          const src = f.source ? `<div class="cal-event-source">来源：${escHtml(f.source)}</div>` : "";
+          return `<div class="cal-event-note">${escHtml(text)}</div>${src}`;
+        }
+        return `<div class="cal-event-note">节目调整（点击日期查看完整说明）</div>`;
+      }).join("");
+      return `<div class="cal-event-block"><div class="cal-event-name">${escHtml(ev.area)} · ${escHtml(ev.name)}</div><div class="cal-event-dates">${escHtml(ev.start)} 至 ${escHtml(ev.end)}</div><div class="cal-event-source">来源：${escHtml(ev.source)}</div>${flagHtml}</div>`;
+    }).join("");
+  }
+  return body;
+}
+
+let calDayPin = null;
+
+function ensureCalDayPop() {
+  let pop = document.getElementById("calDayPop");
+  if (pop) return pop;
+  pop = document.createElement("div");
+  pop.id = "calDayPop";
+  pop.className = "cal-day-pop";
+  pop.hidden = true;
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", "日期说明");
+  document.body.appendChild(pop);
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  return pop;
+}
+
+function placeCalDayPop(anchorEl) {
+  const pop = ensureCalDayPop();
+  pop.hidden = false;
+  const margin = 8;
+  const rect = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : { left: 24, right: 424, top: 80, bottom: 120 };
+  const pw = pop.offsetWidth || 440;
+  const ph = pop.offsetHeight || 240;
+  let left = rect.right + 10;
+  if (left + pw > window.innerWidth - margin) left = rect.left - pw - 10;
+  if (left < margin) left = Math.max(margin, Math.min(rect.left, window.innerWidth - pw - margin));
+  let top = rect.top;
+  if (top + ph > window.innerHeight - margin) top = Math.max(margin, window.innerHeight - ph - margin);
+  if (top < margin) top = margin;
+  pop.style.left = Math.round(left) + "px";
+  pop.style.top = Math.round(top) + "px";
+}
+
+function setPinnedCellHighlight() {
+  document.querySelectorAll(".cal-cell.is-pinned").forEach(el => el.classList.remove("is-pinned"));
+  if (!calDayPin) return;
+  const scope = calDayPin.kind === "urban" ? "#urbanCalendarMatrix" : "#calendarMatrix";
+  const cell = document.querySelector(`${scope} .cal-cell[data-iso="${calDayPin.iso}"]`);
+  if (cell) cell.classList.add("is-pinned");
+}
+
+window.unpinCalDay = function unpinCalDay() {
+  calDayPin = null;
+  const pop = document.getElementById("calDayPop");
+  if (pop) pop.hidden = true;
+  setPinnedCellHighlight();
+  const parkEl = document.getElementById("calHoverDetail");
+  const urbanEl = document.getElementById("urbanCalHoverDetail");
+  if (parkEl) parkEl.classList.remove("is-pinned");
+  if (urbanEl) urbanEl.classList.remove("is-pinned");
+};
+
+function pinCalDay(kind, iso, wd, cnt, anchorEl) {
+  calDayPin = { kind, iso, wd, cnt: cnt || 0 };
+  if (kind === "urban") {
+    urbanFestPinned = true;
+    setUrbanFestOpen(true);
+  }
+  const html = kind === "urban" ? buildUrbanDayDetailHTML(iso, wd, true) : buildParkDayDetailHTML(iso, wd, cnt, true);
+  const pop = ensureCalDayPop();
+  pop._scText = undefined;
+  pop.innerHTML = html;
+  pop.hidden = false;
+  placeCalDayPop(anchorEl);
+  const detailId = kind === "urban" ? "urbanCalHoverDetail" : "calHoverDetail";
+  const el = document.getElementById(detailId);
+  if (el) {
+    el._scText = undefined;
+    el.innerHTML = html;
+    el.classList.add("is-pinned");
+  }
+  setPinnedCellHighlight();
+  applyI18n();
+}
+
+window.previewParkCalDay = function previewParkCalDay(el) {
+  if (calDayPin) return;
+  const box = document.getElementById("calHoverDetail");
+  if (!box || !el) return;
+  box._scText = undefined;
+  box.classList.remove("is-pinned");
+  box.innerHTML = buildParkDayDetailHTML(el.dataset.iso, Number(el.dataset.wd), Number(el.dataset.cnt) || 0, false);
+  applyI18n();
+};
+
+window.pinParkCalDay = function pinParkCalDay(el, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (!el) return;
+  pinCalDay("park", el.dataset.iso, Number(el.dataset.wd), Number(el.dataset.cnt) || 0, el);
+};
+
+window.previewUrbanCalDay = function previewUrbanCalDay(el) {
+  if (calDayPin) return;
+  const box = document.getElementById("urbanCalHoverDetail");
+  if (!box || !el) return;
+  box._scText = undefined;
+  box.classList.remove("is-pinned");
+  box.innerHTML = buildUrbanDayDetailHTML(el.dataset.iso, Number(el.dataset.wd), false);
+  renderUrbanFestNotes(el.dataset.iso);
+  applyI18n();
+};
+
+window.pinUrbanCalDay = function pinUrbanCalDay(el, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (!el) return;
+  pinCalDay("urban", el.dataset.iso, Number(el.dataset.wd), 0, el);
+  renderUrbanFestNotes(el.dataset.iso);
+};
 
 function renderCalendar() {
   const y = state.calYear, m = state.calMonth;
@@ -3596,9 +3892,6 @@ function renderCalendar() {
     if (state.calLayers.promo && info.types.includes("park_promo")) dots.push('<span class="cal-dot cal-dot-promo"></span>');
 
     const cnt = countFor(iso);
-    const baseDay = wd === 0 || wd === 6 ? "常规周末" : "常规工作日";
-    const dayDesc = info.labels.length ? info.labels.join(" ｜ ") : baseDay;
-    const tip = `${iso} · ${dayDesc}${cnt ? ` · 小红书发帖 ${cnt} 篇` : ""}`;
 
     let microTag = "";
     if (info.autumn2026 && inM) {
@@ -3610,7 +3903,7 @@ function renderCalendar() {
       else microTag = `<span class="cal-prov-tag">${a.provs.slice(0,2).join("/")}</span>`;
     }
 
-    html += `<div class="${cls.join(" ")}" title="${escHtml(tip)}" onmouseenter="showCalDetail('${iso}', ${wd}, ${cnt})" onclick="showCalDetail('${iso}', ${wd}, ${cnt})">
+    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" data-cnt="${cnt}" onmouseenter="previewParkCalDay(this)" onclick="pinParkCalDay(this, event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
       ${microTag}
@@ -3618,39 +3911,15 @@ function renderCalendar() {
     </div>`;
   }
   document.getElementById("calendarMatrix").innerHTML = html;
+  setPinnedCellHighlight();
 }
 
 window.showCalDetail = (iso, wd, cnt) => {
-  const el = document.getElementById("calHoverDetail");
-  el._scText = undefined;
-  const info = getHolidayInfo(iso, wd);
-  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
-  const baseDay = (wd === 0 || wd === 6) ? "常规周末" : "常规工作日";
-  const header = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong style="color:var(--text);">${iso}（周${wdName}）</strong><span style="color:var(--primary);font-weight:600;">${cnt ? `小红书 ${cnt} 帖` : baseDay}</span></div>`;
-  const otherLabels = info.labels.filter(l => !l.startsWith("秋假(") && !l.startsWith("园区大促："));
-  let body = "";
-  if (otherLabels.length) {
-    body += `<div style="margin-bottom:3px;">${escHtml(otherLabels.join(" ｜ "))}</div>`;
-  }
-  if (info.promos && info.promos.length) {
-    body += info.promos.map(r => {
-      const scope = (state.park === "all" && r.parkName) ? escHtml(r.parkName) + " · " : "";
-      const src = r.source ? `<div style="margin-top:2px;">来源：${escHtml(r.source)}</div>` : "";
-      const note = r.note ? `<div style="margin-top:2px;color:var(--text-subtle);">${escHtml(r.note)}</div>` : "";
-      return `<div style="margin-top:4px;padding:6px 8px;border-radius:7px;background:var(--surface);border:1px solid var(--border);"><strong style="color:var(--text);">${scope}${escHtml(r.name)}</strong><div>${escHtml(r.start)} 至 ${escHtml(r.end)}</div>${src}${note}</div>`;
-    }).join("");
-  }
-  if (info.autumn2026) {
-    const a = info.autumn2026;
-    const gbaParts = [];
-    if (a.gba_unified && a.gba_unified.length) gbaParts.push(`<span class="tag tag-green" style="font-size:10px;padding:1px 6px;">大湾区</span> <strong>${escHtml(a.gba_unified.join("、"))}</strong>`);
-    else if (a.gba_schools && a.gba_schools.length) gbaParts.push(`<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">湾区单校 ${a.gba_schools.length} 所</span>`);
-    body += `<div style="margin-top:2px;"><span class="tag tag-warn" style="font-size:10px;padding:1px 6px;">${escHtml(a.wave)}</span> 共 <strong>${a.prov_count}</strong> 省市${gbaParts.length ? " ｜ " + gbaParts.join(" ") : ""}</div>`;
-    if (a.detail) body += `<div style="margin-top:3px;color:var(--text-subtle);font-size:11px;"><strong>放假省份(地区数)：</strong>${escHtml(a.detail)}</div>`;
-  } else if (!otherLabels.length && !(info.promos && info.promos.length)) {
-    body += `<div>${baseDay} · 无特殊公众假期或秋假安排</div>`;
-  }
-  el.innerHTML = header + body;
+  const box = document.getElementById("calHoverDetail");
+  if (!box || calDayPin) return;
+  box._scText = undefined;
+  box.classList.remove("is-pinned");
+  box.innerHTML = buildParkDayDetailHTML(iso, wd, cnt, false);
   applyI18n();
 };
 
@@ -3668,7 +3937,7 @@ function urbanFlagsOn(iso) {
   for (const ev of URBAN_FEST_EVENTS) {
     if (!ev.flags) continue;
     for (const f of ev.flags) {
-      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label });
+      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label, cellLabel: f.cellLabel || "节目调整", detailLabel: f.detailLabel || f.label, source: ev.source });
     }
   }
   return flags;
@@ -3701,21 +3970,10 @@ function renderUrbanFestNotes(activeIso) {
 
 window.showUrbanCalDetail = (iso, wd) => {
   const el = document.getElementById("urbanCalHoverDetail");
-  if (!el) return;
+  if (!el || calDayPin) return;
   el._scText = undefined;
-  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
-  const evs = urbanEventsOn(iso);
-  const flags = urbanFlagsOn(iso);
-  let body = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong style="color:var(--text);">${escHtml(iso)}（周${wdName}）</strong></div>`;
-  if (!evs.length) {
-    body += `<div>当日无已公布的市区庆典档期。</div>`;
-  } else {
-    body += evs.map(ev => {
-      const flag = flags.filter(f => f.area === ev.area).map(f => ` · ${f.label}`).join("");
-      return `<div style="margin-top:3px;"><strong style="color:var(--text);">${escHtml(ev.area)} · ${escHtml(ev.name)}</strong>（${escHtml(ev.start)} 至 ${escHtml(ev.end)}${escHtml(flag)}）<div style="color:var(--text-subtle);">来源：${escHtml(ev.source)}</div></div>`;
-    }).join("");
-  }
-  el.innerHTML = body;
+  el.classList.remove("is-pinned");
+  el.innerHTML = buildUrbanDayDetailHTML(iso, wd, false);
   renderUrbanFestNotes(iso);
   applyI18n();
 };
@@ -3746,17 +4004,18 @@ function renderUrbanFestCalendar() {
     if (wd === 0 || wd === 6) cls.push("weekend");
     if (flags.length) cls.push("urban-pause");
     const dots = evs.slice(0, 4).map(ev => `<span class="cal-dot" style="background:${escHtml(ev.color)};box-shadow:0 0 0 1.5px var(--surface);"></span>`);
-    const tipParts = evs.map(ev => ev.area + "：" + ev.name + "（" + ev.start + " 至 " + ev.end + "）");
-    if (flags.length) tipParts.push(...flags.map(f => f.area + " " + f.label));
-    const tip = tipParts.length ? `${iso} · ${tipParts.join(" ｜ ")}` : `${iso} · 无已公布市区庆典`;
-    const tag = flags.length ? `<span class="urban-cell-tag" style="color:#c2410c;">${escHtml(flags[0].label)}</span>` : (evs.length ? `<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>` : "");
-    html += `<div class="${cls.join(" ")}" title="${escHtml(tip)}" onmouseenter="showUrbanCalDetail('${iso}', ${wd})" onclick="showUrbanCalDetail('${iso}', ${wd})">
+    const tags = [];
+    if (evs.length) tags.push(`<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>`);
+    if (flags.length) tags.push(`<span class="urban-cell-tag is-adjust">${escHtml(flags[0].cellLabel || "节目调整")}</span>`);
+    const tag = tags.length ? `<span class="urban-cell-tags">${tags.join("")}</span>` : "";
+    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" onmouseenter="previewUrbanCalDay(this)" onclick="pinUrbanCalDay(this, event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
       ${tag}
     </div>`;
   }
   grid.innerHTML = html;
+  setPinnedCellHighlight();
   const hover = document.getElementById("urbanCalHoverDetail");
   if (hover && !hover.dataset.ready) {
     hover.dataset.ready = "1";
@@ -3790,10 +4049,14 @@ function initUrbanFestPanel() {
   btn.addEventListener("focus", () => { cancelHide(); setUrbanFestOpen(true); });
   btn.addEventListener("click", (e) => {
     e.preventDefault();
+    e.stopPropagation();
     urbanFestPinned = !urbanFestPinned;
     cancelHide();
     if (urbanFestPinned) setUrbanFestOpen(true);
-    else if (!card.matches(":hover")) setUrbanFestOpen(false);
+    else {
+      if (calDayPin && calDayPin.kind === "urban") unpinCalDay();
+      if (!card.matches(":hover")) setUrbanFestOpen(false);
+    }
   });
   card.addEventListener("mouseenter", () => { if (card.classList.contains("is-open")) cancelHide(); });
   card.addEventListener("mouseleave", scheduleHide);
@@ -4968,6 +5231,17 @@ document.getElementById("voiceSearch").addEventListener("input", (e) => { state.
 document.getElementById("calPrevBtn").addEventListener("click", () => { state.calMonth--; if (state.calMonth < 1) { state.calMonth = 12; state.calYear--; } renderCalendar(); applyI18n(); });
 document.getElementById("calNextBtn").addEventListener("click", () => { state.calMonth++; if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; } renderCalendar(); applyI18n(); });
 initUrbanFestPanel();
+document.addEventListener("click", (e) => {
+  if (!calDayPin) return;
+  if (e.target.closest("#calDayPop, #calHoverDetail, #urbanCalHoverDetail, #calendarMatrix .cal-cell, #urbanCalendarMatrix .cal-cell")) return;
+  unpinCalDay();
+});
+window.addEventListener("resize", () => {
+  if (!calDayPin) return;
+  const scope = calDayPin.kind === "urban" ? "#urbanCalendarMatrix" : "#calendarMatrix";
+  const cell = document.querySelector(`${scope} .cal-cell[data-iso="${calDayPin.iso}"]`);
+  if (cell) placeCalDayPop(cell);
+});
 document.querySelectorAll("#calLayerBar .cal-layer-pill").forEach(btn => btn.addEventListener("click", () => {
   const key = btn.dataset.layer;
   state.calLayers[key] = !state.calLayers[key];
@@ -5014,7 +5288,7 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
 
 document.addEventListener("keydown", (e) => {
   if (document.activeElement && document.activeElement.isContentEditable) return;
-  if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); urbanFestPinned = false; setUrbanFestOpen(false); }
+  if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); unpinCalDay(); urbanFestPinned = false; setUrbanFestOpen(false); }
   if (!document.getElementById("slideOverlay").classList.contains("open")) return;
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goSlide(state.slideIdx + 1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); goSlide(state.slideIdx - 1); }
