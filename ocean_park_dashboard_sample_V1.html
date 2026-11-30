@@ -993,12 +993,30 @@
   #slideOverlay .consult-idx { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); font-weight: 600; }
   #slideOverlay .consult-name { font-size: 18px; color: var(--sig-ink); }
   #slideOverlay .consult-val { font-family: var(--sig-mono); font-size: 16px; color: var(--sig-sec); text-align: right; }
-  #slideOverlay .dining-compare { background: var(--sig-subtle); border: 1px solid var(--sig-border); border-left: 3px solid var(--sig-alert); padding: 24px 30px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  #slideOverlay .dining-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 4px; }
-  #slideOverlay .d-score { border-top: 1px solid var(--sig-border); padding-top: 12px; }
-  #slideOverlay .d-score .park { font-family: var(--sig-mono); font-size: 13px; color: var(--sig-muted); margin-bottom: 4px; }
-  #slideOverlay .d-score .val { font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: var(--sig-ink); }
+  #slideOverlay .dining-compare { background: var(--sig-subtle); border: 1px solid var(--sig-border); border-left: 3px solid var(--sig-alert); padding: 20px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  #slideOverlay .dining-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  #slideOverlay .d-score { border-top: 1px solid var(--sig-border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  #slideOverlay .d-score.is-low { border-top: 2px solid var(--sig-alert); }
+  #slideOverlay .d-score .park { font-family: var(--sig-mono); font-size: 13px; color: var(--sig-muted); display: flex; justify-content: space-between; align-items: center; }
+  #slideOverlay .d-score.is-low .park { color: var(--sig-alert); font-weight: 600; }
+  #slideOverlay .d-score .val-row { display: flex; align-items: baseline; gap: 8px; }
+  #slideOverlay .d-score .val { font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; color: var(--sig-ink); line-height: 1; }
   #slideOverlay .d-score.is-low .val { color: var(--sig-alert); }
+  #slideOverlay .d-score .gap { font-family: var(--sig-mono); font-size: 12px; color: var(--sig-muted); }
+  #slideOverlay .d-score .gap.is-pos { color: var(--sig-pass); font-weight: 600; }
+  #slideOverlay .d-score .gap.is-neg { color: var(--sig-alert); font-weight: 600; }
+  #slideOverlay .d-sent-bar { display: flex; height: 5px; width: 100%; overflow: hidden; background: #e2e8f0; gap: 1px; }
+  #slideOverlay .d-sent-bar .b-pos { background: var(--sig-pass); }
+  #slideOverlay .d-sent-bar .b-neu { background: #cbd5e1; }
+  #slideOverlay .d-sent-bar .b-neg { background: var(--sig-alert); }
+  #slideOverlay .d-meta { font-family: var(--sig-mono); font-size: 12px; color: var(--sig-muted); line-height: 1.3; }
+  #slideOverlay .d-tag { font-size: 13px; color: var(--sig-sec); line-height: 1.35; }
+  #slideOverlay .d-score.is-low .d-tag { color: var(--sig-ink); font-weight: 600; }
+  #slideOverlay .dining-diag { border-top: 1px solid var(--sig-border); padding-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  #slideOverlay .diag-col { font-size: 14px; line-height: 1.55; color: var(--sig-sec); }
+  #slideOverlay .diag-col + .diag-col { border-left: 1px solid var(--sig-border); padding-left: 24px; }
+  #slideOverlay .diag-kicker { font-family: var(--sig-mono); font-size: 12px; font-weight: 600; color: var(--sig-alert); margin-bottom: 4px; }
+  #slideOverlay .diag-kicker.is-gold { color: var(--sig-gold); }
   /* Slide 4 */
   #slideOverlay .s4-body { display: grid; grid-template-rows: auto auto 1fr; gap: 28px; padding: 30px 0 22px; }
   #slideOverlay .matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; border-top: 2px solid var(--sig-ink); border-bottom: 1px solid var(--sig-ink); }
@@ -1881,7 +1899,7 @@
     </div>
     <aside class="slide-notes" id="slideNotes">
       <div style="font-family:var(--sig-mono);font-size:12px;color:#a6823e;letter-spacing:0.1em;font-weight:500;margin-bottom:10px;">口播建议 · SPEAKER NOTES</div>
-      <div id="slideNotesText" style="font-size:13px;color:#4a5568;line-height:1.75;"></div>
+      <div id="slideNotesText" style="font-size:13px;color:#4a5568;line-height:1.78;white-space:pre-line;"></div>
     </aside>
   </div>
   <div class="slide-footer">
@@ -2368,7 +2386,7 @@ const SLIDES = [
         </div>
       </div>
     </div>`,
-    notes: "模块三已全面升级为 LLM 逐条情绪打分 + 互动对数加权（60+40×加权均分，0.00=60分红线）。全量 20,229 条精准过滤 2,339 条无关噪音后，海洋公园实测 69.0 分高居四园第一，且是唯一零红线园区。"
+    notes: "【开场定调】本报告基于四园 20,229 条真实小红书样本，全面升级为 LLM 逐条情绪打分 + 互动对数加权（剔除 2,339 条广告与无关噪音，有效样本 17,890 条；公式 60+40×加权均分，60 分为中立及格红线）。\n\n【核心亮点】海洋公园综合实测 69.0 分（+0.23）高居四园第一，领先港迪（66.0）、长隆（65.0）与环球（63.2），且是四园唯一全 5 维零红线园区——排队（61.5）与天气（60.9）四园唯一双达标。\n\n【隐忧与过渡】三大竞品在排队和天气共出现 6 项破 60 红线；但我们自身也存在路线落差最大（-20.6）、餐饮定价垫底（62.4）与天气贴近红线（60.9）三大隐忧，下面逐页拆解增量机会与 90 天治理抓手。"
   },
   {
     chromeTitle: "OCEAN PARK INTELLIGENCE · PERSONA & CROSS-BORDER",
@@ -2414,7 +2432,7 @@ const SLIDES = [
         </div>
       </div>
     </div>`,
-    notes: "对比香港迪士尼 19.3% 跨境率与长隆 36.5% 跨城率，海洋公园在拥有四园最高口碑(69.0分)的前提下，大湾区跨境拉新空间巨大。"
+    notes: "【客群底盘】海洋公园 95.5% 客群由「打卡出片 58.7% + 亲子家庭 36.8%」双轮驱动，大熊猫双胞胎与山海缆车将热门项目实测拉升至 72.5 分（+0.31），居四园首位。\n\n【核心增量差】虽然口碑四园最高，但海洋公园全园跨境渗透仅 7.9%、亲子跨境仅 13.5%，明显落后于香港迪士尼（26.5%）、珠海长隆（36.5%）与北京环球（40.5%），高口碑尚未充分转化为大湾区跨境客流。\n\n【截流与拉新】港迪在秋假窗口占 36.5% 且排队跌破红线（58.9 分），周中错峰亲子占比高达 54.1%；主推「西九龙高铁 + 南港岛线直达 + 少排队看熊猫」周中亲子套票，将亲子跨境从 13.5% 拉升至 25%+ 空间明确。"
   },
   {
     chromeTitle: "OCEAN PARK INTELLIGENCE · PRE-VISIT FUNNEL",
@@ -2455,18 +2473,52 @@ const SLIDES = [
             </div>
           </div>
           <div class="dining-compare">
-            <div class="panel-label" style="margin-bottom:4px;"><span style="color:var(--sig-alert);">餐饮 / 定价实测短板对标（预期 77.3 → 实测 62.4，落差 -14.9）</span><span class="muted">四园垫底</span></div>
+            <div class="panel-label" style="margin-bottom:0;"><span style="color:var(--sig-alert);">餐饮 / 定价实测短板对标（预期 77.3 → 实测 62.4，落差 -14.9）</span><span class="muted">海洋公园 51 帖 / 483 评 · 四园垫底</span></div>
             <div class="dining-scores">
-              <div class="d-score"><div class="park">香港迪士尼</div><div class="val">66.5</div></div>
-              <div class="d-score"><div class="park">北京环球</div><div class="val">65.7</div></div>
-              <div class="d-score"><div class="park">珠海长隆</div><div class="val">63.0</div></div>
-              <div class="d-score is-low"><div class="park">香港海洋公园</div><div class="val">62.4</div></div>
+              <div class="d-score">
+                <div class="park"><span>香港迪士尼</span><span>预期 74.7</span></div>
+                <div class="val-row"><div class="val">66.5</div><div class="gap">落差 -8.2</div></div>
+                <div class="d-sent-bar"><span class="b-pos" style="width:41%"></span><span class="b-neu" style="width:46%"></span><span class="b-neg" style="width:13%"></span></div>
+                <div class="d-meta">正 41% · 负 13%</div>
+                <div class="d-tag">三合一餐券成熟</div>
+              </div>
+              <div class="d-score">
+                <div class="park"><span>北京环球</span><span>预期 64.0</span></div>
+                <div class="val-row"><div class="val">65.7</div><div class="gap is-pos">落差 +1.7</div></div>
+                <div class="d-sent-bar"><span class="b-pos" style="width:43%"></span><span class="b-neu" style="width:34%"></span><span class="b-neg" style="width:23%"></span></div>
+                <div class="d-meta">正 43% · 负 23%</div>
+                <div class="d-tag">188 餐饮券划算</div>
+              </div>
+              <div class="d-score">
+                <div class="park"><span>珠海长隆</span><span>预期 84.5</span></div>
+                <div class="val-row"><div class="val">63.0</div><div class="gap">落差 -21.5</div></div>
+                <div class="d-sent-bar"><span class="b-pos" style="width:21%"></span><span class="b-neu" style="width:67%"></span><span class="b-neg" style="width:12%"></span></div>
+                <div class="d-meta">正 21% · 负 12%</div>
+                <div class="d-tag">淡季 3.6 折套票</div>
+              </div>
+              <div class="d-score is-low">
+                <div class="park"><span>香港海洋公园</span><span>预期 77.3</span></div>
+                <div class="val-row"><div class="val">62.4</div><div class="gap is-neg">落差 -14.9</div></div>
+                <div class="d-sent-bar"><span class="b-pos" style="width:23%"></span><span class="b-neu" style="width:61%"></span><span class="b-neg" style="width:16%"></span></div>
+                <div class="d-meta">正 23% · 负 16%</div>
+                <div class="d-tag">缺透明含餐套票</div>
+              </div>
+            </div>
+            <div class="dining-diag">
+              <div class="diag-col">
+                <div class="diag-kicker">核心槽点 · 57 条差评 / 495 赞</div>
+                <div>园内餐饮定价偏高、万圣节鬼屋套票贵、节假日涨价吐槽集中，实测正面声量（23%）仅为港迪/环球的一半。</div>
+              </div>
+              <div class="diag-col">
+                <div class="diag-kicker is-gold">正向资产 &amp; 商业化破局</div>
+                <div>熊猫周边与港风老大街好评度高，可对标港迪「三合一餐券」与环球「188 券」推出小红书专属明码含餐套票。</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>`,
-    notes: "海洋公园动物与山海独家 IP 拉力强(69.8%)、项目体验 72.5 分四园第一，用透明含餐套票补齐餐饮 62.4 短板将直接拉升转化。"
+    notes: "【流量与潜客池】海洋公园独家动物与山海 IP 拉力高达 69.8%（四园第一），评论区行前咨询率达 32.8%（1,113 条真实提问，仅次于港迪 39.2%）；前四大卡点集中在票务预约（22.6%）、口岸/缆车接驳（7.3%）、天气择期（7.1%）与熊猫/动线（10.6%），置顶官方一图 FAQ 即可直接承接转化。\n\n【餐饮短板诊断】右下角四园对标显示，海洋公园餐饮预期 77.3 → 实测 62.4（落差 -14.9，四园垫底），57 条差评聚焦园内定价偏高与鬼屋/节假日涨价；更关键的是，我们实测正面声量仅 23%（61% 为中性），仅为港迪（41%）和环球（43%）的一半——游客并非纯反感，而是缺乏高性价比“爆款餐券”制造正向惊喜。\n\n【商业化破局】目前海洋公园消费升级套票提及仅 15.2%，远低于港迪（28.7%）与长隆（46.6%）；熊猫周边与港风老大街口碑基础扎实，对标港迪「三合一餐券」与环球「188 餐饮券」（四园唯一正落差 +1.7）上线明码含餐套票，既能补齐餐饮短板，也能释放 2–3 倍客单增长空间。"
   },
   {
     chromeTitle: "OCEAN PARK INTELLIGENCE · IN-PARK REDLINE MATRIX",
@@ -2548,7 +2600,7 @@ const SLIDES = [
         </div>
       </div>
     </div>`,
-    notes: "把 M3 LLM 加权情绪落差与 M4 实时排队监控联动起来，在竞品高拥挤或雨天直接精准投放海洋公园转化。"
+    notes: "【六项红线全景】这张四园 × 五维矩阵表是全篇最直观的竞争壁垒：港迪（排队 58.9 / 天气 58.2）、环球（59.0 / 58.0）、长隆（58.8 / 58.0）在排队和天气全线跌破 60 分红线，合计 6 项失守；唯独海洋公园排队（61.5）与天气（60.9）双达标，热门项目更以 72.5 分断层领跑。\n\n【进攻与防御打法】第一，将 M3 口碑优势与 M4 实时排队监控联动，在旺季与周末精准投放“少排队”心智，截流竞品排队外溢客群；第二，联动 HKO 香港天文台预报，在雨天/强风日自动主打「大熊猫 + 海洋奇观 + 南极馆」全室内避雨闭环，实现雨天反向揽客；第三，直面自身路线 -20.6 的最大落差，针对“园区大暴走累、难找剧场”，推出「缆车上 + 海洋列车下 + 分时段闭馆提醒」官方懒人路线卡。"
   },
   {
     chromeTitle: "OCEAN PARK INTELLIGENCE · 90-DAY EXECUTION ROADMAP",
@@ -2603,7 +2655,7 @@ const SLIDES = [
         <div class="baseline-tag">MONTHLY LLM TRACKING READY</div>
       </div>
     </div>`,
-    notes: "收尾强调：全量 20,229 条 LLM 加权基线已建立，支持按月滚动复评餐饮短板修复、路线落差收敛及跨境占比提升。"
+    notes: "【三阶段落地节奏】紧扣 12 月圣诞/跨年与大湾区寒假两大核心窗口，90 天聚焦三场硬仗：\n1）Day 1–30 补餐饮短板：上线小红书专属「门票 + 双人餐 / 熊猫周边」透明打包价并置顶行前 FAQ，30 天内把餐饮实测从 62.4 拉升至追平港迪 66.5；\n2）Day 15–60 压路线落差 & 固防雨护城河：铺设官方一图懒人动线卡，联动 HKO 雨天室内推流与实时排队营销，将路线预期落差由 -20.6 压降至 -10 以内；\n3）Day 30–90 冲跨境增量：借 69.0 四园最高口碑与 72.5 熊猫体验背书，主推西九龙高铁 + 周中亲子套票，把亲子跨境占比由 13.5% 拉升至 25%+。\n\n【闭环收尾】全量 20,229 条 LLM 加权基线已就绪，后续可按月滚动复评以上三项量化 KPI，让管理层持续追踪口碑修复与跨境转化成效。"
   }
 ];
 
