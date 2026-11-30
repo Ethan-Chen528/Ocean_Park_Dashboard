@@ -6,7 +6,7 @@
 <title>Ocean Park Intelligence — 海洋公园 × 迪士尼 × 环球 × 长隆 四园小红书实测看板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
 <style>
   /* Unslop Refactor: Direction A (Harbor Cartography — Graphite + Ocean Cobalt)
      + Direction B Executive Slides (Coastal Editorial — Warm Paper + Deep Marine Ink)
@@ -630,13 +630,14 @@
     min-height: 44px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: var(--font-mono); font-size: 12px; font-weight: 500; position: relative; padding: 4px 2px;
-    cursor: default; transition: border-color 140ms var(--ease);
+    cursor: pointer; transition: border-color 140ms var(--ease);
     --sh-top: inset 0 0 0 transparent;
     --sh-bot: inset 0 0 0 transparent;
     --sh-left: inset 0 0 0 transparent;
     box-shadow: var(--sh-top), var(--sh-bot), var(--sh-left);
   }
   .cal-cell:hover { border-color: var(--primary); }
+  .cal-cell.is-pinned { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
   .cal-cell.out { opacity: 0.35; background: var(--surface-2); font-weight: 400; }
   .cal-cell.weekend { background: var(--cal-weekend-bg); }
   .cal-cell.autumn-break { background: var(--cal-autumn-bg); --sh-left: inset 2px 0 0 var(--cal-autumn); }
@@ -691,9 +692,46 @@
   }
   .urban-fest-event.is-active { border-color: var(--primary); background: var(--primary-soft); }
   .urban-fest-event-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-  .urban-cell-tag { font-family: var(--font-ui); font-size: 9px; font-weight: 500; line-height: 1.1; margin-top: 2px; white-space: nowrap; }
+  .urban-fest-cal-wrap .cal-cell { overflow: hidden; min-height: 54px; padding: 4px 2px 3px; }
+  .urban-cell-tags {
+    display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: center;
+    gap: 1px; width: 100%; max-width: 100%; margin-top: 1px; overflow: visible; line-height: 1.15;
+  }
+  .urban-cell-tag {
+    font-family: var(--font-ui); font-size: 8.5px; font-weight: 500; line-height: 1.15;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .urban-cell-tag.is-adjust {
+    box-sizing: border-box; flex: 0 0 auto; width: max-content; max-width: none; overflow: visible;
+    text-overflow: clip; white-space: nowrap; color: var(--warn); font-size: 6px; font-weight: 500;
+    letter-spacing: 0; line-height: 1.2; padding: 1px 2px; border: 1px solid rgba(194, 65, 12, 0.45);
+    border-radius: 3px; background: var(--warn-soft);
+  }
   .cal-dot-urban { background: var(--cal-school); }
   .cal-cell.urban-pause { box-shadow: inset 0 0 0 1px var(--warn); }
+  .cal-day-detail {
+    padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--text-muted); line-height: 1.55; min-height: 54px; max-height: min(36vh, 280px); overflow-y: auto;
+  }
+  .cal-day-detail.is-pinned, .cal-day-pop { border-color: var(--primary); }
+  .cal-day-pop {
+    position: fixed; z-index: 80; width: min(440px, calc(100vw - 24px)); max-height: min(70vh, 560px);
+    overflow-y: auto; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: var(--surface); box-shadow: var(--shadow-md); font-size: 12px; color: var(--text-muted); line-height: 1.55;
+  }
+  .cal-day-pop[hidden] { display: none !important; }
+  .cal-day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .cal-day-close {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    font-size: 11px; font-weight: 500; cursor: pointer;
+  }
+  .cal-day-close:hover { border-color: var(--border-strong); color: var(--text); }
+  .cal-event-block { margin-top: 6px; padding: 8px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); }
+  .cal-day-detail .cal-event-block:first-of-type, .cal-day-pop .cal-event-block:first-of-type { margin-top: 0; }
+  .cal-event-name { font-weight: 500; color: var(--text); }
+  .cal-event-dates, .cal-event-source, .cal-event-note { margin-top: 2px; }
+  .cal-event-note, .cal-event-source { color: var(--text-subtle); }
   .urban-fest-footfall {
     padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border);
     background: var(--surface-2); font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;
@@ -802,90 +840,242 @@
   .algo-eg { font-size: 12px; color: var(--text-muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
   .algo-link { background: transparent; border: none; padding: 0; color: var(--primary); font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
-  /* ===== Executive Slides — Direction B (Coastal Editorial: Warm Paper + Deep Marine Ink) ===== */
-  .slide-overlay { display: none; position: fixed; inset: 0; z-index: 100; background: #161513; color: #efe9de; flex-direction: column; }
+  /* ===== Executive Slides — Pure-White Minimalist Signal (1920x1080 Fixed Stage) ===== */
+  .slide-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: #eef1f5; color: #141b2d; flex-direction: column;
+    --sig-bg: #ffffff;
+    --sig-subtle: #f8f9fb;
+    --sig-ink: #141b2d;
+    --sig-sec: #4a5568;
+    --sig-muted: #7b8494;
+    --sig-gold: #a6823e;
+    --sig-gold-soft: rgba(166, 130, 62, 0.10);
+    --sig-alert: #b9382c;
+    --sig-alert-soft: rgba(185, 56, 44, 0.08);
+    --sig-pass: #1c6b50;
+    --sig-border: #dfe4ec;
+    --sig-serif: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+    --sig-sans: 'DM Sans', 'Noto Sans SC', sans-serif;
+    --sig-mono: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+    --sig-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
   .slide-overlay.open { display: flex; }
   .slide-topbar {
-    height: 56px; padding: 0 24px; border-bottom: 1px solid rgba(239, 233, 222, 0.10);
-    display: flex; align-items: center; justify-content: space-between; background: #1c1a18;
+    height: 54px; padding: 0 24px; border-bottom: 1px solid var(--sig-border);
+    display: flex; align-items: center; justify-content: space-between; background: #ffffff;
+    flex-shrink: 0;
   }
-  .slide-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 32px; overflow: hidden; gap: 20px; }
-  .slide-canvas {
-    width: 100%; max-width: 1180px; aspect-ratio: 16 / 9; max-height: calc(100vh - 144px);
-    background: #f7f4ee;
-    color: #1f1b16;
-    border: 1px solid rgba(31, 27, 22, 0.14);
-    border-radius: 12px;
-    padding: 40px 48px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
-    position: relative; overflow: hidden;
+  .slide-stage {
+    flex: 1; display: flex; align-items: stretch; justify-content: center;
+    padding: 20px 24px; overflow: hidden; gap: 20px; min-height: 0;
   }
-  .slide-kicker {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: #0b4682;
-    margin-bottom: 12px;
+  .slide-stage-wrap {
+    flex: 1; position: relative; overflow: hidden; min-width: 0; min-height: 0;
   }
-  .slide-h1 {
-    font-family: var(--font-serif);
-    font-size: 30px;
-    font-weight: 400;
-    line-height: 1.25;
-    color: #1f1b16;
-    max-width: 960px;
+  .sig-deck-stage {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    transform-origin: 0 0; background: var(--sig-bg);
+    border: 1px solid var(--sig-border);
+    box-shadow: 0 18px 44px rgba(20, 27, 45, 0.08);
+    overflow: hidden;
   }
-  .slide-sub {
-    font-size: 14px;
-    color: #5e554a;
-    margin-top: 8px;
-    line-height: 1.6;
+  #slideOverlay .sig-shell {
+    width: 1920px; height: 1080px; padding: 64px 104px 58px;
+    display: grid; grid-template-rows: 48px 1fr 48px;
+    color: var(--sig-ink); font-family: var(--sig-sans); background: var(--sig-bg);
+    position: relative; box-sizing: border-box;
   }
-  .slide-foot-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid rgba(31, 27, 22, 0.10); padding-top: 16px;
-    font-family: var(--font-mono); font-size: 11px; color: #7b7266;
+  #slideOverlay .sig-shell::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(20, 27, 45, 0.024) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 27, 45, 0.024) 1px, transparent 1px);
+    background-size: 80px 80px;
   }
-  .slide-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-  .slide-box {
-    background: #fdfbf7;
-    border: 1px solid rgba(31, 27, 22, 0.10);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex; flex-direction: column; gap: 8px;
+  #slideOverlay .sig-shell > * { position: relative; z-index: 1; }
+  #slideOverlay .sig-chrome {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--sig-border); padding-bottom: 16px;
+    font-family: var(--sig-mono); font-size: 14px; color: var(--sig-muted);
   }
-  .slide-box-kicker { font-size: 12px; font-weight: 500; color: #0b4682; }
-  .slide-box-kicker.is-neg { color: #b9382c; }
-  .slide-box-kicker.is-pos { color: #1f7a4c; }
-  .slide-box-kicker.is-warn { color: #9a3412; }
-  .slide-box-val { font-family: var(--font-mono); font-size: 30px; font-weight: 500; line-height: 1.1; color: #1f1b16; font-variant-numeric: tabular-nums; }
-  .slide-box-val.is-neg { color: #b9382c; }
-  .slide-box-val.is-accent { color: #0b4682; }
-  .slide-box-val.is-warn { color: #9a3412; }
-  .slide-box-desc { font-size: 13px; color: #5e554a; line-height: 1.6; }
-
+  #slideOverlay .sig-chrome-left {
+    display: flex; align-items: center; gap: 16px; color: var(--sig-ink);
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  }
+  #slideOverlay .sig-rule-short { width: 36px; height: 1px; background: var(--sig-gold); display: inline-block; flex-shrink: 0; }
+  #slideOverlay .sig-chrome-right { display: flex; align-items: center; gap: 20px; letter-spacing: 0.12em; text-transform: uppercase; }
+  #slideOverlay .sig-chrome-counter { color: var(--sig-gold); font-weight: 600; }
+  #slideOverlay .sig-foot {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-top: 1px solid var(--sig-border); padding-top: 16px;
+    font-family: var(--sig-mono); font-size: 13px; color: var(--sig-muted);
+  }
+  #slideOverlay .sig-kicker {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--sig-mono); font-size: 15px; font-weight: 500;
+    color: var(--sig-gold); margin-bottom: 20px;
+  }
+  #slideOverlay .sig-kicker .en { letter-spacing: 0.14em; text-transform: uppercase; }
+  #slideOverlay .sig-h1 {
+    font-family: var(--sig-serif); font-size: 62px; font-weight: 600;
+    line-height: 1.24; color: var(--sig-ink); letter-spacing: 0; margin: 0;
+  }
+  #slideOverlay .sig-h2 {
+    font-family: var(--sig-serif); font-size: 48px; font-weight: 600;
+    line-height: 1.24; color: var(--sig-ink); letter-spacing: 0; margin: 0;
+  }
+  #slideOverlay .sig-h1 em, #slideOverlay .sig-h2 em { font-style: normal; color: var(--sig-gold); }
+  #slideOverlay .sig-h1 em.num, #slideOverlay .sig-h2 em.num { font-style: italic; font-family: 'Source Serif 4', Georgia, serif; letter-spacing: -0.02em; }
+  #slideOverlay .sig-lead { font-family: var(--sig-sans); font-size: 21px; line-height: 1.68; color: var(--sig-sec); margin: 16px 0 0; }
+  #slideOverlay .sig-lead em { font-family: var(--sig-serif); font-style: italic; color: var(--sig-gold); }
+  #slideOverlay .sig-stat { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; color: var(--sig-gold); letter-spacing: -0.02em; line-height: 1; }
+  #slideOverlay .sig-stat.is-ink { color: var(--sig-ink); }
+  #slideOverlay .sig-dash-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; }
+  #slideOverlay .sig-dash-list li { position: relative; padding-left: 30px; font-size: 19px; line-height: 1.66; color: var(--sig-sec); }
+  #slideOverlay .sig-dash-list li::before { content: "—"; position: absolute; left: 0; top: 0; font-family: var(--sig-mono); color: var(--sig-gold); font-weight: 500; }
+  #slideOverlay .sig-dash-list strong { color: var(--sig-ink); font-weight: 600; }
+  /* Slide 1 */
+  #slideOverlay .s1-body { display: grid; grid-template-rows: 1fr 228px; padding: 28px 0 22px; }
+  #slideOverlay .s1-hero { display: grid; grid-template-columns: 1180px 1fr; gap: 68px; align-items: center; padding-bottom: 28px; }
+  #slideOverlay .s1-ledger { border-left: 1px solid var(--sig-border); padding-left: 52px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  #slideOverlay .ledger-item { border-top: 1px solid var(--sig-border); padding-top: 20px; }
+  #slideOverlay .ledger-item.primary { border-top: 2px solid var(--sig-gold); }
+  #slideOverlay .ledger-label { font-family: var(--sig-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sig-muted); margin-bottom: 10px; }
+  #slideOverlay .ledger-val { font-size: 84px; margin-bottom: 8px; }
+  #slideOverlay .ledger-val.sm { font-size: 48px; }
+  #slideOverlay .ledger-desc { font-size: 18px; line-height: 1.55; color: var(--sig-sec); }
+  #slideOverlay .s1-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--sig-gold); }
+  #slideOverlay .strip-col { padding: 26px 34px 16px 0; display: flex; flex-direction: column; justify-content: space-between; }
+  #slideOverlay .strip-col + .strip-col { border-left: 1px solid var(--sig-border); padding-left: 34px; }
+  #slideOverlay .strip-kicker { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); margin-bottom: 10px; }
+  #slideOverlay .strip-kicker.is-alert { color: var(--sig-alert); }
+  #slideOverlay .strip-title { font-family: var(--sig-serif); font-size: 28px; font-weight: 600; color: var(--sig-ink); margin-bottom: 10px; }
+  #slideOverlay .strip-desc { font-size: 17px; line-height: 1.6; color: var(--sig-sec); }
+  /* Slide 2 */
+  #slideOverlay .std-body { display: grid; grid-template-rows: auto 1fr; gap: 36px; padding: 34px 0 24px; }
+  #slideOverlay .s2-grid { display: grid; grid-template-columns: 820px 1fr; gap: 64px; border-top: 1px solid var(--sig-border); padding-top: 34px; }
+  #slideOverlay .panel-label { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); letter-spacing: 0.08em; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+  #slideOverlay .panel-label span.muted { color: var(--sig-muted); letter-spacing: 0; }
+  #slideOverlay .bar-stack { display: flex; flex-direction: column; gap: 24px; margin-bottom: 36px; }
+  #slideOverlay .bar-row { display: grid; grid-template-columns: 150px 1fr 92px; align-items: center; gap: 20px; }
+  #slideOverlay .bar-name { font-size: 19px; font-weight: 500; color: var(--sig-ink); }
+  #slideOverlay .bar-name.is-focus { color: var(--sig-gold); font-weight: 700; }
+  #slideOverlay .bar-track { height: 14px; background: var(--sig-subtle); border: 1px solid var(--sig-border); position: relative; overflow: hidden; }
+  #slideOverlay .bar-fill { height: 100%; background: #9aa5b6; }
+  #slideOverlay .bar-fill.is-gold { background: var(--sig-gold); }
+  #slideOverlay .bar-pct { font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; text-align: right; color: var(--sig-ink); }
+  #slideOverlay .bar-pct.is-gold { color: var(--sig-gold); }
+  #slideOverlay .ratio-box { border-top: 1px solid var(--sig-border); padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  #slideOverlay .ratio-stat .sig-stat { font-size: 46px; display: block; margin-bottom: 8px; }
+  #slideOverlay .ratio-stat .ratio-lbl { font-size: 16px; color: var(--sig-sec); line-height: 1.5; }
+  #slideOverlay .s2-right { border-left: 1px solid var(--sig-border); padding-left: 52px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  #slideOverlay .insight-row { border-top: 1px solid var(--sig-border); padding-top: 20px; }
+  #slideOverlay .insight-row:first-child { border-top: 2px solid var(--sig-gold); }
+  #slideOverlay .insight-kicker { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); margin-bottom: 8px; }
+  #slideOverlay .insight-kicker.is-alert { color: var(--sig-alert); }
+  #slideOverlay .insight-head { font-family: var(--sig-serif); font-size: 25px; font-weight: 600; color: var(--sig-ink); margin-bottom: 8px; }
+  #slideOverlay .insight-body { font-size: 18px; line-height: 1.65; color: var(--sig-sec); }
+  /* Slide 3 */
+  #slideOverlay .s3-grid { display: grid; grid-template-columns: 560px 1fr; gap: 64px; border-top: 1px solid var(--sig-border); padding-top: 32px; }
+  #slideOverlay .s3-stats { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  #slideOverlay .s3-stat-tile { border-top: 1px solid var(--sig-border); padding-top: 18px; }
+  #slideOverlay .s3-stat-tile:first-child { border-top: 2px solid var(--sig-gold); }
+  #slideOverlay .s3-stat-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  #slideOverlay .s3-stat-head .sig-stat { font-size: 62px; }
+  #slideOverlay .s3-stat-tag { font-family: var(--sig-mono); font-size: 13px; color: var(--sig-gold); border: 1px solid var(--sig-gold); padding: 4px 10px; }
+  #slideOverlay .s3-stat-tag.is-alert { color: var(--sig-alert); border-color: var(--sig-alert); }
+  #slideOverlay .s3-stat-title { font-family: var(--sig-serif); font-size: 22px; font-weight: 600; color: var(--sig-ink); margin-bottom: 4px; }
+  #slideOverlay .s3-stat-desc { font-size: 16px; line-height: 1.55; color: var(--sig-sec); }
+  #slideOverlay .s3-right { border-left: 1px solid var(--sig-border); padding-left: 52px; display: grid; grid-template-rows: auto 1fr; gap: 32px; }
+  #slideOverlay .consult-list { display: flex; flex-direction: column; gap: 16px; }
+  #slideOverlay .consult-item { display: grid; grid-template-columns: 36px 1fr 140px; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--sig-border); }
+  #slideOverlay .consult-idx { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); font-weight: 600; }
+  #slideOverlay .consult-name { font-size: 18px; color: var(--sig-ink); }
+  #slideOverlay .consult-val { font-family: var(--sig-mono); font-size: 16px; color: var(--sig-sec); text-align: right; }
+  #slideOverlay .dining-compare { background: var(--sig-subtle); border: 1px solid var(--sig-border); border-left: 3px solid var(--sig-alert); padding: 24px 30px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  #slideOverlay .dining-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 4px; }
+  #slideOverlay .d-score { border-top: 1px solid var(--sig-border); padding-top: 12px; }
+  #slideOverlay .d-score .park { font-family: var(--sig-mono); font-size: 13px; color: var(--sig-muted); margin-bottom: 4px; }
+  #slideOverlay .d-score .val { font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 600; color: var(--sig-ink); }
+  #slideOverlay .d-score.is-low .val { color: var(--sig-alert); }
+  /* Slide 4 */
+  #slideOverlay .s4-body { display: grid; grid-template-rows: auto auto 1fr; gap: 28px; padding: 30px 0 22px; }
+  #slideOverlay .matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; border-top: 2px solid var(--sig-ink); border-bottom: 1px solid var(--sig-ink); }
+  #slideOverlay .matrix-table th { font-family: var(--sig-mono); font-size: 14px; font-weight: 500; color: var(--sig-muted); text-align: left; padding: 15px 16px; border-bottom: 1px solid var(--sig-border); background: var(--sig-subtle); }
+  #slideOverlay .matrix-table th:first-child, #slideOverlay .matrix-table td:first-child { width: 240px; }
+  #slideOverlay .matrix-table th.num-col, #slideOverlay .matrix-table td.num-col { text-align: center; vertical-align: middle; }
+  #slideOverlay .matrix-table td { padding: 14px 16px; border-bottom: 1px solid var(--sig-border); font-size: 19px; color: var(--sig-ink); vertical-align: middle; background: transparent; }
+  #slideOverlay .matrix-table tbody tr:hover { background: transparent; }
+  #slideOverlay .matrix-table tr.is-op { background: rgba(166, 130, 62, 0.06); }
+  #slideOverlay .matrix-table tr.is-op:hover { background: rgba(166, 130, 62, 0.06); }
+  #slideOverlay .matrix-table tr.is-op td:first-child { font-weight: 700; color: var(--sig-ink); }
+  #slideOverlay .score-cell { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 27px; font-weight: 600; line-height: 1.15; }
+  #slideOverlay .score-cell.is-gold { color: var(--sig-gold); }
+  #slideOverlay .score-cell.is-red { color: var(--sig-alert); }
+  #slideOverlay .score-note { display: inline-block; font-family: var(--sig-mono); font-size: 12px; margin: 4px auto 0; padding: 2px 8px; line-height: 1.3; }
+  #slideOverlay .score-note.red { color: var(--sig-alert); background: var(--sig-alert-soft); }
+  #slideOverlay .score-note.pass { color: var(--sig-pass); background: rgba(28, 107, 80, 0.09); }
+  #slideOverlay .score-note.warn { color: var(--sig-gold); background: var(--sig-gold-soft); }
+  #slideOverlay .s4-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-items: start; padding-top: 6px; }
+  #slideOverlay .pillar { border-top: 1px solid var(--sig-border); padding-top: 18px; }
+  #slideOverlay .pillar.is-focus { border-top: 2px solid var(--sig-gold); }
+  #slideOverlay .pillar-kicker { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); margin-bottom: 8px; }
+  #slideOverlay .pillar-title { font-family: var(--sig-serif); font-size: 24px; font-weight: 600; color: var(--sig-ink); margin-bottom: 8px; }
+  #slideOverlay .pillar-desc { font-size: 17px; line-height: 1.6; color: var(--sig-sec); }
+  /* Slide 5 */
+  #slideOverlay .s5-body { display: grid; grid-template-rows: auto 1fr auto; gap: 34px; padding: 32px 0 22px; }
+  #slideOverlay .roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; align-items: stretch; }
+  #slideOverlay .phase-card { border-top: 2px solid var(--sig-gold); border-bottom: 1px solid var(--sig-border); padding: 28px 0 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  #slideOverlay .phase-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+  #slideOverlay .phase-num { font-family: 'Source Serif 4', Georgia, serif; font-size: 64px; font-weight: 600; color: var(--sig-gold); line-height: 1; }
+  #slideOverlay .phase-window { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-muted); border: 1px solid var(--sig-border); padding: 5px 12px; letter-spacing: 0.1em; }
+  #slideOverlay .phase-title { font-family: var(--sig-serif); font-size: 30px; font-weight: 600; color: var(--sig-ink); margin: 0 0 18px; line-height: 1.3; }
+  #slideOverlay .phase-kpi { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--sig-border); display: flex; justify-content: space-between; align-items: baseline; }
+  #slideOverlay .phase-kpi-lbl { font-family: var(--sig-mono); font-size: 13px; color: var(--sig-muted); letter-spacing: 0.08em; }
+  #slideOverlay .phase-kpi-val { font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--sig-gold); }
+  #slideOverlay .baseline-banner { background: var(--sig-subtle); border: 1px solid var(--sig-border); border-left: 3px solid var(--sig-gold); padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  #slideOverlay .baseline-text { font-size: 18px; line-height: 1.55; color: var(--sig-ink); }
+  #slideOverlay .baseline-tag { font-family: var(--sig-mono); font-size: 14px; color: var(--sig-gold); white-space: nowrap; letter-spacing: 0.1em; }
+  /* Staggered reveal on slide render */
+  @keyframes sigFadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #slideOverlay .sig-reveal { opacity: 0; animation: sigFadeUp 0.55s var(--sig-ease) forwards; }
+  #slideOverlay .sig-d1 { animation-delay: 0.04s; }
+  #slideOverlay .sig-d2 { animation-delay: 0.10s; }
+  #slideOverlay .sig-d3 { animation-delay: 0.17s; }
+  #slideOverlay .sig-d4 { animation-delay: 0.24s; }
+  #slideOverlay .sig-d5 { animation-delay: 0.31s; }
+  #slideOverlay .sig-d6 { animation-delay: 0.38s; }
+  @media (prefers-reduced-motion: reduce) {
+    #slideOverlay .sig-reveal { animation: none; opacity: 1; transform: none; }
+  }
+  /* Light Minimalist Chrome (Notes, Footer, Controls) */
   .slide-notes {
-    width: 300px; max-height: calc(100vh - 144px); background: #1c1a18;
-    border: 1px solid rgba(239, 233, 222, 0.10); border-radius: 12px; padding: 20px;
-    overflow-y: auto; display: none; flex-shrink: 0;
+    width: 310px; background: #ffffff;
+    border: 1px solid var(--sig-border); border-top: 2px solid var(--sig-gold);
+    padding: 20px 22px; overflow-y: auto; display: none; flex-shrink: 0;
+    box-shadow: 0 12px 32px rgba(20, 27, 45, 0.06);
   }
   .slide-notes.show { display: block; }
   .slide-footer {
-    height: 56px; padding: 0 24px; border-top: 1px solid rgba(239, 233, 222, 0.10);
-    background: #1c1a18; display: flex; align-items: center; justify-content: space-between;
+    height: 54px; padding: 0 24px; border-top: 1px solid var(--sig-border);
+    background: #ffffff; display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
   }
-  .slide-dots { display: flex; gap: 8px; }
-  .slide-dot { width: 24px; height: 4px; border-radius: 2px; background: rgba(239, 233, 222, 0.18); cursor: pointer; border: none; }
-  .slide-dot.active { background: #efe9de; width: 40px; }
+  .slide-dots { display: flex; gap: 10px; align-items: center; }
+  .slide-dot { width: 20px; height: 3px; border-radius: 0; background: #d5dce6; cursor: pointer; border: none; transition: all 180ms var(--ease); }
+  .slide-dot.active { background: var(--sig-gold); width: 38px; }
   .slide-btn {
-    height: 32px; background: #262421; color: #efe9de; border: 1px solid rgba(239, 233, 222, 0.14);
-    border-radius: 8px; padding: 0 12px; font-size: 12px; font-weight: 500; cursor: pointer;
-    transition: background-color 140ms var(--ease);
+    height: 32px; background: #ffffff; color: var(--sig-ink); border: 1px solid var(--sig-border);
+    border-radius: 0; padding: 0 14px; font-family: var(--sig-mono); font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: border-color 140ms var(--ease), color 140ms var(--ease), background-color 140ms var(--ease);
   }
-  .slide-btn:hover { background: #33302c; }
-  .slide-btn-exit { background: #b9382c; border-color: #b9382c; color: #fdfbf7; }
-  .slide-btn-exit:hover { background: #9f2d22; }
+  .slide-btn:hover { border-color: var(--sig-gold); color: var(--sig-gold); }
+  .slide-btn-exit { background: var(--sig-ink); border-color: var(--sig-ink); color: #ffffff; }
+  .slide-btn-exit:hover { background: var(--sig-alert); border-color: var(--sig-alert); color: #ffffff; }
 
   .view-section { display: none; flex-direction: column; gap: 20px; }
   .view-section.active { display: flex; }
@@ -1007,8 +1197,8 @@
   @media (max-width: 540px) { .grid-4, .si-kpi-strip, .queue-kpi-strip, .transit-banner, .ride-grid { grid-template-columns: 1fr; } }
   @media print {
     .sidebar, .topbar, .sample-banner, .slide-topbar, .slide-footer, .slide-notes, .drawer-backdrop, .edit-toolbar, .edit-toast { display: none !important; }
-    .slide-overlay.open { position: static; background: #f7f4ee; }
-    .slide-canvas { max-height: none; border: none; box-shadow: none; }
+    .slide-overlay.open { position: static; background: #ffffff; }
+    .sig-deck-stage { border: none; box-shadow: none; }
   }
 </style>
 </head>
@@ -1441,8 +1631,8 @@
               <button class="cal-layer-pill" data-layer="hkSchool"><span style="width:8px;height:8px;border:1.5px dashed #db2777;border-radius:2px;display:inline-block;"></span>香港校假</button>
             </div>
             <div class="cal-grid" id="calendarMatrix"></div>
-            <div id="calHoverDetail" style="padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;color:var(--text-muted);line-height:1.55;min-height:54px;">
-              悬停或点击任意日期，查看当日港陆假期、秋假放假省份（地区数）与小红书发帖数。
+            <div id="calHoverDetail" class="cal-day-detail">
+              悬停可预览当日说明；点击日期可固定（移开指针或打开截图工具后仍会保留）。Esc、点「关闭」或点空白处取消固定。
             </div>
             <div class="cal-legend">
               <span><i class="lg-box" style="box-shadow:inset 0 -3px 0 var(--neg);"></i>香港公假</span>
@@ -1502,9 +1692,9 @@
                 <span>香港市区其他节日庆典</span>
                 <span class="info-tip tip-right" tabindex="0">i<span class="tip-pop">仅收录 2026 年已公布的市区节庆（检索 2026-11-29）。中环、尖沙咀、铜锣湾、利园不是乐园页签，故单独放在此扩展面板。将光标移到右侧「附件」后才会展开市区庆典日历。未公布项目（如铜锣湾市集精确开市日、夜间巡游日期、跨年烟花时刻与观看点）不展示。面板内「历史官方人流（非今年预测）」仅为 2024–25 年西九场次官方对照，不是今年预测。</span></span>
               </div>
-              <div class="card-desc">旅发局「香港缤纷冬日巡礼」已公布街区活动。将光标移到右侧附件，才会显示市区庆典日历面。</div>
+              <div class="card-desc">旅发局「香港缤纷冬日巡礼」已公布街区活动。将光标移到右侧附件才会显示日历面；点击附件可固定面板以便截图。点击日期可固定当日说明。</div>
             </div>
-            <button type="button" class="urban-fest-attach" id="urbanFestAttach" aria-expanded="false" aria-controls="urbanFestFace" title="将光标移到附件，显示香港市区其他节日庆典日历">
+            <button type="button" class="urban-fest-attach" id="urbanFestAttach" aria-expanded="false" aria-controls="urbanFestFace" title="悬停打开市区庆典日历；点击附件可固定面板以便截图">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
               附件
             </button>
@@ -1527,10 +1717,10 @@
                 <div class="cal-grid" id="urbanCalendarMatrix"></div>
                 <div class="cal-legend">
                   <span><span class="cal-dot cal-dot-urban"></span>&nbsp;已公布市区庆典</span>
-                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>尖沙咀光影暂停提示</span>
+                  <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>格内「节目调整」：点击日期查看完整说明</span>
                   <span><i class="lg-box" style="background:var(--cal-weekend-bg);"></i>周末</span>
                 </div>
-                <div id="urbanCalHoverDetail" style="margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;color:var(--text-muted);line-height:1.55;min-height:54px;">悬停或点击日期，查看当日已公布的市区庆典与来源。未公布项目不展示。</div>
+                <div id="urbanCalHoverDetail" class="cal-day-detail" style="margin-top:8px;">悬停可预览当日已公布的市区庆典；点击日期可固定说明以便截图。未公布项目不展示。</div>
               </div>
               <div class="urban-fest-notes" id="urbanFestNotes"></div>
             </div>
@@ -1674,25 +1864,28 @@
 <!-- ==================== EXECUTIVE SLIDE MODE ==================== -->
 <div class="slide-overlay" id="slideOverlay">
   <div class="slide-topbar">
-    <div style="display:flex;align-items:center;gap:12px;">
-      <span style="font-family:var(--font-mono);font-size:11px;color:#aaa398;">Executive Briefing</span>
-      <span style="font-size:13px;font-weight:500;color:#efe9de;">海洋公园 × 香港迪士尼 × 环球 × 长隆四园实测</span>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span style="width:24px;height:1px;background:#a6823e;display:inline-block;"></span>
+      <span style="font-family:var(--sig-mono);font-size:12px;letter-spacing:0.1em;color:#a6823e;text-transform:uppercase;">Executive Briefing</span>
+      <span style="font-size:13px;font-weight:500;color:#141b2d;">海洋公园 × 香港迪士尼 × 环球 × 长隆四园实测</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <button class="slide-btn" id="toggleNotesBtn">演讲备注 (Notes)</button>
+      <button class="slide-btn" id="toggleNotesBtn">演讲备注 (N)</button>
       <button class="slide-btn" onclick="window.print()">打印 / PDF</button>
-      <button class="slide-btn" id="closeSlideBtn" class="slide-btn slide-btn-exit">退出 (Esc)</button>
+      <button class="slide-btn slide-btn-exit" id="closeSlideBtn">退出 (Esc)</button>
     </div>
   </div>
   <div class="slide-stage">
-    <div class="slide-canvas" id="slideCanvas"></div>
+    <div class="slide-stage-wrap" id="slideStageWrap">
+      <div class="sig-deck-stage" id="slideCanvas"></div>
+    </div>
     <aside class="slide-notes" id="slideNotes">
-      <div style="font-size:12px;color:#aaa398;font-weight:500;margin-bottom:8px;">口播建议</div>
-      <div id="slideNotesText" style="font-size:13px;color:#d4d4d8;line-height:1.7;"></div>
+      <div style="font-family:var(--sig-mono);font-size:12px;color:#a6823e;letter-spacing:0.1em;font-weight:500;margin-bottom:10px;">口播建议 · SPEAKER NOTES</div>
+      <div id="slideNotesText" style="font-size:13px;color:#4a5568;line-height:1.75;"></div>
     </aside>
   </div>
   <div class="slide-footer">
-    <div style="font-size:12px;color:#a1a1aa;" id="slideCounter">Slide 1 / 5</div>
+    <div style="font-family:var(--sig-mono);font-size:12px;color:#7b8494;" id="slideCounter">01 / 05</div>
     <div class="slide-dots" id="slideDots"></div>
     <div style="display:flex;gap:8px;">
       <button class="slide-btn" id="prevSlideBtn">← 上一页</button>
@@ -2133,41 +2326,285 @@ const PREVISIT_SINGLE = {
 };
 
 const SLIDES = [
-  { kicker: "01 / 执行摘要 · Executive Summary", title: "四园 20,229 条 LLM 加权实测：海洋公园 69.0 分领跑且唯一全 5 维达标", sub: "全量 LLM 逐条情绪评估 + 互动对数加权（剔除 2,339 条无关噪音）· 有效样本 17,890 条（1,902 帖 / 15,988 评）",
-    body: `<div class="slide-kpi-grid">
-      <div class="slide-box"><div class="slide-box-kicker">海洋公园综合第一</div><div class="slide-box-val is-accent">69.0 分</div><div class="slide-box-desc">加权 +0.23｜全 5 维均 ≥60 分，排队(61.5)与天气(60.9)四园唯一双达标</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-neg">三大竞品共 6 项红线</div><div class="slide-box-val is-neg">58.0–59.0</div><div class="slide-box-desc">港迪(58.9/58.2)·环球(59.0/58.0)·长隆(58.8/58.0)排队与天气全线破 60</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-warn">海洋公园自身三大隐忧</div><div class="slide-box-val is-warn">-20.6 / 62.4</div><div class="slide-box-desc">路线预期落差 -20.6 最大；餐饮定价 62.4 四园垫底；天气 60.9 贴近红线</div></div>
+  {
+    chromeTitle: "OCEAN PARK INTELLIGENCE · EXECUTIVE BRIEFING",
+    footLeft: "海洋公园 (467/3,390) × 香港迪士尼 (540/2,797) × 北京环球 (499/6,923) × 珠海长隆 (470/5,143) + HKO",
+    footRight: "管理层汇报视图 · 5 页完整报告",
+    html: `<div class="s1-body">
+      <div class="s1-hero">
+        <div>
+          <div class="sig-kicker sig-reveal sig-d2"><span>01 / 执行摘要</span><span class="sig-rule-short"></span><span class="en">EXECUTIVE SUMMARY</span></div>
+          <h1 class="sig-h1 sig-reveal sig-d3">四园 <em class="num">20,229</em> 条 LLM 加权实测：<br />海洋公园以 <em class="num">69.0</em> 分领跑，<br />且唯一全 <em class="num">5</em> 维达标</h1>
+          <p class="sig-lead sig-reveal sig-d4">全量 LLM 逐条情绪评估 + 互动对数加权（剔除 2,339 条无关噪音）· 有效样本 <em>17,890</em> 条（1,902 帖 / 15,988 评），全景对标香港迪士尼、北京环球与珠海长隆。</p>
+        </div>
+        <aside class="s1-ledger sig-reveal sig-d4">
+          <div class="ledger-item primary">
+            <div class="ledger-label">OCEAN PARK COMPOSITE · NO.1</div>
+            <div class="sig-stat ledger-val">69.0</div>
+            <div class="ledger-desc">加权均分 +0.23 · 全五维均 ≥ 60 分，排队 (61.5) 与天气 (60.9) 四园唯一双达标</div>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-label">VERIFIED SAMPLE CORPUS</div>
+            <div class="sig-stat ledger-val sm is-ink">17,890 条</div>
+            <div class="ledger-desc">1,902 篇实测笔记 · 15,988 条真实游客评论</div>
+          </div>
+        </aside>
+      </div>
+      <div class="s1-strip sig-reveal sig-d5">
+        <div class="strip-col">
+          <div class="strip-kicker">I · 海洋公园综合第一</div>
+          <div class="strip-title">69.0 分 · 四园唯一零红线</div>
+          <div class="strip-desc">高于港迪 (66.0)、长隆 (65.0) 与环球 (63.2)，项目体验 72.5 分位居四园榜首。</div>
+        </div>
+        <div class="strip-col">
+          <div class="strip-kicker is-alert">II · 三大竞品共 6 项红线</div>
+          <div class="strip-title">58.0–59.0 · 排队与天气失守</div>
+          <div class="strip-desc">港迪 (58.9/58.2)、环球 (59.0/58.0)、长隆 (58.8/58.0) 排队与天气全线跌破 60 分。</div>
+        </div>
+        <div class="strip-col">
+          <div class="strip-kicker">III · 海洋公园自身三大隐忧</div>
+          <div class="strip-title">-20.6 / 62.4 · 亟待治理</div>
+          <div class="strip-desc">路线预期落差 -20.6 四园最大；餐饮定价 62.4 四园垫底；天气 60.9 贴近红线。</div>
+        </div>
+      </div>
     </div>`,
-    notes: "模块三已全面升级为 LLM 逐条情绪打分 + 互动对数加权（60+40×加权均分，0.00=60分红线）。全量 20,229 条精准过滤 2,339 条无关噪音后，海洋公园实测 69.0 分高居四园第一，且是唯一零红线园区。" },
-  { kicker: "02 / 客群与跨境 · Persona & Cross-Border", title: "海洋公园由“出片+亲子”双驱动，但大湾区跨境渗透仅 13.5% 极具增量空间", sub: "海洋公园出片 58.7%+亲子 36.8%（跨境 13.5%）；港迪亲子跨境 26.5%、长隆 36.5%、环球 40.5%",
-    body: `<div class="slide-kpi-grid">
-      <div class="slide-box"><div class="slide-box-kicker">海洋公园客群底盘</div><div class="slide-box-desc">打卡出片(58.7%)与亲子家庭(36.8%)合计占 95.5%，大熊猫双胞胎与山海缆车将项目实测推高至 72.5 分(+0.31)。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-neg">港迪同城客流溢出</div><div class="slide-box-desc">港迪秋假占 36.5% 且排队跌破红线(58.9分, -0.03)，周中错峰亲子占 54.1%，极易被海洋公园“少排队+看熊猫”截流。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-pos">跨境拉新切口</div><div class="slide-box-desc">海洋公园跨境渗透仅 7.9%（亲子 13.5%），主推“西九龙高铁+南港岛线+周中亲子套票”翻倍空间明确。</div></div>
+    notes: "模块三已全面升级为 LLM 逐条情绪打分 + 互动对数加权（60+40×加权均分，0.00=60分红线）。全量 20,229 条精准过滤 2,339 条无关噪音后，海洋公园实测 69.0 分高居四园第一，且是唯一零红线园区。"
+  },
+  {
+    chromeTitle: "OCEAN PARK INTELLIGENCE · PERSONA & CROSS-BORDER",
+    footLeft: "Ocean Park Intelligence · Persona & Cross-Border Structure",
+    footRight: "02 / 05",
+    html: `<div class="std-body">
+      <div>
+        <div class="sig-kicker sig-reveal sig-d2"><span>02 / 客群与跨境</span><span class="sig-rule-short"></span><span class="en">PERSONA &amp; CROSS-BORDER</span></div>
+        <h2 class="sig-h2 sig-reveal sig-d3">海洋公园由“出片 + 亲子”双驱动，<br />但大湾区跨境渗透仅 <em class="num">13.5%</em> 极具增量空间</h2>
+        <p class="sig-lead sig-reveal sig-d3">海洋公园打卡出片 58.7% + 亲子 36.8%（跨境 13.5%）；对标港迪亲子跨境 26.5%、长隆 36.5%、环球 40.5%，高口碑尚未充分转化为跨境客流。</p>
+      </div>
+      <div class="s2-grid">
+        <div class="sig-reveal sig-d4">
+          <div class="panel-label"><span>四园亲子家庭跨境 / 跨城渗透率对比</span><span class="muted">LLM 实测客群样本</span></div>
+          <div class="bar-stack">
+            <div class="bar-row"><div class="bar-name">北京环球影城</div><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div><div class="bar-pct">40.5%</div></div>
+            <div class="bar-row"><div class="bar-name">珠海长隆</div><div class="bar-track"><div class="bar-fill" style="width:90.1%;"></div></div><div class="bar-pct">36.5%</div></div>
+            <div class="bar-row"><div class="bar-name">香港迪士尼</div><div class="bar-track"><div class="bar-fill" style="width:65.4%;"></div></div><div class="bar-pct">26.5%</div></div>
+            <div class="bar-row"><div class="bar-name is-focus">香港海洋公园</div><div class="bar-track"><div class="bar-fill is-gold" style="width:33.3%;"></div></div><div class="bar-pct is-gold">13.5%</div></div>
+          </div>
+          <div class="ratio-box">
+            <div class="ratio-stat"><span class="sig-stat">95.5%</span><div class="ratio-lbl">出片 (58.7%) + 亲子 (36.8%) 构成核心底盘</div></div>
+            <div class="ratio-stat"><span class="sig-stat">72.5</span><div class="ratio-lbl">大熊猫双胞胎与山海缆车拉高项目实测至四园第一</div></div>
+            <div class="ratio-stat"><span class="sig-stat is-ink">7.9%</span><div class="ratio-lbl">全园整体跨境渗透率（远低于港迪 19.3%）</div></div>
+          </div>
+        </div>
+        <div class="s2-right sig-reveal sig-d5">
+          <div class="insight-row">
+            <div class="insight-kicker">01 · 海洋公园客群底盘</div>
+            <div class="insight-head">熊猫双胞胎 + 山海缆车双轮驱动</div>
+            <div class="insight-body">打卡出片 (58.7%) 与亲子家庭 (36.8%) 合计占 95.5%，将热门项目实测推高至 72.5 分 (+0.31)，口碑基础稳固。</div>
+          </div>
+          <div class="insight-row">
+            <div class="insight-kicker is-alert">02 · 港迪同城客流溢出窗口</div>
+            <div class="insight-head">排队破线 58.9 分，周中亲子极易截流</div>
+            <div class="insight-body">港迪秋假占 36.5% 且排队跌破红线 (58.9 分, -0.03)，周中错峰亲子占 54.1%，极易被海洋公园“少排队 + 看熊猫”截流。</div>
+          </div>
+          <div class="insight-row">
+            <div class="insight-kicker">03 · 大湾区跨境拉新切口</div>
+            <div class="insight-head">高铁直达 + 周中亲子套票翻倍拉新</div>
+            <div class="insight-body">主推“西九龙高铁 + 南港岛线直达 + 周中亲子套票”标准化攻略，将亲子跨境占比由 13.5% 拉升至 25%+ 空间明确。</div>
+          </div>
+        </div>
+      </div>
     </div>`,
-    notes: "对比香港迪士尼 19.3% 跨境率与长隆 36.5% 跨城率，海洋公园在拥有四园最高口碑(69.0分)的前提下，大湾区跨境拉新空间巨大。" },
-  { kicker: "03 / 行前转化漏斗 · Pre-Visit Funnel", title: "港圈咨询率四园最高（港迪 39.2% / 海洋 32.8%），透明含餐套票补齐餐饮短板", sub: "海洋公园 IP 拉力高达 69.8%（四园第一），但餐饮实测 62.4 四园垫底、消费升级提及仅 15.2%",
-    body: `<div class="slide-kpi-grid">
-      <div class="slide-box"><div class="slide-box-kicker">超高咨询潜客池</div><div class="slide-box-desc">海洋公园 32.8% 评论(1,113条)在问票务/接驳/路线，置顶官方一图 FAQ 可直接收割转化。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-neg">治理 62.4 分餐饮短板</div><div class="slide-box-desc">海洋公园餐饮预期 77.3 → 实测 62.4(-14.9)，低于港迪(66.5)、环球(65.7)与长隆(63.0)，亟需透明含餐套票。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-pos">二消套票蓝海</div><div class="slide-box-desc">海洋公园套票升级提及仅 15.2%，对标港迪(28.7%)与长隆(46.6%)仍有 2–3 倍客单提升空间。</div></div>
+    notes: "对比香港迪士尼 19.3% 跨境率与长隆 36.5% 跨城率，海洋公园在拥有四园最高口碑(69.0分)的前提下，大湾区跨境拉新空间巨大。"
+  },
+  {
+    chromeTitle: "OCEAN PARK INTELLIGENCE · PRE-VISIT FUNNEL",
+    footLeft: "Ocean Park Intelligence · Pre-Visit Conversion & Commercial Opportunity",
+    footRight: "03 / 05",
+    html: `<div class="std-body">
+      <div>
+        <div class="sig-kicker sig-reveal sig-d2"><span>03 / 行前转化漏斗</span><span class="sig-rule-short"></span><span class="en">PRE-VISIT CONVERSION FUNNEL</span></div>
+        <h2 class="sig-h2 sig-reveal sig-d3">港圈咨询率四园最高，透明含餐套票补齐 <em class="num">62.4</em> 分餐饮短板</h2>
+        <p class="sig-lead sig-reveal sig-d3">海洋公园动物与山海独家 IP 拉力高达 69.8%（四园第一），但餐饮实测 62.4 垫底、消费升级提及仅 15.2%，商业化转化存在 2–3 倍提升空间。</p>
+      </div>
+      <div class="s3-grid">
+        <div class="s3-stats sig-reveal sig-d4">
+          <div class="s3-stat-tile">
+            <div class="s3-stat-head"><span class="sig-stat">69.8%</span><span class="s3-stat-tag">IP 拉力四园第一</span></div>
+            <div class="s3-stat-title">独家动物与山海项目心智</div>
+            <div class="s3-stat-desc">326 篇笔记核心提及大熊猫双胞胎、海洋奇观与缆车，行前种草拉力居四园首位。</div>
+          </div>
+          <div class="s3-stat-tile">
+            <div class="s3-stat-head"><span class="sig-stat">32.8%</span><span class="s3-stat-tag">1,113 条潜客提问</span></div>
+            <div class="s3-stat-title">超高行前咨询潜客池</div>
+            <div class="s3-stat-desc">港圈两园咨询率遥遥领先（港迪 39.2% / 海洋 32.8%），置顶官方一图 FAQ 可直接收割转化。</div>
+          </div>
+          <div class="s3-stat-tile">
+            <div class="s3-stat-head"><span class="sig-stat is-ink">15.2%</span><span class="s3-stat-tag is-alert">2–3× 客单蓝海</span></div>
+            <div class="s3-stat-title">二消与含餐套票提及严重偏低</div>
+            <div class="s3-stat-desc">远低于港迪 (28.7%) 与长隆 (46.6%)，缺乏明码标价的官方“门票 + 餐饮”打包方案。</div>
+          </div>
+        </div>
+        <div class="s3-right sig-reveal sig-d5">
+          <div>
+            <div class="panel-label"><span>海洋公园评论区行前咨询卡点 TOP 4</span><span class="muted">共 1,113 条真实提问</span></div>
+            <div class="consult-list">
+              <div class="consult-item"><div class="consult-idx">01</div><div class="consult-name">门票 / 年卡优惠、团购渠道与预约购票规则</div><div class="consult-val">252 条 · 22.6%</div></div>
+              <div class="consult-item"><div class="consult-idx">02</div><div class="consult-name">南港岛线 / 口岸跨境接驳与缆车 / 海洋列车</div><div class="consult-val">81 条 · 7.3%</div></div>
+              <div class="consult-item"><div class="consult-idx">03</div><div class="consult-name">天气穿搭、人流择期与周中 / 周末体验对比</div><div class="consult-val">79 条 · 7.1%</div></div>
+              <div class="consult-item"><div class="consult-idx">04</div><div class="consult-name">大熊猫馆 / 机动项目开放及上下山一日游动线</div><div class="consult-val">117 条 · 10.6%</div></div>
+            </div>
+          </div>
+          <div class="dining-compare">
+            <div class="panel-label" style="margin-bottom:4px;"><span style="color:var(--sig-alert);">餐饮 / 定价实测短板对标（预期 77.3 → 实测 62.4，落差 -14.9）</span><span class="muted">四园垫底</span></div>
+            <div class="dining-scores">
+              <div class="d-score"><div class="park">香港迪士尼</div><div class="val">66.5</div></div>
+              <div class="d-score"><div class="park">北京环球</div><div class="val">65.7</div></div>
+              <div class="d-score"><div class="park">珠海长隆</div><div class="val">63.0</div></div>
+              <div class="d-score is-low"><div class="park">香港海洋公园</div><div class="val">62.4</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>`,
-    notes: "海洋公园动物与山海独家 IP 拉力强(69.8%)、项目体验 72.5 分四园第一，用透明含餐套票补齐餐饮 62.4 短板将直接拉升转化。" },
-  { kicker: "04 / 园内红线与防御 · In-Park Redline", title: "LLM 加权 6 项红线全景：放大“唯一排队/防雨双达标”，压降路线 -20.6 落差", sub: "竞品双红线：港迪(排队58.9/天气58.2) · 环球(59.0/58.0) · 长隆(58.8/58.0)｜海洋公园全达标但路线落差 -20.6",
-    body: `<div class="slide-kpi-grid">
-      <div class="slide-box"><div class="slide-box-kicker is-pos">直击竞品排队红线</div><div class="slide-box-desc">三大竞品排队加权分全部转负(58.8–59.0分)；海洋公园 61.5 分(+0.04)四园唯一达标，叠加实时排队监控放大“少排队”心智。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker">HKO 雨天反向揽客</div><div class="slide-box-desc">港迪/环球/长隆天气全线破红线(58.0–58.2)；海洋公园 60.9 分守住红线，联动 HKO 推“大熊猫+海洋奇观+南极馆”室内闭环。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-warn">修复路线 -20.6 落差</div><div class="slide-box-desc">针对“园区大暴走累/难找剧场/跟团时间紧”，官方推送“缆车上+海洋列车下+分时段闭馆提醒”懒人路线卡。</div></div>
+    notes: "海洋公园动物与山海独家 IP 拉力强(69.8%)、项目体验 72.5 分四园第一，用透明含餐套票补齐餐饮 62.4 短板将直接拉升转化。"
+  },
+  {
+    chromeTitle: "OCEAN PARK INTELLIGENCE · IN-PARK REDLINE MATRIX",
+    footLeft: "注：60 分为 LLM 互动加权中立红线（60 + 40 × 加权均分）；标红项为跌破 60 分红线维度",
+    footRight: "04 / 05",
+    html: `<div class="s4-body">
+      <div>
+        <div class="sig-kicker sig-reveal sig-d2"><span>04 / 园内红线与防御</span><span class="sig-rule-short"></span><span class="en">IN-PARK REDLINE PANORAMA</span></div>
+        <h2 class="sig-h2 sig-reveal sig-d3">LLM 加权 <em class="num">6</em> 项红线全景：放大“排队 / 防雨双达标”，压降路线 <em class="num">-20.6</em> 落差</h2>
+      </div>
+      <div class="sig-reveal sig-d4">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>园区 BENCHMARK</th>
+              <th class="num-col">排队体验</th>
+              <th class="num-col">热门项目</th>
+              <th class="num-col">餐饮定价</th>
+              <th class="num-col">游园路线</th>
+              <th class="num-col">天气季节</th>
+              <th class="num-col">综合实测</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-op">
+              <td>香港海洋公园</td>
+              <td class="num-col"><span class="score-cell is-gold">61.5</span><span class="score-note pass">唯一达标</span></td>
+              <td class="num-col"><span class="score-cell is-gold">72.5</span><span class="score-note pass">四园第一</span></td>
+              <td class="num-col"><span class="score-cell">62.4</span><span class="score-note warn">垫底</span></td>
+              <td class="num-col"><span class="score-cell">64.0</span><span class="score-note warn">-20.6</span></td>
+              <td class="num-col"><span class="score-cell is-gold">60.9</span><span class="score-note pass">唯一达标</span></td>
+              <td class="num-col"><span class="score-cell is-gold">69.0</span></td>
+            </tr>
+            <tr>
+              <td>香港迪士尼</td>
+              <td class="num-col"><span class="score-cell is-red">58.9</span><span class="score-note red">破 60</span></td>
+              <td class="num-col"><span class="score-cell">70.0</span></td>
+              <td class="num-col"><span class="score-cell">66.5</span></td>
+              <td class="num-col"><span class="score-cell">67.3</span></td>
+              <td class="num-col"><span class="score-cell is-red">58.2</span><span class="score-note red">破 60</span></td>
+              <td class="num-col"><span class="score-cell">66.0</span></td>
+            </tr>
+            <tr>
+              <td>北京环球影城</td>
+              <td class="num-col"><span class="score-cell is-red">59.0</span><span class="score-note red">破 60</span></td>
+              <td class="num-col"><span class="score-cell">66.7</span></td>
+              <td class="num-col"><span class="score-cell">65.7</span></td>
+              <td class="num-col"><span class="score-cell">66.1</span></td>
+              <td class="num-col"><span class="score-cell is-red">58.0</span><span class="score-note red">破 60</span></td>
+              <td class="num-col"><span class="score-cell">63.2</span></td>
+            </tr>
+            <tr>
+              <td>珠海长隆</td>
+              <td class="num-col"><span class="score-cell is-red">58.8</span><span class="score-note red">破 60</span></td>
+              <td class="num-col"><span class="score-cell">68.6</span></td>
+              <td class="num-col"><span class="score-cell">63.0</span></td>
+              <td class="num-col"><span class="score-cell">65.2</span></td>
+              <td class="num-col"><span class="score-cell is-red">58.0</span><span class="score-note red">破 60</span></td>
+              <td class="num-col"><span class="score-cell">65.0</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="s4-pillars sig-reveal sig-d5">
+        <div class="pillar is-focus">
+          <div class="pillar-kicker">01 · 直击竞品排队红线</div>
+          <div class="pillar-title">强化“少排队”心智截流</div>
+          <div class="pillar-desc">三大竞品排队加权分全线转负 (58.8–59.0)；海洋公园 61.5 分 (+0.04) 唯一达标，叠加实时排队监控在节假日精准拦截。</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">02 · HKO 雨天反向揽客</div>
+          <div class="pillar-title">全室内馆避雨体验闭环</div>
+          <div class="pillar-desc">竞品天气全线破线 (58.0–58.2)；海洋公园 60.9 分守住防线，联动 HKO 推“大熊猫 + 海洋奇观 + 南极馆”雨天专案。</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-kicker">03 · 修复路线 -20.6 落差</div>
+          <div class="pillar-title">官方懒人动线卡减负</div>
+          <div class="pillar-desc">针对“园区大暴走累 / 难找剧场 / 跟团时间紧”，推送“缆车上 + 海洋列车下 + 分时段闭馆提醒”一图懒人路线卡。</div>
+        </div>
+      </div>
     </div>`,
-    notes: "把 M3 LLM 加权情绪落差与 M4 实时排队监控联动起来，在竞品高拥挤或雨天直接精准投放海洋公园转化。" },
-  { kicker: "05 / 90 天行动路线图 · 90-Day Action Plan", title: "海洋公园 90 天小红书增长与体验治理路线图", sub: "20,229 条全量 LLM 加权评估就绪 · 聚焦圣诞/跨年与大湾区寒假窗口落地",
-    body: `<div class="slide-kpi-grid">
-      <div class="slide-box"><div class="slide-box-kicker">1. 透明餐券 &amp; 门票打包</div><div class="slide-box-desc">30 天内拉升 62.4 分餐饮定价短板（追平港迪 66.5），上线小红书专属“门票+双人餐/熊猫周边”明码标价套票。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker">2. 懒人动线 + HKO 雨天导流</div><div class="slide-box-desc">压缩路线 -20.6 预期落差；雨天与强风日自动触发全室内馆推流 + 海洋列车接驳提示，巩固 60.9 天气护城河。</div></div>
-      <div class="slide-box"><div class="slide-box-kicker is-pos">3. 大湾区跨境亲子冲刺</div><div class="slide-box-desc">借 69.0 分四园最高实测口碑与 72.5 分熊猫/项目体验，冲刺 12 月圣诞与寒假，将亲子跨境渗透由 13.5% 拉升至 25%+。</div></div>
+    notes: "把 M3 LLM 加权情绪落差与 M4 实时排队监控联动起来，在竞品高拥挤或雨天直接精准投放海洋公园转化。"
+  },
+  {
+    chromeTitle: "OCEAN PARK INTELLIGENCE · 90-DAY EXECUTION ROADMAP",
+    footLeft: "Ocean Park Intelligence · 4-Park Real Xiaohongshu Benchmark",
+    footRight: "05 / 05",
+    html: `<div class="s5-body">
+      <div>
+        <div class="sig-kicker sig-reveal sig-d2"><span>05 / 90 天行动路线图</span><span class="sig-rule-short"></span><span class="en">90-DAY ACTION PLAN</span></div>
+        <h2 class="sig-h2 sig-reveal sig-d3">海洋公园 <em class="num">90</em> 天小红书增长与体验治理路线图</h2>
+        <p class="sig-lead sig-reveal sig-d3">20,229 条全量 LLM 加权评估基线就绪 · 聚焦 12 月圣诞 / 跨年与大湾区寒假窗口分阶段落地，按月滚动追踪核心指标。</p>
+      </div>
+      <div class="roadmap-grid sig-reveal sig-d4">
+        <article class="phase-card">
+          <div>
+            <div class="phase-top"><span class="phase-num">01</span><span class="phase-window">DAY 1 – 30</span></div>
+            <h3 class="phase-title">透明餐券 &amp; 门票打包</h3>
+            <ul class="sig-dash-list">
+              <li><strong>补齐餐饮短板：</strong>直面 62.4 分定价痛点，消除“园内餐饮刺客”负面预期落差。</li>
+              <li><strong>专属明码套票：</strong>上线小红书专属“门票 + 双人餐 / 熊猫周边”透明打包价。</li>
+              <li><strong>置顶行前 FAQ：</strong>承接 32.8% 高频咨询评论，一键直达购票与餐券说明。</li>
+            </ul>
+          </div>
+          <div class="phase-kpi"><span class="phase-kpi-lbl">TARGET · 餐饮实测</span><span class="phase-kpi-val">62.4 → 66.5</span></div>
+        </article>
+        <article class="phase-card">
+          <div>
+            <div class="phase-top"><span class="phase-num">02</span><span class="phase-window">DAY 15 – 60</span></div>
+            <h3 class="phase-title">懒人动线 + HKO 雨天导流</h3>
+            <ul class="sig-dash-list">
+              <li><strong>收敛路线落差：</strong>官方输出“缆车上 + 海洋列车下 + 闭馆提醒”一图省力动线卡。</li>
+              <li><strong>HKO 气象联动：</strong>雨天与强风日自动触发“大熊猫 + 海洋奇观 + 南极馆”室内推流。</li>
+              <li><strong>排队心智放大：</strong>结合实时排队监控，在旺季强化四园唯一排队达标优势。</li>
+            </ul>
+          </div>
+          <div class="phase-kpi"><span class="phase-kpi-lbl">TARGET · 路线落差</span><span class="phase-kpi-val">-20.6 → &lt;-10</span></div>
+        </article>
+        <article class="phase-card">
+          <div>
+            <div class="phase-top"><span class="phase-num">03</span><span class="phase-window">DAY 30 – 90</span></div>
+            <h3 class="phase-title">大湾区跨境亲子冲刺</h3>
+            <ul class="sig-dash-list">
+              <li><strong>口碑势能转化：</strong>以 69.0 分四园最高实测与 72.5 分熊猫体验作为核心信任背书。</li>
+              <li><strong>高铁直达种草：</strong>主推“西九龙高铁 + 南港岛线 + 周中错峰亲子”高性价比行程。</li>
+              <li><strong>旺季窗口抢滩：</strong>借圣诞 / 跨年与大湾区寒假窗口，精准截流竞品排队外溢客群。</li>
+            </ul>
+          </div>
+          <div class="phase-kpi"><span class="phase-kpi-lbl">TARGET · 亲子跨境</span><span class="phase-kpi-val">13.5% → 25%+</span></div>
+        </article>
+      </div>
+      <div class="baseline-banner sig-reveal sig-d5">
+        <div class="baseline-text">全量 20,229 条 LLM 加权口碑基线已建立，后续将按月滚动复评餐饮短板修复、路线落差收敛与大湾区跨境占比提升进度。</div>
+        <div class="baseline-tag">MONTHLY LLM TRACKING READY</div>
+      </div>
     </div>`,
-    notes: "收尾强调：全量 20,229 条 LLM 加权基线已建立，支持按月滚动复评餐饮短板修复、路线落差收敛及跨境占比提升。" }
+    notes: "收尾强调：全量 20,229 条 LLM 加权基线已建立，支持按月滚动复评餐饮短板修复、路线落差收敛及跨境占比提升。"
+  }
 ];
 
 // [parkKey, park, date, title, persona, sentiment, aspect, likes, collects, comments]
@@ -3181,7 +3618,7 @@ const SEASONAL_BREAKS = {
 
 const URBAN_FEST_EVENTS = [
   { id: "central", area: "中环", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#0055B2", name: "冬日小镇．中环 / Winter Wonderland in Central", source: "旅发局 discoverhongkong.com 冬日小镇．中环；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "市集至 2027-01-03（周四至周日）。常规：平日 16:00–23:30，周末及 12-23 日 11:00–23:30。延长：12-24 至 26 日、12-31 至 01-02，11:00 至次日 01:30。光影秀 18:00–23:00，延长日至 01:00；亮灯 18:00 起。免费入场，最后入场为闭场前 30 分钟。场地：皇后像广场花园南北；圣诞市集由置地主办。" },
-  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停" }] },
+  { id: "tst", area: "尖沙咀", primary: true, start: "2026-11-18", end: "2027-01-05", color: "#6366f1", name: "保诚保险香港冬日小镇．尖沙咀", source: "旅发局 discoverhongkong.com 尖沙咀专页；光影时段据 2026-11-27 公告，检索 2026-11-29", note: "光影 18:00–23:00；12-24 至 27 日及 01-01 至 02 延至次日 01:00。12-28 至 12-30 部分暂停；12-31 因跨年倒数全部光影暂停。观看免费。场地：香港文化中心、艺术馆、太空馆及钟楼一带。", flags: [{ start: "2026-12-28", end: "2026-12-30", label: "光影部分暂停", cellLabel: "节目调整", detailLabel: "尖沙咀光影部分暂停" }, { start: "2026-12-31", end: "2026-12-31", label: "光影全部暂停", cellLabel: "节目调整", detailLabel: "尖沙咀光影因跨年倒数全部暂停" }] },
   { id: "cwb", area: "铜锣湾／利园", primary: true, start: "2026-11-27", end: "2027-01-03", color: "#db2777", name: "冬日小镇．铜锣湾 - Elves on the Loose", source: "利园 leegardens.com.hk；旅发局铜锣湾专页，检索 2026-11-29", note: "户外投影 18:00–22:00。精灵外吧自 11-28 起 17:30–22:00。圣诞市集官方仅标「12 月中旬」，开始日与时段未公布，不写入具体开市时间。夜间巡游日期未列，故不展示。范围：自希慎广场至利园六期。" },
   { id: "harbour", area: "海港城", primary: false, start: "2026-11-19", end: "2027-01-03", color: "#0f766e", name: "Christmas Togetherness @ Harbour City", source: "harbourcity.com.hk 官网文章 2026-11-19，检索 2026-11-29", note: "海运大厦前院与地下中庭。装置免费；部分礼遇须消费。官网未单列亮灯仪式日期。" },
   { id: "ifc", area: "ifc", primary: false, start: "2026-11-20", end: "2027-01-01", color: "#0369a1", name: "Santa Central Terminal / Santa's Christmas Airways", source: "ifc.com.hk/xmas2026，检索 2026-11-29", note: "ifc mall Oval Atrium，Podium Level 1。每日 10:30–22:00。音乐表演：12-04、12、19–20、24–25，18:30–19:00。装置免费。飞行挑战捐款 HK$60；与圣诞老人见面捐款 HK$200 并须预约。" },
@@ -3263,14 +3700,200 @@ function getHolidayInfo(iso, wd) {
     if (r.park && parkKey !== "all" && r.park !== parkKey) continue;
     if (iso >= r.start && iso <= r.end) {
       if (!types.includes("park_promo")) types.push("park_promo");
-      const scope = (parkKey === "all" && r.parkName) ? (r.parkName + " · ") : "";
       const src = r.source ? ("；" + r.source) : "";
-      labels.push("园区大促：" + scope + r.name + "（" + r.start + " 至 " + r.end + src + "）");
+      labels.push("园区大促：" + formatPromoDisplayName(r, parkKey) + "（" + r.start + " 至 " + r.end + src + "）");
       promos.push(r);
     }
   }
   return { types, labels, autumn2026, promos };
 }
+
+function formatPromoDisplayName(r, parkKey) {
+  const name = String((r && r.name) || "");
+  const parkName = String((r && r.parkName) || "");
+  const key = parkKey || ((typeof state !== "undefined" && state.park) ? state.park : "all");
+  if (key === "all" && parkName) {
+    if (name.startsWith(parkName) || name.includes(parkName)) return name;
+    const stem = parkName.replace(/(乐园度假区|度假区|乐园|影城|海洋王国)$/u, "");
+    if (stem && stem.length >= 2 && name.includes(stem)) return name;
+    return parkName + " · " + name;
+  }
+  return name;
+}
+
+function calDayCloseBtn() {
+  return `<button type="button" class="cal-day-close" onclick="event.stopPropagation(); unpinCalDay();">关闭</button>`;
+}
+
+function calDayHeadHTML(iso, wd, extraRight, pinned) {
+  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
+  const pinTag = pinned
+    ? `<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">已固定 · 可截图</span>`
+    : `<span style="font-size:11px;color:var(--text-subtle);">点击日期可固定</span>`;
+  return `<div class="cal-day-head"><div><strong style="color:var(--text);">${escHtml(iso)}（周${wdName}）</strong>${extraRight ? `<div style="margin-top:2px;color:var(--primary);font-weight:600;">${extraRight}</div>` : ""}</div><div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">${pinTag}${pinned ? calDayCloseBtn() : ""}</div></div>`;
+}
+
+function renderPromoEventBlock(r, parkKey) {
+  const title = formatPromoDisplayName(r, parkKey);
+  const src = r.source ? `<div class="cal-event-source">来源：${escHtml(r.source)}</div>` : "";
+  const note = r.note ? `<div class="cal-event-note">${escHtml(r.note)}</div>` : "";
+  return `<div class="cal-event-block"><div class="cal-event-name">${escHtml(title)}</div><div class="cal-event-dates">${escHtml(r.start)} 至 ${escHtml(r.end)}</div>${src}${note}</div>`;
+}
+
+function buildParkDayDetailHTML(iso, wd, cnt, pinned) {
+  const info = getHolidayInfo(iso, wd);
+  const baseDay = (wd === 0 || wd === 6) ? "常规周末" : "常规工作日";
+  const extra = cnt ? `小红书 ${cnt} 帖` : baseDay;
+  let body = calDayHeadHTML(iso, wd, extra, pinned);
+  const otherLabels = (info.labels || []).filter(l => !l.startsWith("秋假(") && !l.startsWith("园区大促："));
+  otherLabels.forEach(label => {
+    body += `<div class="cal-event-block"><div class="cal-event-name">${escHtml(label)}</div></div>`;
+  });
+  if (info.promos && info.promos.length) {
+    body += info.promos.map(r => renderPromoEventBlock(r, state.park)).join("");
+  }
+  if (info.autumn2026) {
+    const a = info.autumn2026;
+    const gbaParts = [];
+    if (a.gba_unified && a.gba_unified.length) gbaParts.push(`<span class="tag tag-green" style="font-size:10px;padding:1px 6px;">大湾区</span> <strong>${escHtml(a.gba_unified.join("、"))}</strong>`);
+    else if (a.gba_schools && a.gba_schools.length) gbaParts.push(`<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">湾区单校 ${a.gba_schools.length} 所</span>`);
+    body += `<div class="cal-event-block"><div class="cal-event-name"><span class="tag tag-warn" style="font-size:10px;padding:1px 6px;">${escHtml(a.wave)}</span> 共 <strong>${a.prov_count}</strong> 省市${gbaParts.length ? " · " + gbaParts.join(" ") : ""}</div>${a.detail ? `<div class="cal-event-note"><strong>放假省份(地区数)：</strong>${escHtml(a.detail)}</div>` : ""}</div>`;
+  } else if (!otherLabels.length && !(info.promos && info.promos.length)) {
+    body += `<div class="cal-event-block"><div class="cal-event-name">${baseDay} · 无特殊公众假期或秋假安排</div></div>`;
+  }
+  return body;
+}
+
+function buildUrbanDayDetailHTML(iso, wd, pinned) {
+  const evs = urbanEventsOn(iso);
+  const flags = urbanFlagsOn(iso);
+  let body = calDayHeadHTML(iso, wd, evs.length ? `已公布 ${evs.length} 项` : "", pinned);
+  if (!evs.length) {
+    body += `<div class="cal-event-block"><div class="cal-event-name">当日无已公布的市区庆典档期。</div></div>`;
+  } else {
+    body += evs.map(ev => {
+      const flagHtml = flags.filter(f => f.area === ev.area).map(f => {
+        if (pinned) {
+          const text = f.detailLabel || f.label;
+          const src = f.source ? `<div class="cal-event-source">来源：${escHtml(f.source)}</div>` : "";
+          return `<div class="cal-event-note">${escHtml(text)}</div>${src}`;
+        }
+        return `<div class="cal-event-note">节目调整（点击日期查看完整说明）</div>`;
+      }).join("");
+      return `<div class="cal-event-block"><div class="cal-event-name">${escHtml(ev.area)} · ${escHtml(ev.name)}</div><div class="cal-event-dates">${escHtml(ev.start)} 至 ${escHtml(ev.end)}</div><div class="cal-event-source">来源：${escHtml(ev.source)}</div>${flagHtml}</div>`;
+    }).join("");
+  }
+  return body;
+}
+
+let calDayPin = null;
+
+function ensureCalDayPop() {
+  let pop = document.getElementById("calDayPop");
+  if (pop) return pop;
+  pop = document.createElement("div");
+  pop.id = "calDayPop";
+  pop.className = "cal-day-pop";
+  pop.hidden = true;
+  pop.setAttribute("role", "dialog");
+  pop.setAttribute("aria-label", "日期说明");
+  document.body.appendChild(pop);
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  return pop;
+}
+
+function placeCalDayPop(anchorEl) {
+  const pop = ensureCalDayPop();
+  pop.hidden = false;
+  const margin = 8;
+  const rect = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : { left: 24, right: 424, top: 80, bottom: 120 };
+  const pw = pop.offsetWidth || 440;
+  const ph = pop.offsetHeight || 240;
+  let left = rect.right + 10;
+  if (left + pw > window.innerWidth - margin) left = rect.left - pw - 10;
+  if (left < margin) left = Math.max(margin, Math.min(rect.left, window.innerWidth - pw - margin));
+  let top = rect.top;
+  if (top + ph > window.innerHeight - margin) top = Math.max(margin, window.innerHeight - ph - margin);
+  if (top < margin) top = margin;
+  pop.style.left = Math.round(left) + "px";
+  pop.style.top = Math.round(top) + "px";
+}
+
+function setPinnedCellHighlight() {
+  document.querySelectorAll(".cal-cell.is-pinned").forEach(el => el.classList.remove("is-pinned"));
+  if (!calDayPin) return;
+  const scope = calDayPin.kind === "urban" ? "#urbanCalendarMatrix" : "#calendarMatrix";
+  const cell = document.querySelector(`${scope} .cal-cell[data-iso="${calDayPin.iso}"]`);
+  if (cell) cell.classList.add("is-pinned");
+}
+
+window.unpinCalDay = function unpinCalDay() {
+  calDayPin = null;
+  const pop = document.getElementById("calDayPop");
+  if (pop) pop.hidden = true;
+  setPinnedCellHighlight();
+  const parkEl = document.getElementById("calHoverDetail");
+  const urbanEl = document.getElementById("urbanCalHoverDetail");
+  if (parkEl) parkEl.classList.remove("is-pinned");
+  if (urbanEl) urbanEl.classList.remove("is-pinned");
+};
+
+function pinCalDay(kind, iso, wd, cnt, anchorEl) {
+  calDayPin = { kind, iso, wd, cnt: cnt || 0 };
+  if (kind === "urban") {
+    urbanFestPinned = true;
+    setUrbanFestOpen(true);
+  }
+  const html = kind === "urban" ? buildUrbanDayDetailHTML(iso, wd, true) : buildParkDayDetailHTML(iso, wd, cnt, true);
+  const pop = ensureCalDayPop();
+  pop._scText = undefined;
+  pop.innerHTML = html;
+  pop.hidden = false;
+  placeCalDayPop(anchorEl);
+  const detailId = kind === "urban" ? "urbanCalHoverDetail" : "calHoverDetail";
+  const el = document.getElementById(detailId);
+  if (el) {
+    el._scText = undefined;
+    el.innerHTML = html;
+    el.classList.add("is-pinned");
+  }
+  setPinnedCellHighlight();
+  applyI18n();
+}
+
+window.previewParkCalDay = function previewParkCalDay(el) {
+  if (calDayPin) return;
+  const box = document.getElementById("calHoverDetail");
+  if (!box || !el) return;
+  box._scText = undefined;
+  box.classList.remove("is-pinned");
+  box.innerHTML = buildParkDayDetailHTML(el.dataset.iso, Number(el.dataset.wd), Number(el.dataset.cnt) || 0, false);
+  applyI18n();
+};
+
+window.pinParkCalDay = function pinParkCalDay(el, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (!el) return;
+  pinCalDay("park", el.dataset.iso, Number(el.dataset.wd), Number(el.dataset.cnt) || 0, el);
+};
+
+window.previewUrbanCalDay = function previewUrbanCalDay(el) {
+  if (calDayPin) return;
+  const box = document.getElementById("urbanCalHoverDetail");
+  if (!box || !el) return;
+  box._scText = undefined;
+  box.classList.remove("is-pinned");
+  box.innerHTML = buildUrbanDayDetailHTML(el.dataset.iso, Number(el.dataset.wd), false);
+  renderUrbanFestNotes(el.dataset.iso);
+  applyI18n();
+};
+
+window.pinUrbanCalDay = function pinUrbanCalDay(el, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (!el) return;
+  pinCalDay("urban", el.dataset.iso, Number(el.dataset.wd), 0, el);
+  renderUrbanFestNotes(el.dataset.iso);
+};
 
 function renderCalendar() {
   const y = state.calYear, m = state.calMonth;
@@ -3321,9 +3944,6 @@ function renderCalendar() {
     if (state.calLayers.promo && info.types.includes("park_promo")) dots.push('<span class="cal-dot cal-dot-promo"></span>');
 
     const cnt = countFor(iso);
-    const baseDay = wd === 0 || wd === 6 ? "常规周末" : "常规工作日";
-    const dayDesc = info.labels.length ? info.labels.join(" ｜ ") : baseDay;
-    const tip = `${iso} · ${dayDesc}${cnt ? ` · 小红书发帖 ${cnt} 篇` : ""}`;
 
     let microTag = "";
     if (info.autumn2026 && inM) {
@@ -3335,7 +3955,7 @@ function renderCalendar() {
       else microTag = `<span class="cal-prov-tag">${a.provs.slice(0,2).join("/")}</span>`;
     }
 
-    html += `<div class="${cls.join(" ")}" title="${escHtml(tip)}" onmouseenter="showCalDetail('${iso}', ${wd}, ${cnt})" onclick="showCalDetail('${iso}', ${wd}, ${cnt})">
+    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" data-cnt="${cnt}" onmouseenter="previewParkCalDay(this)" onclick="pinParkCalDay(this, event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
       ${microTag}
@@ -3343,39 +3963,15 @@ function renderCalendar() {
     </div>`;
   }
   document.getElementById("calendarMatrix").innerHTML = html;
+  setPinnedCellHighlight();
 }
 
 window.showCalDetail = (iso, wd, cnt) => {
-  const el = document.getElementById("calHoverDetail");
-  el._scText = undefined;
-  const info = getHolidayInfo(iso, wd);
-  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
-  const baseDay = (wd === 0 || wd === 6) ? "常规周末" : "常规工作日";
-  const header = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong style="color:var(--text);">${iso}（周${wdName}）</strong><span style="color:var(--primary);font-weight:600;">${cnt ? `小红书 ${cnt} 帖` : baseDay}</span></div>`;
-  const otherLabels = info.labels.filter(l => !l.startsWith("秋假(") && !l.startsWith("园区大促："));
-  let body = "";
-  if (otherLabels.length) {
-    body += `<div style="margin-bottom:3px;">${escHtml(otherLabels.join(" ｜ "))}</div>`;
-  }
-  if (info.promos && info.promos.length) {
-    body += info.promos.map(r => {
-      const scope = (state.park === "all" && r.parkName) ? escHtml(r.parkName) + " · " : "";
-      const src = r.source ? `<div style="margin-top:2px;">来源：${escHtml(r.source)}</div>` : "";
-      const note = r.note ? `<div style="margin-top:2px;color:var(--text-subtle);">${escHtml(r.note)}</div>` : "";
-      return `<div style="margin-top:4px;padding:6px 8px;border-radius:7px;background:var(--surface);border:1px solid var(--border);"><strong style="color:var(--text);">${scope}${escHtml(r.name)}</strong><div>${escHtml(r.start)} 至 ${escHtml(r.end)}</div>${src}${note}</div>`;
-    }).join("");
-  }
-  if (info.autumn2026) {
-    const a = info.autumn2026;
-    const gbaParts = [];
-    if (a.gba_unified && a.gba_unified.length) gbaParts.push(`<span class="tag tag-green" style="font-size:10px;padding:1px 6px;">大湾区</span> <strong>${escHtml(a.gba_unified.join("、"))}</strong>`);
-    else if (a.gba_schools && a.gba_schools.length) gbaParts.push(`<span class="tag tag-blue" style="font-size:10px;padding:1px 6px;">湾区单校 ${a.gba_schools.length} 所</span>`);
-    body += `<div style="margin-top:2px;"><span class="tag tag-warn" style="font-size:10px;padding:1px 6px;">${escHtml(a.wave)}</span> 共 <strong>${a.prov_count}</strong> 省市${gbaParts.length ? " ｜ " + gbaParts.join(" ") : ""}</div>`;
-    if (a.detail) body += `<div style="margin-top:3px;color:var(--text-subtle);font-size:11px;"><strong>放假省份(地区数)：</strong>${escHtml(a.detail)}</div>`;
-  } else if (!otherLabels.length && !(info.promos && info.promos.length)) {
-    body += `<div>${baseDay} · 无特殊公众假期或秋假安排</div>`;
-  }
-  el.innerHTML = header + body;
+  const box = document.getElementById("calHoverDetail");
+  if (!box || calDayPin) return;
+  box._scText = undefined;
+  box.classList.remove("is-pinned");
+  box.innerHTML = buildParkDayDetailHTML(iso, wd, cnt, false);
   applyI18n();
 };
 
@@ -3393,7 +3989,7 @@ function urbanFlagsOn(iso) {
   for (const ev of URBAN_FEST_EVENTS) {
     if (!ev.flags) continue;
     for (const f of ev.flags) {
-      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label });
+      if (iso >= f.start && iso <= f.end) flags.push({ area: ev.area, label: f.label, cellLabel: f.cellLabel || "节目调整", detailLabel: f.detailLabel || f.label, source: ev.source });
     }
   }
   return flags;
@@ -3426,21 +4022,10 @@ function renderUrbanFestNotes(activeIso) {
 
 window.showUrbanCalDetail = (iso, wd) => {
   const el = document.getElementById("urbanCalHoverDetail");
-  if (!el) return;
+  if (!el || calDayPin) return;
   el._scText = undefined;
-  const wdName = ["日","一","二","三","四","五","六"][wd] || "";
-  const evs = urbanEventsOn(iso);
-  const flags = urbanFlagsOn(iso);
-  let body = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;"><strong style="color:var(--text);">${escHtml(iso)}（周${wdName}）</strong></div>`;
-  if (!evs.length) {
-    body += `<div>当日无已公布的市区庆典档期。</div>`;
-  } else {
-    body += evs.map(ev => {
-      const flag = flags.filter(f => f.area === ev.area).map(f => ` · ${f.label}`).join("");
-      return `<div style="margin-top:3px;"><strong style="color:var(--text);">${escHtml(ev.area)} · ${escHtml(ev.name)}</strong>（${escHtml(ev.start)} 至 ${escHtml(ev.end)}${escHtml(flag)}）<div style="color:var(--text-subtle);">来源：${escHtml(ev.source)}</div></div>`;
-    }).join("");
-  }
-  el.innerHTML = body;
+  el.classList.remove("is-pinned");
+  el.innerHTML = buildUrbanDayDetailHTML(iso, wd, false);
   renderUrbanFestNotes(iso);
   applyI18n();
 };
@@ -3471,17 +4056,18 @@ function renderUrbanFestCalendar() {
     if (wd === 0 || wd === 6) cls.push("weekend");
     if (flags.length) cls.push("urban-pause");
     const dots = evs.slice(0, 4).map(ev => `<span class="cal-dot" style="background:${escHtml(ev.color)};box-shadow:0 0 0 1.5px var(--surface);"></span>`);
-    const tipParts = evs.map(ev => ev.area + "：" + ev.name + "（" + ev.start + " 至 " + ev.end + "）");
-    if (flags.length) tipParts.push(...flags.map(f => f.area + " " + f.label));
-    const tip = tipParts.length ? `${iso} · ${tipParts.join(" ｜ ")}` : `${iso} · 无已公布市区庆典`;
-    const tag = flags.length ? `<span class="urban-cell-tag" style="color:#c2410c;">${escHtml(flags[0].label)}</span>` : (evs.length ? `<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>` : "");
-    html += `<div class="${cls.join(" ")}" title="${escHtml(tip)}" onmouseenter="showUrbanCalDetail('${iso}', ${wd})" onclick="showUrbanCalDetail('${iso}', ${wd})">
+    const tags = [];
+    if (evs.length) tags.push(`<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>`);
+    if (flags.length) tags.push(`<span class="urban-cell-tag is-adjust">${escHtml(flags[0].cellLabel || "节目调整")}</span>`);
+    const tag = tags.length ? `<span class="urban-cell-tags">${tags.join("")}</span>` : "";
+    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" onmouseenter="previewUrbanCalDay(this)" onclick="pinUrbanCalDay(this, event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
       ${tag}
     </div>`;
   }
   grid.innerHTML = html;
+  setPinnedCellHighlight();
   const hover = document.getElementById("urbanCalHoverDetail");
   if (hover && !hover.dataset.ready) {
     hover.dataset.ready = "1";
@@ -3515,10 +4101,14 @@ function initUrbanFestPanel() {
   btn.addEventListener("focus", () => { cancelHide(); setUrbanFestOpen(true); });
   btn.addEventListener("click", (e) => {
     e.preventDefault();
+    e.stopPropagation();
     urbanFestPinned = !urbanFestPinned;
     cancelHide();
     if (urbanFestPinned) setUrbanFestOpen(true);
-    else if (!card.matches(":hover")) setUrbanFestOpen(false);
+    else {
+      if (calDayPin && calDayPin.kind === "urban") unpinCalDay();
+      if (!card.matches(":hover")) setUrbanFestOpen(false);
+    }
   });
   card.addEventListener("mouseenter", () => { if (card.classList.contains("is-open")) cancelHide(); });
   card.addEventListener("mouseleave", scheduleHide);
@@ -4227,24 +4817,49 @@ window.goVoicePage = (p) => { state.voicePage = Math.max(1, p); renderVoiceTable
 // =========================================================================
 // 7. OPEN-SLIDE & AUDIT DRAWER
 // =========================================================================
+function fitExecSlideStage() {
+  const wrap = document.getElementById("slideStageWrap");
+  const stage = document.getElementById("slideCanvas");
+  if (!wrap || !stage) return;
+  const w = wrap.clientWidth;
+  const h = wrap.clientHeight;
+  if (!w || !h) return;
+  const scale = Math.min(w / 1920, h / 1080);
+  const tx = (w - 1920 * scale) / 2;
+  const ty = (h - 1080 * scale) / 2;
+  stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+}
+window.addEventListener("resize", () => {
+  if (document.getElementById("slideOverlay").classList.contains("open")) fitExecSlideStage();
+});
+
 function renderSlide() {
   const s = SLIDES[state.slideIdx];
+  const counterLabel = `${String(state.slideIdx + 1).padStart(2, "0")} / ${String(SLIDES.length).padStart(2, "0")}`;
   document.getElementById("slideCanvas").innerHTML = `
-    <div>
-      <div class="slide-kicker">${s.kicker}</div>
-      <h1 class="slide-h1">${s.title}</h1>
-      <p class="slide-sub">${s.sub}</p>
-      ${s.body}
-    </div>
-    <div class="slide-foot-bar">
-      <span>Ocean Park Intelligence · 4-Park Real Xiaohongshu Benchmark</span>
-      <span>海洋公园(467/3,390) × 香港迪士尼(540/2,797) × 环球(499/6,923) × 长隆(470/5,143) + HKO</span>
+    <div class="sig-shell">
+      <header class="sig-chrome sig-reveal sig-d1">
+        <div class="sig-chrome-left">
+          <span class="sig-rule-short"></span>
+          <span>${s.chromeTitle}</span>
+        </div>
+        <div class="sig-chrome-right">
+          <span>4-PARK XIAOHONGSHU BENCHMARK</span>
+          <span class="sig-chrome-counter">${counterLabel}</span>
+        </div>
+      </header>
+      ${s.html}
+      <footer class="sig-foot sig-reveal sig-d6">
+        <span>${s.footLeft}</span>
+        <span>${s.footRight}</span>
+      </footer>
     </div>`;
   document.getElementById("slideNotesText").textContent = s.notes;
-  document.getElementById("slideCounter").textContent = `Slide ${state.slideIdx + 1} / ${SLIDES.length}`;
+  document.getElementById("slideCounter").textContent = counterLabel;
   document.getElementById("slideDots").innerHTML = SLIDES.map((_, i) => `<button class="slide-dot ${i===state.slideIdx?"active":""}" onclick="goSlide(${i})"></button>`).join("");
   syncEditableElements();
   localizeDOM(document.getElementById("slideOverlay"));
+  requestAnimationFrame(fitExecSlideStage);
 }
 window.goSlide = (i) => { state.slideIdx = (i + SLIDES.length) % SLIDES.length; renderSlide(); };
 
@@ -4547,7 +5162,7 @@ function syncEditableElements() {
   registerEditableList(document.querySelectorAll("#personaCompareBars strong, #personaCompareBars .h-bar-meta span, #personaCompareBars div[style*='color:var(--text-muted)']"), `m1Bars:${pk}`);
   registerEditableList(document.querySelectorAll("#previsitBars span[style*='font-weight'], #previsitBars .h-bar-meta span, #consultFunnelBox .h-bar-meta span, #consultFunnelBox div[style*='font-weight:650']"), `m2:${pk}`);
   registerEditableList(document.querySelectorAll("#weatherCards .w-tip"), "wxTip");
-  registerEditableList(document.querySelectorAll("#slideCanvas h1, #slideCanvas p, #slideCanvas .slide-box > div, #slideNotesText"), `slide:${state.slideIdx}`);
+  registerEditableList(document.querySelectorAll("#slideCanvas h1, #slideCanvas h2, #slideCanvas h3, #slideCanvas p, #slideCanvas .strip-title, #slideCanvas .strip-desc, #slideCanvas .insight-head, #slideCanvas .insight-body, #slideCanvas .pillar-title, #slideCanvas .pillar-desc, #slideCanvas .sig-dash-list li, #slideNotesText"), `slide:${state.slideIdx}`);
 
   updateEditToolbarUI();
 }
@@ -4725,6 +5340,17 @@ document.getElementById("voiceSearch").addEventListener("input", (e) => { state.
 document.getElementById("calPrevBtn").addEventListener("click", () => { state.calMonth--; if (state.calMonth < 1) { state.calMonth = 12; state.calYear--; } renderCalendar(); applyI18n(); });
 document.getElementById("calNextBtn").addEventListener("click", () => { state.calMonth++; if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; } renderCalendar(); applyI18n(); });
 initUrbanFestPanel();
+document.addEventListener("click", (e) => {
+  if (!calDayPin) return;
+  if (e.target.closest("#calDayPop, #calHoverDetail, #urbanCalHoverDetail, #calendarMatrix .cal-cell, #urbanCalendarMatrix .cal-cell")) return;
+  unpinCalDay();
+});
+window.addEventListener("resize", () => {
+  if (!calDayPin) return;
+  const scope = calDayPin.kind === "urban" ? "#urbanCalendarMatrix" : "#calendarMatrix";
+  const cell = document.querySelector(`${scope} .cal-cell[data-iso="${calDayPin.iso}"]`);
+  if (cell) placeCalDayPop(cell);
+});
 document.querySelectorAll("#calLayerBar .cal-layer-pill").forEach(btn => btn.addEventListener("click", () => {
   const key = btn.dataset.layer;
   state.calLayers[key] = !state.calLayers[key];
@@ -4748,7 +5374,10 @@ document.getElementById("topOpenSlide").addEventListener("click", openSlides);
 document.getElementById("closeSlideBtn").addEventListener("click", closeSlides);
 document.getElementById("prevSlideBtn").addEventListener("click", () => goSlide(state.slideIdx - 1));
 document.getElementById("nextSlideBtn").addEventListener("click", () => goSlide(state.slideIdx + 1));
-document.getElementById("toggleNotesBtn").addEventListener("click", () => document.getElementById("slideNotes").classList.toggle("show"));
+document.getElementById("toggleNotesBtn").addEventListener("click", () => {
+  document.getElementById("slideNotes").classList.toggle("show");
+  requestAnimationFrame(fitExecSlideStage);
+});
 
 document.getElementById("toggleEditMode").addEventListener("click", () => setEditMode(!editMode));
 document.getElementById("btnExitEditMode").addEventListener("click", () => setEditMode(false));
@@ -4771,10 +5400,12 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
 
 document.addEventListener("keydown", (e) => {
   if (document.activeElement && document.activeElement.isContentEditable) return;
-  if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); urbanFestPinned = false; setUrbanFestOpen(false); }
+  if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); unpinCalDay(); urbanFestPinned = false; setUrbanFestOpen(false); }
   if (!document.getElementById("slideOverlay").classList.contains("open")) return;
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goSlide(state.slideIdx + 1); }
   if (e.key === "ArrowLeft") { e.preventDefault(); goSlide(state.slideIdx - 1); }
+  if (e.key === "n" || e.key === "N") { document.getElementById("slideNotes").classList.toggle("show"); requestAnimationFrame(fitExecSlideStage); }
+  if (/^[1-5]$/.test(e.key)) { goSlide(Number(e.key) - 1); }
 });
 
 // URL param support (?lang=hk&park=op&view=weather&edit=1)
