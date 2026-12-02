@@ -1371,7 +1371,7 @@
               <div>
                 <div class="card-title">
                   <span>游客月度满意度走势（2–11 月）</span>
-                  <span class="info-tip" tabindex="0">i<span class="tip-pop">由 AI 逐条研读 1.78 万条真实帖文与评论打分，高点赞、高收藏内容权重更高。满分 100 分，60 分为及格线（代表好评与差评刚好抵消，低于 60 分即差评占优）。</span></span>
+                  <span class="info-tip" tabindex="0">i<span class="tip-pop">由 AI 逐条研读 1.78 万条真实帖文与评论打分，高点赞、高收藏内容权重更高。满分 100 分，60 分为及格线（代表好评与差评刚好抵消，低于 60 分即负面评价影响超过正面评价）。</span></span>
                 </div>
                 <div class="card-desc">展示 2–11 月各园区入园游客真实满意度变化；四园对标为同图对比，切换单园可对比四园平均水平</div>
               </div>
@@ -1401,7 +1401,7 @@
               <div>
                 <div class="card-title">
                   <span>小红书每月讨论热度（发帖量）</span>
-                  <span class="info-tip tip-right" tabindex="0">i<span class="tip-pop">统计 2026 年 2–11 月每月真实游记与攻略发帖篇数，反映各园区在内地社交平台的自然讨论热度（游记多为游后发布，属历史复盘指标，非未来客流预测）。</span></span>
+                  <span class="info-tip tip-right" tabindex="0">i<span class="tip-pop">统计 2026 年 2–11 月每月真实帖文与攻略发帖篇数，反映各园区在内地社交平台的自然讨论热度（帖文多为游后发布，属历史复盘指标，非未来客流预测）。</span></span>
                 </div>
                 <div class="card-desc" id="projCardDesc">2–11 月四园真实月度发帖篇数对比，下方汇总秋假档期（10月下旬–11月）发帖占比</div>
               </div>
@@ -1421,7 +1421,7 @@
                   <span class="tag tag-red" id="ovExpBadge">6项低于60分</span>
                   <span class="info-tip" tabindex="0">i<span class="tip-pop">60 分为满意度及格线，低于 60 分代表差评多于好评（标红预警）；“落差”= 评论区入园实测分 − 帖文种草预期分，负值越大说明游客心理落差越重。</span></span>
                 </div>
-                <div class="card-desc" id="ovExpDesc">一眼对比四园 5 大体验项实测满意度与心理落差；点击右侧按钮可查看好评/差评分布条与代表原声</div>
+                <div class="card-desc" id="ovExpDesc">一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；点击右侧按钮可查看详情</div>
               </div>
               <button class="btn-outline" onclick="switchView('experience')">查看五维详情 →</button>
             </div>
@@ -1432,7 +1432,7 @@
             <div class="card-header">
               <div>
                 <div class="card-title" id="ovInsightsTitle">海洋公园管理层核心洞察</div>
-                <div class="card-desc" id="ovInsightsDesc">基于内地及大湾区公域实测数据的 3 个核心抓手</div>
+                <div class="card-desc" id="ovInsightsDesc">基于内地及大湾区 17,890 条真实帖评对标的 3 个行动建议</div>
               </div>
             </div>
             <div id="ovInsightsList"></div>
@@ -2079,12 +2079,12 @@ const PARK_STATS = {
   all: {
     label: "四园对标总览（内地及大湾区小红书实测）",
     kpis: [
-      { label: "四园有效游记与评论", val: "1,976 帖", sub: "共 18,253 评（剔除广告/闲聊噪音后 17,890 条有效）", delta: "2–11月实测", deltaType: "lime",
+      { label: "四园有效帖文与评论", val: "1,976 帖", sub: "共 18,253 评（剔除广告/闲聊噪音后 17,890 条有效）", delta: "2–11月实测", deltaType: "lime",
         series: [55,55,63,67,91,78,145,130,309,406], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#0055B2",
-        tip: "统计 2026 年 2–11 月四园真实游记与评论，已剔除 2,339 条广告、代购及无关闲聊。底部折线为每月发帖总数。" },
+        tip: "统计 2026 年 2–11 月四园真实帖文与评论，已剔除 2,339 条广告、代购及无关闲聊。底部折线为每月发帖总数。" },
       { label: "游客综合满意度", val: "65.2 分", sub: "海洋 69.0 / 港迪 66.0 / 长隆 65.0 / 环球 63.2", delta: "海洋公园第一", deltaType: "green",
         series: [63.2, 67.0, 68.9, 65.5, 65.0, 67.9, 65.6, 67.8, 66.8, 62.3], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#047A40",
-        tip: "满分 100 分，60 分为及格线（好差评抵消）；按帖评点赞/收藏互动热度赋权汇总。底部折线为每月满意度均分。" },
+        tip: "满分 100 分，60 分为及格线（代表好评与差评刚好抵消，低于 60 分即负面评价影响超过正面评价）；按帖评点赞/收藏互动热度赋权汇总。底部折线为每月满意度均分。" },
       { label: "低于 60 分及格线项数", val: "6 项不及格", sub: "海洋 0 项｜三大竞品在「排队」与「天气」均不及格", delta: "海洋唯一全达标", deltaType: "red",
         visualType: "pills", footText: "共 4 园 × 5 维 = 20 项体验对标",
         pills: [
@@ -2111,10 +2111,10 @@ const PARK_STATS = {
     kpis: [
       { label: "海洋公园有效样本", val: "467 帖", sub: "3,390 条评论（剔除噪音后 455 有效帖 / 2,943 有效评）", delta: "2–11月实测", deltaType: "blue",
         series: [18,16,16,14,26,28,47,41,60,53], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#0055B2",
-        tip: "统计 2026 年 2–11 月海洋公园真实小红书游记与评论，底部折线为每月真实发帖篇数。" },
+        tip: "统计 2026 年 2–11 月海洋公园真实小红书帖文与评论，底部折线为每月真实发帖篇数。" },
       { label: "入园实测满意度", val: "69.0 分", sub: "宣传预期 82.3 → 入园实测 69.0｜四园最高且 5 维全及格", delta: "四园最高 · 全达标", deltaType: "green",
         series: [63.2, 75.4, 67.3, 71.1, 66.1, 70.6, 70.7, 73.5, 71.9, 66.4], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#047A40",
-        tip: "满分 100 分，60 分为及格线；海洋公园综合满意度 69.0 分位列四园第一。" },
+        tip: "满分 100 分，60 分为及格线（代表好评与差评刚好抵消，低于 60 分即负面评价影响超过正面评价）；海洋公园综合满意度 69.0 分位列四园第一。" },
       { label: "需重点关注短板", val: "60.9 / 62.4", sub: "天气 60.9(贴近及格线) · 餐饮 62.4(四园最低) · 路线落差 -20.6", delta: "餐饮与动线待补强", deltaType: "warn",
         visualType: "pills", footText: "海洋公园五维实测分（全部 ≥ 60 分）",
         pills: [
@@ -2140,7 +2140,7 @@ const PARK_STATS = {
     kpis: [
       { label: "香港迪士尼有效样本", val: "540 帖", sub: "2,797 条评论｜秋假档期发帖占 36.5%（11月单月 155 帖）", delta: "11月讨论激增", deltaType: "rose",
         series: [18,12,24,21,25,15,40,27,77,155], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#db2777",
-        tip: "统计 2–11 月香港迪士尼真实小红书游记与评论，11 月秋假期间讨论热度明显冲高。" },
+        tip: "统计 2–11 月香港迪士尼真实小红书帖文与评论，11 月秋假期间讨论热度明显冲高。" },
       { label: "入园实测满意度", val: "66.0 分", sub: "宣传预期 76.8 → 入园实测 66.0｜餐饮(66.5)与路线(67.3)第一", delta: "落差 -10.8 分", deltaType: "warn",
         series: [67.7, 69.3, 66.2, 68.4, 67.0, 69.0, 65.8, 68.5, 69.5, 62.1], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#db2777",
         tip: "香港迪士尼综合满意度位居第二（66.0 分），但 11 月受秋假大客流排队拖累跌至 62.1 分。" },
@@ -2169,7 +2169,7 @@ const PARK_STATS = {
     kpis: [
       { label: "环球影城有效样本", val: "499 帖", sub: "6,923 条评论（剔除噪音后 496 有效帖 / 6,092 有效评）", delta: "单帖互动最高", deltaType: "indigo",
         series: [11,12,17,16,24,19,23,31,63,38], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#6366f1",
-        tip: "统计 2–11 月环球影城真实小红书游记与评论，单帖平均讨论量居四园之首。" },
+        tip: "统计 2–11 月环球影城真实小红书帖文与评论，单帖平均讨论量居四园之首。" },
       { label: "入园实测满意度", val: "63.2 分", sub: "宣传预期 69.9 → 入园实测 63.2｜受排队拖累居四园末位", delta: "落差 -6.7 分", deltaType: "warn",
         series: [60.3, 68.3, 72.2, 62.8, 63.7, 66.3, 63.1, 64.9, 62.6, 61.2], labels: ["2月","3月","4月","5月","6月","7月","8月","9月","10月","11月"], color: "#6366f1",
         tip: "受排队时长与北方严寒/雨雾天气影响，实测综合满意度为 63.2 分。" },
@@ -2234,8 +2234,8 @@ const EXP_DATA = {
 const EVENTS = [
   { id: "ev1", idx: 6, label: "暑期高温与客流承压", date: "8月", badge: "暑期旺季", detail: "8 月暑期高客流叠加高温暴晒，长隆(62.7)、环球(63.1)、港迪(65.8)月度口碑均明显回落；海洋公园靠室内展馆缓冲稳居 70.7 分。" },
   { id: "ev2", idx: 7, label: "9月错峰口碑高点", date: "9月", badge: "错峰红利", detail: "开学错峰后四园排队压力骤降，9 月综合均分反弹至 67.8 分，海洋公园攀升至 73.5 分，长隆(68.1)与港迪(68.5)同步回暖。" },
-  { id: "ev3", idx: 8, label: "万圣节/哈啰喂波峰", date: "10月", badge: "节庆峰值", detail: "国庆+哈啰喂拉动 10 月声量翻倍（海洋 60 帖 / 港迪 77 帖），海洋公园(71.9)与港迪(69.5)节庆口碑亮眼，但鬼屋套票定价争议凸显。" },
-  { id: "ev4", idx: 9, label: "11月秋假爆发与红线分化", date: "11月", badge: "秋假大考", detail: "秋假窗口占长隆 49.1%、港迪 36.5% 帖文，排队暴涨将港迪(62.1)、长隆(61.8)、环球(61.2)压至红线边缘；海洋公园稳守 66.4 分四园第一。" }
+  { id: "ev3", idx: 8, label: "国庆/万圣节波峰", date: "10月", badge: "节庆峰值", detail: "国庆+万圣节拉动 10 月帖文数量翻倍（海洋 60 帖 / 港迪 77 帖），海洋公园(71.9)与港迪(69.5)节庆口碑亮眼，但鬼屋套票定价争议凸显。" },
+  { id: "ev4", idx: 9, label: "11月秋假爆发", date: "11月", badge: "秋假大考", detail: "秋假窗口占长隆 49.1%、港迪 36.5% 帖文，排队暴涨将港迪(62.1)、长隆(61.8)、环球(61.2)评分拉低；海洋公园稳守 66.4 分四园第一。" }
 ];
 
 const PERSONA_WEEKDAY_DATA = [
@@ -3101,7 +3101,7 @@ function renderProjectionChart() {
   const pathOf = (arr, yFn) => arr.map((v, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yFn(v).toFixed(1)}`).join(" ");
 
   if (pk === "all") {
-    if (descEl) { descEl._scText = undefined; descEl.textContent = "2–11 月四园真实游记发帖篇数同图对比；下方汇总 10–11 月秋假档期占比"; }
+    if (descEl) { descEl._scText = undefined; descEl.textContent = "2–11 月四园真实帖文发帖篇数同图对比；下方汇总 10–11 月秋假档期占比"; }
     const maxV = Math.ceil(Math.max(...parkDefs.flatMap(p => p.vals)) * 1.12);
     const yAt = (v) => padT + (1 - v / maxV) * (H - padT - padB);
     const curves = parkDefs.map(p => {
@@ -3180,7 +3180,7 @@ function renderOverviewInsights() {
 
   if (pk === "op") {
     titleEl.textContent = "海洋公园 · 核心运营诊断";
-    descEl.textContent = "基于 467 篇游记与 3,390 条评论（剔除噪音后 3,398 条有效反馈）";
+    descEl.textContent = "基于 467 篇帖文与 3,390 条评论（剔除噪音后 3,398 条有效反馈）";
     box.innerHTML = `
       <div class="insight-item is-pos"><div class="insight-head">1. 综合满意度 69.0 分四园第一，唯一 5 项全及格</div><div class="insight-body">项目演艺 72.5 分领跑四园；排队(61.5)与天气(60.9)为四园唯一全部及格的园区（三大竞品均跌破 60 分）。</div></div>
       <div class="insight-item is-warn"><div class="insight-head">2. 两大短板：路线落差 -20.6 分 &amp; 餐饮 62.4 分垫底</div><div class="insight-body">路线预期 84.6 → 实测 64.0（绕远/暴走累），餐饮预期 77.3 → 实测 62.4（57条差评聚焦贵与套票），亟需懒人动线卡与透明含餐套票。</div></div>
@@ -3190,7 +3190,7 @@ function renderOverviewInsights() {
 
   if (pk === "hkdl") {
     titleEl.textContent = "香港迪士尼 · 核心运营诊断";
-    descEl.textContent = "基于 540 篇游记与 2,797 条评论（剔除噪音后 3,160 条有效反馈）";
+    descEl.textContent = "基于 540 篇帖文与 2,797 条评论（剔除噪音后 3,160 条有效反馈）";
     box.innerHTML = `
       <div class="insight-item is-neg"><div class="insight-head">1. 两项不及格：排队 58.9 分 + 天气 58.2 分</div><div class="insight-body">排队 192 条差评(1,793赞)集中于清场故障、官网购票与安检暴晒；夏季闷热与雷雨取消烟花持续拉低天气满意度。</div></div>
       <div class="insight-item is-accent"><div class="insight-head">2. 餐饮(66.5 分)与路线(67.3 分)双居四园第一</div><div class="insight-body">探索家餐厅、毛绒周边与清晰地图攻略口碑稳健；提问率 39.2% 四园最高，11 月秋假单月发帖激增至 155 篇。</div></div>
@@ -3200,7 +3200,7 @@ function renderOverviewInsights() {
 
   if (pk === "us") {
     titleEl.textContent = "环球影城 · 核心运营诊断";
-    descEl.textContent = "基于 499 篇游记与 6,923 条评论（剔除噪音后 6,588 条有效反馈）";
+    descEl.textContent = "基于 499 篇帖文与 6,923 条评论（剔除噪音后 6,588 条有效反馈）";
     box.innerHTML = `
       <div class="insight-item is-neg"><div class="insight-head">1. 两项不及格拉低综合至 63.2 分：天气 58.0 &amp; 排队 59.0</div><div class="insight-body">严寒室外停运与雨雾触发 175 条天气差评；排队 495 条差评累计 1.32 万赞，综合满意度居四园末位。</div></div>
       <div class="insight-item is-warn"><div class="insight-head">2. 餐饮实测反超预期（+1.7 分），但热门区拥挤吐槽重</div><div class="insight-body">项目演艺 66.7 分高赞差评集中于马里奥区拥挤；餐饮因预期低(64.0)且餐券划算，实测反升至 65.7 分。</div></div>
@@ -3210,7 +3210,7 @@ function renderOverviewInsights() {
 
   if (pk === "cl") {
     titleEl.textContent = "珠海长隆 · 核心运营诊断";
-    descEl.textContent = "基于 470 篇游记与 5,143 条评论（剔除噪音后 4,744 条有效反馈）";
+    descEl.textContent = "基于 470 篇帖文与 5,143 条评论（剔除噪音后 4,744 条有效反馈）";
     box.innerHTML = `
       <div class="insight-item is-neg"><div class="insight-head">1. 两项不及格：排队 58.8 分 + 天气 58.0 分</div><div class="insight-body">秋假人流暴涨致排队跌至 58.8 分（102 条差评 / 3,986赞）；高温暴晒与降雨停烟花拖累天气得分。</div></div>
       <div class="insight-item is-warn"><div class="insight-head">2. 餐饮定价心理落差 -21.5 分（84.5 → 63.0）</div><div class="insight-body">酒景套票种草帖把预期拉高至 84.5 分，但动物喂食收费、3 岁儿童票与园内餐饮物价吐槽引发 9,885 赞共鸣。</div></div>
@@ -3219,11 +3219,11 @@ function renderOverviewInsights() {
   }
 
   titleEl.textContent = "海洋公园管理层核心洞察";
-  descEl.textContent = "基于内地及大湾区 17,890 条真实帖评对标的 3 个行动抓手";
+  descEl.textContent = "基于内地及大湾区 17,890 条真实帖评对标的 3 个行动建议";
   box.innerHTML = `
-    <div class="insight-item is-pos"><div class="insight-head">1. 唯一全及格王牌：综合 69.0 分，排队(61.5)+天气(60.9)双达标</div><div class="insight-body">三大竞品排队与天气全部跌破 60 分及格线（58.0–59.0）；海洋公园结合<strong>天气预报 + 实时排队</strong>可精准承接怕晒怕排队的亲子客。</div></div>
-    <div class="insight-item is-warn"><div class="insight-head">2. 优先补齐短板：收敛路线落差(-20.6) &amp; 改善餐饮(62.4 垫底)</div><div class="insight-body">海洋公园餐饮低于港迪(66.5)与环球(65.7)，且套票讨论仅 15.2%；建议推明码标价<strong>门票+含餐券套票</strong>并配发“缆车+海洋列车”省力路线卡。</div></div>
-    <div class="insight-item is-accent"><div class="insight-head">3. 放大 72.5 分熊猫/项目口碑，主攻大湾区跨境亲子增量</div><div class="insight-body">海洋公园项目体验 <strong>72.5 分</strong>四园第一、评论提问率 32.8%，但亲子跨境仅 13.5%（港迪 26.5% / 长隆 36.5%），主推<strong>高铁+周中错峰亲子套票</strong>增长空间最大。</div></div>`;
+    <div class="insight-item is-pos"><div class="insight-head">1. 发挥现有优势：整体满意度领先，排队与天气体验表现突出</div><div class="insight-body">海洋公园综合满意度达69.0分，位居四园第一；排队体验（61.5分）和天气体验（60.9分）均优于三个竞争乐园；海洋公园结合<strong>天气预报 + 实时排队</strong>可吸引怕晒怕排队的亲子客。</div></div>
+    <div class="insight-item is-warn"><div class="insight-head">2. 优先改善两大问题：游园路线与餐饮体验</div><div class="insight-body">海洋公园的游园路线评价比帖文预期低20.6分，餐饮满意度仅62.4分，为四园最低。建议优化路线指引，并推出价格透明的<strong>门票及餐饮组合套票</strong>，提升游客体验。</div></div>
+    <div class="insight-item is-accent"><div class="insight-head">3. 发挥熊猫/项目口碑，吸引大湾区跨境亲子游客</div><div class="insight-body">海洋公园项目体验 <strong>72.5 分</strong>，位居四园第一，但跨境亲子游客出行占比仅 13.5%（港迪 26.5% / 长隆 36.5%），建议重点推广大熊猫及特色游乐项目，并结合<strong>高铁交通和周中错峰优惠</strong>。</div></div>`;
 }
 
 function fmtW(v) {
@@ -3250,7 +3250,7 @@ function renderOverviewExpMatrix() {
     let totalRedlines = 0;
     parks.forEach(p => EXP_DATA[p.key].forEach(d => { if (d.cScore < 60) totalRedlines++; }));
     setTxt("ovExpTitleText", "园内体验与情绪落差：及格线速览表（四园对标）");
-    setTxt("ovExpDesc", "一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；点击右侧按钮可看详情与原声");
+    setTxt("ovExpDesc", "一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；点击右侧按钮可查看详情");
     setBadge("ovExpBadge", "tag tag-red", `${totalRedlines}项低于60分`);
 
     const rowsHtml = dims.map((dim, idx) => {
