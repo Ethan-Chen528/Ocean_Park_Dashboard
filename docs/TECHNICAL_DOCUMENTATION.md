@@ -1,6 +1,6 @@
 # 香港海洋公园四园竞争情报系统技术规格与工程交付白皮书
 
-> **文档对齐基准**：GitHub `main` 分支（`ocean_park_dashboard_sample_V1.html` · 5,640 行）  
+> **文档对齐基准**：GitHub `main` 分支（`ocean_park_dashboard_sample_V1.html` · 5,345 行）  
 > **覆盖范畴**：多源社媒与百度指数采集治理、模块一客群画像、模块二行前顾虑与百度热搜计算、模块三园内体验与情绪落差（Antigravity 双阶段语义模型 + ECB WP No. 3276 对数阻尼加权）、模块四双轨日历与未来 7 日挤迫度推算模型、单文件 HTML 确定性注入架构、以及 `frontend-slides` × `unslop` 视觉工程规范与运维手册。  
 > **核心工程原则**：`100% VERIFIED_REAL`（实测零伪造、零占位） · `Zero Runtime Dependency`（单文件自包含前端） · `Human-in-the-Loop Audit`（全口径透明可复算）。
 
@@ -62,8 +62,8 @@ flowchart TD
     end
 
     subgraph L5["Layer 5: 单文件 HTML 确定性注入与去 AI 感前端工程 (Frontend Craft)"]
-        E1["update_dashboard_html.py & build_search_index_sample.py 锚点断言注入 (5,640 LOC)"]
-        E2["六大视图 + 四园及格线速览表 + 堆叠条胶囊提示 + 日历钉住浮层 + 内联文案校对器"]
+        E1["update_dashboard_html.py & build_search_index_sample.py 锚点断言注入 (5,345 LOC)"]
+        E2["六大视图 + 四园及格线速览表 + 堆叠条胶囊提示 + 日历钉住浮层 + 原声明细穿透"]
         E3["frontend-slides 16:9 高管汇报舞台 × unslop 九轮去 AI 味精修"]
     end
 
@@ -78,7 +78,7 @@ flowchart TD
 | **ETL 与批处理引擎** | Python 3.9/3.10+（兼容标准库 `csv/json/re/zipfile` 及 `pandas/numpy` 分析管线） | 主干同步脚本采用零第三方重依赖标准库确保跨机即跑；支持中文数量缩写解析、缺省填补、唯一键映射与纯标准库 10-Sheet OOXML Excel 直写 |
 | **语义理解与归因** | **Antigravity 模型**（双阶段结构化 JSON 推理 + Checkpoint 流控） | 承担 20,229 条全量情绪打标、离题过滤及五维“具体设施+情绪词”Top 2–3 同义归并，精准攻克粤语、网络热梗、反讽与转折句式 |
 | **统计与预测算法** | **ECB WP No. 3276 对数阻尼加权**、乘性客流因子模型、PPML 计数回归校准框架 | 平衡社媒帕累托长尾极值；将日历、分地区学段校假、竞品情景与 HKO 天气统一转化为首次过闸人次并映射至历史百分位标尺 |
-| **前端交互与简报** | 原生 HTML5 / CSS3 / ES6 + 手写 SVG + `frontend-slides` × `unslop` | 5,640 行单文件自包含交付，毫秒级切换园区与简/繁粤语，内置 `1920×1080` 高管简报、浏览器文案编辑器与离线快照降级保护 |
+| **前端交互与简报** | 原生 HTML5 / CSS3 / ES6 + 手写 SVG + `frontend-slides` × `unslop` | 5,345 行单文件自包含只读生产交付，毫秒级切换园区与简/繁粤语，内置 `1920×1080` 高管简报、原声明细检索与离线快照降级保护 |
 
 ---
 
@@ -365,7 +365,7 @@ $$
 
 ## 7. 单文件 HTML 看板工程架构与最新交互子系统
 
-主看板 `ocean_park_dashboard_sample_V1.html`（共 **5,640 行**）坚持无外部框架、无构建步骤的单文件自包含架构，双击即可离线运行：
+主看板 `ocean_park_dashboard_sample_V1.html`（共 **5,345 行**）坚持无外部框架、无构建步骤的单文件自包含架构，双击即可离线运行：
 
 1. **Python 锚点断言幂等同步**：
    - `m3_sentiment_pipeline/update_dashboard_html.py` 通过 `replace_exact()` 强制校验目标代码段全局唯一匹配（`count != 1` 立即抛错中止），一次性同步 `EXP_DATA`、`PARK_STATS`、`SLIDES`、`RAW_POSTS`、`RAW_COMMENTS` 与 6 步审计抽屉说明；
@@ -375,8 +375,8 @@ $$
    - 单园视图为 100% 堆叠条绑定事件委托极简胶囊提示（`initStackedBarTooltip`），悬停任意绿/灰/红分段即时浮现精确加权百分比，并对 `12%` 及以上分段内联补齐 `%` 后缀。
 3. **日历浮动详情卡片与点击钉住（`#calDayPop`）**：
    - 主园日历与「香港市区其他节日庆典」面板共享定位浮层 `#calDayPop`：指针悬停进入轻量预览态（`role="tooltip"`），点击日期锁定为固定对话框（`role="dialog"`，方便打开截图工具或滚动阅读长条官方档期说明），按 `Esc` 或点击空白处解除固定。
-4. **简 / 繁粤语实时切换（`localizeDOM`）与浏览器内联文案编辑器（`#editToolbar`）**：
-   - 全站统一全角中文标点规范，支持简体与地道港式繁体粤语毫秒级切换；开启编辑模式后可直接点击安全文本叶节点修改文案，一键固化至 `BAKED_TEXT_OVERRIDES` 导出新版独立 HTML 及修改日志 JSON。
+4. **简 / 繁粤语实时切换（`localizeDOM`）与纯净只读生产态收口（`a63ffe9`）**：
+   - 全站统一全角中文标点规范，支持简体与地道港式繁体粤语毫秒级切换；开发审校期曾使用的浮动内联文案编辑栏在全站文案定稿后已于提交 `a63ffe9` 彻底剥离，交付纯净防误触的高管只读版本。
 
 ---
 
@@ -396,7 +396,7 @@ $$
 
 ```text
 Ocean_Park_Dashboard/
-├── ocean_park_dashboard_sample_V1.html         # 前端主交付件（5,640 行单文件综合监控与汇报看板）
+├── ocean_park_dashboard_sample_V1.html         # 前端主交付件（5,345 行单文件综合监控与汇报看板）
 ├── m3_sentiment_pipeline/
 │   ├── prepare_dataset.py                      # 阶段一：四园原始/清洗 CSV 对齐与标准化 JSONL 生成
 │   ├── llm_score_workflow.py                   # 阶段二：Antigravity 模型并发打标、断点缓存与折半重试
@@ -472,9 +472,9 @@ Ocean_Park_Dashboard/
    # 在 search_index_sample/templates/*.csv 增补最新日期行（或填入 gtrends_hk 列）后执行：
    python3 search_index_sample/scripts/build_search_index_sample.py
    ```
-3. **导出未来 7 日挤迫度因子明细与页面文案定稿**：
+3. **导出未来 7 日挤迫度因子明细与发布前回归核验**：
    - 打开 `ocean_park_dashboard_sample_V1.html` →「方法、小红书口径与数据导出」抽屉 → 选择数据情景（圣诞模拟 / 夏季模拟 / 当前 HKO）与竞品情景（`×0.92 / ×1.00 / ×1.08`）→ 点击「导出七日因子 CSV」获取完整因子拆解表；
-   - 点击顶栏「编辑文案」直接润色网页或简报文字，点击「保存并导出 HTML」生成定稿单文件。
+   - 发布前依次轮巡五个园区切页、简体/繁体粤语切换、深浅色主题及 16:9 汇报视图，确认所有图表与审计抽屉口径一致。
 
 ---
 
