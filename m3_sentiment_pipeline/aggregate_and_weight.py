@@ -254,8 +254,8 @@ def main():
                 "negLikes": ca["neg_likes"],
                 "pAvgConf": pa["avg_conf"],
                 "cAvgConf": ca["avg_conf"],
-                "top_pos_samples": top_pos_reasons,
-                "top_neg_samples": top_neg_reasons,
+                "top_pos_reasons": top_pos_reasons,
+                "top_neg_reasons": top_neg_reasons,
             })
         summary["exp_data"][pk] = exp_rows
 

@@ -8,7 +8,7 @@
 
 ## 核心特性与工程亮点
 
-- **零依赖单文件即开即用（Zero-Build Single HTML）**：主看板 [`ocean_park_dashboard_sample_V1.html`](./ocean_park_dashboard_sample_V1.html)（5,345 行）内聚全部样式、原生 SVG 图表、核验快照与状态机，无需启动后端或安装前端依赖，浏览器双击即可离线运行。
+- **零依赖单文件即开即用（Zero-Build Single HTML）**：主看板 [`ocean_park_dashboard.html`](./ocean_park_dashboard.html)（5,345 行）内聚全部样式、原生 SVG 图表、核验快照与状态机，无需启动后端或安装前端依赖，浏览器双击即可离线运行。
 - **宣传预期 vs 入园实测双轨解耦**：将小红书游记（行前种草预期，1,902 有效帖）与评论区（入园实测口碑，15,988 有效评）在五大核心体验维度上逐项对标，精准量化心理落差（Gap）。
 - **Antigravity 双阶段语义引擎 + ECB 对数阻尼加权**：
   - 逐条识别粤语口语、阴阳怪气反讽与“先夸后贬（但是/但係）”转折结构，自动剥离 **2,339 条（11.6%）** 代购、拼车与换票噪声；
@@ -25,7 +25,7 @@
 
 | 入口文件 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| [**`ocean_park_dashboard_sample_V1.html`**](./ocean_park_dashboard_sample_V1.html) | 主交互看板 | 下载后用现代浏览器（Chrome / Edge / Safari）直接双击打开；支持六大业务视图切换、汇报视图、口径审计抽屉与数据导出 |
+| [**`ocean_park_dashboard.html`**](./ocean_park_dashboard.html) | 主交互看板 | 下载后用现代浏览器（Chrome / Edge / Safari）直接双击打开；支持六大业务视图切换、汇报视图、口径审计抽屉与数据导出 |
 | [**`docs/TECHNICAL_DOCUMENTATION.md`**](./docs/TECHNICAL_DOCUMENTATION.md) | 系统技术白皮书 | 详述数据采集与渠道治理、M1–M4 数学公式、Antigravity 生产级双阶段 Prompt、数据字典（Schema）、`unslop` 九轮视觉重构与学术文献索引 |
 | [**`docs/technical_briefing_slides.html`**](./docs/technical_briefing_slides.html) | 16:9 技术架构简报 | 12 页瑞士工程蓝图风交互式技术简报（支持方向键翻页、`G` 页面总览、`N` 口播提示、`E` 内联改字与矢量 PDF 打印） |
 | [**`docs/2026圣诞节节庆营销对照.md`**](./docs/2026圣诞节节庆营销对照.md) | 专项研究底稿 | 香港旅发局三大冬日小镇、核心商圈装置及四园 2026 已公布冬季档期核验对照 |
@@ -61,7 +61,7 @@ flowchart LR
 
 ```text
 Ocean_Park_Dashboard/
-├── ocean_park_dashboard_sample_V1.html          # 单文件自包含主看板（核心交付件）
+├── ocean_park_dashboard.html          # 单文件自包含主看板（核心交付件）
 ├── docs/
 │   ├── TECHNICAL_DOCUMENTATION.md               # 系统技术规格与工程维护白皮书
 │   ├── technical_briefing_slides.html           # 12 页 16:9 交互式技术架构简报
@@ -73,10 +73,10 @@ Ocean_Park_Dashboard/
 │   ├── update_dashboard_html.py                 # 唯一块断言注入主看板 HTML 常量与审计口径
 │   ├── m3_llm_scored_all_20229.csv              # 20,229 条全量带标与加权明细表
 │   └── m3_aggregated_summary.json               # 四园五维聚合指标与月度趋势交换件
-├── search_index_sample/                         # 百度搜索指数实测数据包与同步脚本
+├── search_index/                                # 百度搜索指数实测数据包与同步脚本
 │   ├── config/keyword_registry.csv              # 四园核心词与 8 个门票/攻略意图词核验清单
 │   ├── templates/                               # 180天日级指数、34省地域、TGI 及 20省秋假明细
-│   └── scripts/build_search_index_sample.py     # 一键重算并刷新主看板 SEARCH_INDEX_SNAPSHOT
+│   └── scripts/build_search_index.py            # 一键重算并刷新主看板 SEARCH_INDEX_SNAPSHOT
 ├── 海洋公园/                                     # 香港海洋公园清洗数据集与 Excel 分析底稿
 ├── 迪士尼/                                       # 香港迪士尼清洗数据集、词库与汇总脚本
 ├── 环球影城/                                     # 环球影城清洗分析管线、双语看板与标准 Prompt
@@ -103,8 +103,8 @@ python3 m3_sentiment_pipeline/update_dashboard_html.py
 
 ### 2. 更新百度搜索指数与日历窗口快照
 ```bash
-# 在 search_index_sample/templates/*.csv 增补最新实测行后执行：
-python3 search_index_sample/scripts/build_search_index_sample.py
+# 在 search_index/templates/*.csv 增补最新实测行后执行：
+python3 search_index/scripts/build_search_index.py
 ```
 
 ---
@@ -112,4 +112,4 @@ python3 search_index_sample/scripts/build_search_index_sample.py
 ## 数据口径与合规声明
 
 - **实测透明原则**：Facebook / Instagram 因清洗后有效长文本游客评价不足以支撑五维月度细分而暂不纳入；Google Trends 香港区因 `HTTP 429` 限流在模板中诚实留空（预留 `gtrends_hk` 热插拔列），绝不使用估算或随机数据填充。
-- **隐私与研究声明**：所有入库社媒文本均已移除用户昵称与作者哈希；未来 7 日挤迫度倍率与百分位锚点为公开资料示范配置，正式投产须结合园区历史首次过闸数据进行 PPML 回归校准。
+- **隐私与研究声明**：所有入库社媒文本均已移除用户昵称与作者哈希；未来 7 日挤迫度倍率与百分位锚点为公开资料初始基准配置，正式投产须结合园区历史首次过闸数据进行 PPML 回归校准。

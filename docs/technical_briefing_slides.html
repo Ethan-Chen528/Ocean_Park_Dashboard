@@ -8,7 +8,7 @@
   /* ==========================================================================
      OCEAN PARK INTELLIGENCE · SYSTEM TECHNICAL SPECIFICATION BRIEFING
      Style: Swiss Precision Blueprint (frontend-slides 1920x1080 + unslop 9-Pass)
-     Aligned with main (ocean_park_dashboard_sample_V1.html · 5,345 LOC)
+     Aligned with main (ocean_park_dashboard.html · 5,345 LOC)
      ========================================================================== */
   :root {
     --bg: #f4f6f9;
@@ -430,7 +430,7 @@ const SLIDES = [
       <div class="bp-card rev d1" style="flex:1;justify-content:space-between;padding:26px 30px;">
         <div class="bp-card-hdr">
           <span>SYSTEM PIPELINE SCHEMATIC // FIVE-LAYER DETERMINISTIC WORKFLOW</span>
-          <span>ocean_park_dashboard_sample_V1.html (5,345 LOC)</span>
+          <span>ocean_park_dashboard.html (5,345 LOC)</span>
         </div>
         <div class="grid-5" style="flex:1;align-items:stretch;">
           <div style="border:1px solid var(--line);background:var(--surface-subtle);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;">
@@ -871,7 +871,7 @@ op (467p/3,390c) + hkdl (540p/2,797c) + us (499p/6,923c) + cl (470p/5,143c)
                   <tr><th>历史分位基准</th><th class="num">P10 (清闲)</th><th class="num">P50 (中位舒适)</th><th class="num">P80 (高客流线)</th><th class="num">P95 (峰值上限)</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>示范首次过闸人次</td><td class="num">2,500 人</td><td class="num">5,600 人</td><td class="num">7,000 人</td><td class="num">9,000 人</td></tr>
+                  <tr><td>基准首次过闸人次</td><td class="num">2,500 人</td><td class="num">5,600 人</td><td class="num">7,000 人</td><td class="num">9,000 人</td></tr>
                   <tr class="hl"><td>对应图上挤迫度分</td><td class="num">20 分</td><td class="num">60 分</td><td class="num" style="color:var(--red);">80 分</td><td class="num">100 分</td></tr>
                 </tbody>
               </table>
@@ -883,11 +883,11 @@ Score = 20 + (60 - 20) × (3000 - 2500) / (5600 - 2500) = 26.45... ──► <sp
 
           <div class="bp-card accent-top" style="justify-content:space-between;">
             <div>
-              <div class="bp-card-hdr"><span>CALENDAR, OWN EVENTS &amp; DISNEY SCENARIOS</span><span>OP_CROWD_DEMO_MODEL</span></div>
+              <div class="bp-card-hdr"><span>CALENDAR, OWN EVENTS &amp; DISNEY SCENARIOS</span><span>OP_CROWD_MODEL</span></div>
               <div class="bp-card-title" data-editable="true">日历因子、本园三档活动与迪士尼分流/联游试算</div>
               <table class="bp-table" style="margin-bottom:14px;">
                 <thead>
-                  <tr><th>因子类别</th><th>示范网页参数与互斥规则</th></tr>
+                  <tr><th>因子类别</th><th>当前页面参数与互斥规则</th></tr>
                 </thead>
                 <tbody>
                   <tr><td><strong>月份基准 (1–12月)</strong></td><td><code>5100, 5550, 5000, 5250, 5300, 5480, 5800, 6200, 5300, 5700, 5350, 5600</code></td></tr>
@@ -1010,7 +1010,7 @@ def <span class="kw">replace_exact</span>(src, old, new, label):
     assert src.count(old) == 1  <span class="cm"># 匹配次数 != 1 立即阻断，防脏写</span>
     return src.replace(old, new, 1)
 
-<span class="cm"># 2. 百度搜索指数与秋假快照注入 (build_search_index_sample.py)</span>
+<span class="cm"># 2. 百度搜索指数与秋假快照注入 (build_search_index.py)</span>
 /* __SEARCH_INDEX_SNAPSHOT_START__ */
 window.SEARCH_INDEX_SNAPSHOT = { ... };
 /* __SEARCH_INDEX_SNAPSHOT_END__ */</div>
@@ -1266,7 +1266,7 @@ python3 m3_sentiment_pipeline/aggregate_and_weight.py
 python3 m3_sentiment_pipeline/update_dashboard_html.py</div>
               <div style="font-size:13.5px;color:var(--muted);line-height:1.5;" data-editable="true">若需调整收藏加权倍数（默认 1.5），直接修改 <code>aggregate_and_weight.py</code> 中的 <code>calc_weight()</code> 后重跑步骤 3 即可。</div>
             </div>
-            <div style="font-family:var(--font-mono);font-size:12px;color:var(--cobalt);font-weight:600;padding-top:10px;border-top:1px solid var(--line-light);">TARGET: ocean_park_dashboard_sample_V1.html</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--cobalt);font-weight:600;padding-top:10px;border-top:1px solid var(--line-light);">TARGET: ocean_park_dashboard.html</div>
           </div>
 
           <div class="bp-card ink-top" style="justify-content:space-between;">
@@ -1275,7 +1275,7 @@ python3 m3_sentiment_pipeline/update_dashboard_html.py</div>
               <div class="bp-card-title" data-editable="true">热搜更新、挤迫度导出与定稿</div>
               <div class="code-box" style="font-size:12.2px;margin-bottom:12px;">
 <span class="cm"># 追加 templates/search_index_*.csv 后同步</span>
-python3 search_index_sample/scripts/build_search_index_sample.py</div>
+python3 search_index/scripts/build_search_index.py</div>
               <ul class="bp-list" style="gap:8px;font-size:13.8px;">
                 <li data-editable="true"><strong>挤迫度因子导出</strong>：打开口径抽屉切换圣诞/夏季/HKO 与竞品情景，一键下载 <code>ocean_park_crowd_*.csv</code>。</li>
                 <li data-editable="true"><strong>回归核验发布</strong>：轮巡五切页零空值、简繁粤切换、深浅色对比度、16:9 简报缩放与抽屉数字一致性。</li>
@@ -1303,7 +1303,7 @@ python3 search_index_sample/scripts/build_search_index_sample.py</div>
       <div class="slide-foot-strip rev d2">
         <div class="sf-cell"><span class="sf-lbl">技术白皮书路径</span><span class="sf-val cobalt">docs/TECHNICAL_DOCUMENTATION.md</span></div>
         <div class="sf-cell"><span class="sf-lbl">技术简报路径</span><span class="sf-val cobalt">docs/technical_briefing_slides.html</span></div>
-        <div class="sf-cell"><span class="sf-lbl">主看板交付物</span><span class="sf-val green">ocean_park_dashboard_sample_V1.html</span></div>
+        <div class="sf-cell"><span class="sf-lbl">主看板交付物</span><span class="sf-val green">ocean_park_dashboard.html</span></div>
         <div class="sf-cell"><span class="sf-lbl">仓库主线对齐状态</span><span class="sf-val green">MAIN SYNCED · VERIFIED</span></div>
       </div>
     `

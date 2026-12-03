@@ -657,12 +657,12 @@ def build_v3_excel_workbooks(
 
     s0b.set_row_height(2, 22)
     s0b.merge(2, 1, 2, 16)
-    s0b.set_cell(2, 1, "图 1：简体中文版四模块看板（dashboard_schemeA_sample.png）", style=3)
+    s0b.set_cell(2, 1, "图 1：简体中文版四模块看板（dashboard_schemeA.png）", style=3)
     s0b.fill_merged_style(2, 1, 2, 16, style=3)
 
     s0b.set_row_height(46, 22)
     s0b.merge(46, 1, 46, 16)
-    s0b.set_cell(46, 1, "圖 2：香港繁體粵語版四模組看板（dashboard_schemeA_sample_cantonese.png）", style=3)
+    s0b.set_cell(46, 1, "圖 2：香港繁體粵語版四模組看板（dashboard_schemeA_cantonese.png）", style=3)
     s0b.fill_merged_style(46, 1, 46, 16, style=3)
     s0b.set_cell(90, 1, " ", style=0)
 

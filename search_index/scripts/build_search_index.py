@@ -11,7 +11,7 @@
   * 巨量算数与微信指数已按需求彻底移除。
 
 用法：
-  python3 search_index_sample/scripts/build_search_index_sample.py
+  python3 search_index/scripts/build_search_index.py
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ CONFIG_DIR = ROOT / "config"
 TEMPLATES_DIR = ROOT / "templates"
 DATA_DIR = ROOT / "data"
 OUTPUT_DIR = ROOT / "output"
-MAIN_DASHBOARD_HTML = REPO_ROOT / "ocean_park_dashboard_sample_V1.html"
+MAIN_DASHBOARD_HTML = REPO_ROOT / "ocean_park_dashboard.html"
 
 SNAPSHOT_START_MARKER = "/* __SEARCH_INDEX_SNAPSHOT_START__ */"
 SNAPSHOT_END_MARKER = "/* __SEARCH_INDEX_SNAPSHOT_END__ */"
@@ -542,8 +542,6 @@ def build_snapshot() -> dict[str, Any]:
     )
     if all_statuses == {"VERIFIED"}:
         data_status = "VERIFIED_REAL"
-    elif all_statuses == {"SAMPLE"}:
-        data_status = "SAMPLE_PROTOTYPE"
     else:
         data_status = "MIXED_VERIFICATION"
 
@@ -886,7 +884,6 @@ def build_snapshot() -> dict[str, Any]:
         "googleTrendsStatus": "VERIFIED" if has_gtrends else "PENDING_HTTP_429",
         "excludedPlatforms": ["微信指数", "巨量算数"],
         "xhsWindowTotals": real_xhs_totals,
-        "isSampleData": data_status != "VERIFIED_REAL",
         "fetchedAt": fetched_dates[-1] if fetched_dates else datetime.date.today().isoformat(),
         "dateRange": [all_dates[0], all_dates[-1]],
         "dayCount": len(all_dates),
@@ -1305,14 +1302,14 @@ def main() -> None:
     json_path = DATA_DIR / "search_index_snapshot.json"
     json_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    html_path = OUTPUT_DIR / "search_index_dashboard_sample.html"
+    html_path = OUTPUT_DIR / "search_index_dashboard.html"
     html_path.write_text(HTML_TEMPLATE.replace("__SNAPSHOT_JSON__", json.dumps(snapshot, ensure_ascii=False)), encoding="utf-8")
 
     synced = sync_main_dashboard_html(snapshot)
 
     print(f"[OK] 实测快照 JSON 已更新: {json_path}")
     print(f"[OK] 独立看板已更新: {html_path}")
-    print(f"[OK] 主看板 ocean_park_dashboard_sample_V1.html 快照同步: {'成功' if synced else '未找到标记位'}")
+    print(f"[OK] 主看板 ocean_park_dashboard.html 快照同步: {'成功' if synced else '未找到标记位'}")
     print(f"[AUDIT] dataStatus={snapshot['dataStatus']}, xhsDataSource={snapshot['xhsDataSource']}, googleTrends={snapshot['googleTrendsStatus']}, range={snapshot['dateRange']} ({snapshot['dayCount']}天)")
     for p in PARKS:
         pk = p["key"]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Update ocean_park_dashboard_sample_V1.html with the new full-dataset (20,229 records)
+Update ocean_park_dashboard.html with the new full-dataset (20,229 records)
 LLM-scored & log-interaction-weighted Module 3 results across ALL linked sections:
   - EXP_DATA (with pWScore, cWScore, pN, cN, weighted pos/neu/neg, negCnt, negLikes, voice pills)
   - renderExperienceList & renderRadar (dual 0-100 + raw [-1.00, +1.00] display & sharper radar scale)
@@ -17,7 +17,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIPE_DIR = os.path.join(ROOT, "m3_sentiment_pipeline")
-HTML_PATH = os.path.join(ROOT, "ocean_park_dashboard_sample_V1.html")
+HTML_PATH = os.path.join(ROOT, "ocean_park_dashboard.html")
 SUMMARY_PATH = os.path.join(PIPE_DIR, "m3_aggregated_summary.json")
 SCORED_CSV_PATH = os.path.join(PIPE_DIR, "m3_llm_scored_all_20229.csv")
 
@@ -762,7 +762,7 @@ def main():
             scored_rows.append(r)
 
     # Always source from pristine pre-M3 backup if present (idempotent reruns)
-    bak_path = os.path.join(PIPE_DIR, "ocean_park_dashboard_sample_V1.pre_m3.bak.html")
+    bak_path = os.path.join(PIPE_DIR, "ocean_park_dashboard.pre_m3.bak.html")
     if os.path.exists(bak_path):
         html = open(bak_path, "r", encoding="utf-8").read()
     else:

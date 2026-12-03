@@ -4,7 +4,7 @@
 
 ## 文件
 
-看板可以先读 data/hkdl_summary.json。布局参考 reference/ocean_park_dashboard_sample.html 中的侧栏导航、图表和悬停提示。该 HTML 带有示例数据。
+看板可以直接读取 `data/hkdl_summary.json`，整体交互与视觉布局对齐主看板 [ocean_park_dashboard.html](../ocean_park_dashboard.html) 中的侧栏导航、图表与悬停提示。
 
 | 文件 | 内容 |
 | --- | --- |

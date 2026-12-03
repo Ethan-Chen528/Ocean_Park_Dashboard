@@ -1,5 +1,5 @@
 # 环球影城（Universal Studios）小红书舆情四模块标准分析报告 (v3.0)
-> **样本规模**：有效帖文 **$N_{\text{post}} = 499$** 篇，有效评论 **$N_{\text{comment}} = 6,923$** 条 | **可视化 Sample 图**：`/Users/ethan/Desktop/HKUST/Fall term/2nd half/Project/海洋公园/爬虫/output/dashboard_schemeA_sample.png` / **粤语版**：`/Users/ethan/Desktop/HKUST/Fall term/2nd half/Project/海洋公园/爬虫/output/dashboard_schemeA_sample_cantonese.png`
+> **样本规模**：有效帖文 **$N_{\text{post}} = 499$** 篇，有效评论 **$N_{\text{comment}} = 6,923$** 条 | **可视化看板图**：`/Users/ethan/Desktop/HKUST/Fall term/2nd half/Project/海洋公园/爬虫/output/dashboard_schemeA.png` / **粤语版**：`/Users/ethan/Desktop/HKUST/Fall term/2nd half/Project/海洋公园/爬虫/output/dashboard_schemeA_cantonese.png`
 
 ---
 

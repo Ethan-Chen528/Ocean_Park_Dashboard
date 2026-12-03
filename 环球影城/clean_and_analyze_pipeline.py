@@ -779,9 +779,9 @@ def generate_scheme_a_sample_visual(
         t = {
             "html_lang": "zh-HK",
             "font_family": '"PingFang HK", "PingFang SC", "Helvetica Neue", Arial, sans-serif',
-            "banner_h1": "環球影城小紅書輿情分析看板（四模組架構 粵語版 Sample v3.0）",
+            "banner_h1": "環球影城小紅書輿情分析看板（四模組架構 粵語版 v3.0）",
             "banner_p": "1.MECE客群畫像 × 2.遊前決策動因與轉化 × 3.園內體驗好中差與體驗得分 × 4.日曆假期篩選及香港天文台7日天氣",
-            "badge": f"樣本規模: {summary_kpis['n_posts']} 帖 / {summary_kpis['n_comments']:,} 留言 | 粵語版 Sample",
+            "badge": f"樣本規模: {summary_kpis['n_posts']} 帖 / {summary_kpis['n_comments']:,} 留言 | 粵語版 v3.0",
             "kpi1_title": "第一主客群: 暴走式遊玩(互斥)",
             "kpi1_sub": f"佔全量 {summary_kpis['sp_cov']*100:.1f}% (已識別客群39.8%)",
             "kpi2_title": "跨城/跨境旅客(軸2)",
@@ -891,9 +891,9 @@ def generate_scheme_a_sample_visual(
         t = {
             "html_lang": "zh-CN",
             "font_family": '"PingFang SC", "Helvetica Neue", Arial, sans-serif',
-            "banner_h1": "环球影城小红书舆情分析看板（四模块最终架构 Sample v3.0）",
+            "banner_h1": "环球影城小红书舆情分析看板（四模块分析架构 v3.0）",
             "banner_p": "1.MECE客群画像 × 2.游前决策动因与转化 × 3.园内体验好中差与体验得分 × 4.日历假期筛选与香港天文台7日天气",
-            "badge": f"样本规模: {summary_kpis['n_posts']} 帖 / {summary_kpis['n_comments']:,} 评 | Sample v3.0",
+            "badge": f"样本规模: {summary_kpis['n_posts']} 帖 / {summary_kpis['n_comments']:,} 评 | v3.0",
             "kpi1_title": "第一主客群: 暴走式游玩(互斥)",
             "kpi1_sub": f"占全量 {summary_kpis['sp_cov']*100:.1f}% (已标识客群39.8%)",
             "kpi2_title": "跨城/跨境旅居客(轴2)",
@@ -1838,11 +1838,11 @@ def main():
     # Step 4: Write CSVs
     cleaned_posts_csv = os.path.join(OUTPUT_DIR, "cleaned_universal_posts.csv")
     cleaned_comments_csv = os.path.join(OUTPUT_DIR, "cleaned_universal_comments.csv")
-    validation_sample_csv = os.path.join(OUTPUT_DIR, "sentiment_validation_sample_50.csv")
-    sample_html_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA_sample.html")
-    sample_png_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA_sample.png")
-    sample_yue_html_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA_sample_cantonese.html")
-    sample_yue_png_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA_sample_cantonese.png")
+    validation_sample_csv = os.path.join(OUTPUT_DIR, "sentiment_validation_audit_50.csv")
+    sample_html_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA.html")
+    sample_png_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA.png")
+    sample_yue_html_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA_cantonese.html")
+    sample_yue_png_path = os.path.join(OUTPUT_DIR, "dashboard_schemeA_cantonese.png")
     report_md_path = os.path.join(OUTPUT_DIR, "universal_studios_xhs_analysis_report.md")
 
     post_export_fields = [

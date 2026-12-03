@@ -31,7 +31,7 @@ COMMENTS_XLSX = "all_comments_dedup.xlsx"
 
 OUT_POSTS_CSV = "cleaned_chimelong_posts.csv"
 OUT_COMMENTS_CSV = "cleaned_chimelong_comments.csv"
-OUT_SAMPLE_CSV = "sentiment_validation_sample_50.csv"
+OUT_SAMPLE_CSV = "sentiment_validation_audit_50.csv"
 OUT_PNG_SC = "dashboard_chimelong_sc.png"
 OUT_PNG_HK = "dashboard_chimelong_hk.png"
 OUT_XLSX = "ThemePark_XHS_Analytics_Dashboard_2026.xlsx"

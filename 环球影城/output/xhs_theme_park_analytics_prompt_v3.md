@@ -89,10 +89,10 @@
 1. **清洗后数据文件（UTF-8-SIG CSV）**：
    - `cleaned_universal_posts.csv`（清洗后帖文明细）
    - `cleaned_universal_comments.csv`（清洗后评论明细）
-   - `sentiment_validation_sample_50.csv`（50 条情感人工复核抽样表）
+   - `sentiment_validation_audit_50.csv`（50 条情感人工复核抽样表）
 2. **双语高清可视化看板（PNG，1220px 宽 × 2x Retina）**：
-   - 简体中文版：`dashboard_schemeA_sample.png`（使用 `PingFang SC`）
-   - 香港繁體粵語版：`dashboard_schemeA_sample_cantonese.png`（使用 `PingFang HK` 与地道港式/粤语表达，如 `暴走式遊玩`、`遊前問嘢`、`買唔買快證`、`唔使排`、`落雨/凍` 等）
+   - 简体中文版：`dashboard_schemeA.png`（使用 `PingFang SC`）
+   - 香港繁體粵語版：`dashboard_schemeA_cantonese.png`（使用 `PingFang HK` 与地道港式/粤语表达，如 `暴走式遊玩`、`遊前問嘢`、`買唔買快證`、`唔使排`、`落雨/凍` 等）
    - **视觉自检**：生成后必须逐张读取图像检查，确保四周留白均匀、无文字重叠、无裁切或无头浏览器底部渲染错位。
 3. **动态 Excel 看板（纯标准库 OOXML `.xlsx`）**：
    - 包含 10 个 Sheet：
