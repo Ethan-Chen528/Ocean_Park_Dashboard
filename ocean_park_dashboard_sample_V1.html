@@ -724,16 +724,13 @@
   }
   .cal-dot-urban { background: var(--cal-school); }
   .cal-cell.urban-pause { box-shadow: inset 0 0 0 1px var(--warn); }
-  .cal-day-detail {
-    padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);
-    font-size: 12px; color: var(--text-muted); line-height: 1.55; min-height: 54px; max-height: min(36vh, 280px); overflow-y: auto;
-  }
-  .cal-day-detail.is-pinned, .cal-day-pop { border-color: var(--primary); }
   .cal-day-pop {
     position: fixed; z-index: 80; width: min(440px, calc(100vw - 24px)); max-height: min(70vh, 560px);
     overflow-y: auto; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border-strong);
     background: var(--surface); box-shadow: var(--shadow-md); font-size: 12px; color: var(--text-muted); line-height: 1.55;
   }
+  .cal-day-pop:not(.is-preview) { border-color: var(--primary); }
+  .cal-day-pop.is-preview { pointer-events: none; }
   .cal-day-pop[hidden] { display: none !important; }
   .cal-day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
   .cal-day-close {
@@ -743,7 +740,7 @@
   }
   .cal-day-close:hover { border-color: var(--border-strong); color: var(--text); }
   .cal-event-block { margin-top: 6px; padding: 8px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); }
-  .cal-day-detail .cal-event-block:first-of-type, .cal-day-pop .cal-event-block:first-of-type { margin-top: 0; }
+  .cal-day-pop .cal-event-block:first-of-type { margin-top: 0; }
   .cal-event-name { font-weight: 500; color: var(--text); }
   .cal-event-dates, .cal-event-source, .cal-event-note { margin-top: 2px; }
   .cal-event-note, .cal-event-source { color: var(--text-subtle); }
@@ -1663,9 +1660,6 @@
               <button class="cal-layer-pill" data-layer="hkSchool"><span style="width:8px;height:8px;border:1.5px dashed #db2777;border-radius:2px;display:inline-block;"></span>香港校假</button>
             </div>
             <div class="cal-grid" id="calendarMatrix"></div>
-            <div id="calHoverDetail" class="cal-day-detail">
-              悬停可预览当日说明；点击日期可固定（移开指针或打开截图工具后仍会保留）。Esc、点「关闭」或点空白处取消固定。
-            </div>
             <div style="display:flex;flex-direction:column;gap:6px;">
               <div class="cal-legend">
                 <span><i class="lg-box" style="box-shadow:inset 0 -3px 0 var(--neg);"></i>香港公假</span>
@@ -1700,12 +1694,14 @@
               <div class="crowd-fc-head">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <strong style="font-size:12.5px;color:var(--text);">未来 7 日园区拥挤度参考（0–100）</strong>
-                  <span class="info-tip" tabindex="0">i<span class="tip-pop">综合港陆公众假期、周中周末入园规律与香港天文台降雨预报推算的相对拥挤指数（80 分以上偏拥挤），仅供现场排班与室内外分流参考，非实际售票人数。</span></span>
+                  <span class="tag tag-blue" id="opCrowdStatus" hidden></span>
+                  <button class="btn-outline" id="opCrowdMethod" type="button" hidden>计算方法与情景</button>
+                  <span class="info-tip" tabindex="0">i<span class="tip-pop" id="crowd7dInfo">综合港陆公众假期、周中周末入园规律与香港天文台降雨预报推算的相对拥挤指数（80 分以上偏拥挤），仅供现场排班与室内外分流参考，非实际售票人数。</span></span>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-muted);flex-wrap:wrap;">
                   <span><span class="dot" style="background:var(--text-subtle);"></span> 日历基准</span>
                   <span><span class="dot" style="background:var(--op-color);"></span> 天气修正后</span>
-                  <span id="crowd7dHover" style="color:var(--primary);font-weight:600;white-space:nowrap;">悬停查看单日因子拆解</span>
+                  <span id="crowd7dHover" style="color:var(--primary);font-weight:600;white-space:pre-line;max-width:100%;" aria-live="polite">悬停查看单日因子拆解</span>
                 </div>
               </div>
               <div id="crowd7dWrap"></div>
@@ -1757,7 +1753,6 @@
                   <span><i class="lg-box" style="box-shadow:inset 0 0 0 1.5px rgba(202, 63, 6, 0.55);"></i>格内「节目调整」：点击日期查看完整说明</span>
                   <span><i class="lg-box" style="background:var(--cal-weekend-bg);"></i>周末</span>
                 </div>
-                <div id="urbanCalHoverDetail" class="cal-day-detail" style="margin-top:8px;">悬停可预览当日已公布的市区庆典；点击日期可固定说明以便截图。未公布项目不展示。</div>
               </div>
               <div class="urban-fest-notes" id="urbanFestNotes"></div>
             </div>
@@ -1883,9 +1878,30 @@
       </div>
     </div>
 
-    <div class="drawer-section">
+    <div class="drawer-section" id="auditOpCrowd">
       <h4>3. 日历、天气核验与 7 日拥挤度参考模型</h4>
-      <div>• <strong>双轨官方假期（2025–2027）</strong>：覆盖香港公共假期、大陆节假日/调休/补班、2026 核验 20 省市秋假、寒暑假及港陆叠假/园区大促/香港校假图层。2026 圣诞／冬季档仅写入已公布资料，并随顶栏园区切换；海洋公园主档标注为旅发局登记（非公园官网旧版节目页）。中环、尖沙咀、铜锣湾、利园等非园区街区见「香港市区其他节日庆典」扩展面板（光标移到附件后展开日历）。未公布项目不展示。该面板另设「历史官方人流（非今年预测）」对照，不作今年预测。<br/>• <strong>香港天文台（HKO）预报</strong>：内置已核验快照并支持在线刷新官方公开 API（<code>data.weather.gov.hk</code>）；离线时诚实降级为快照。<br/>• <strong>未来 7 日园区拥挤度参考（0–100，经验参考模型，非实际售票人数）</strong>：<code>参考指数 = 季节基准 × 星期系数 × 假期/大促系数 × HKO天气修正（降雨概率+气温）</code>，刷新天气后自动重算。<br/>• <strong>热门项目与缆车实时排队时长</strong>：直连公开接口 <code>ThemeParks.wiki</code>（<code>api.themeparks.wiki/v1</code>）拉取香港海洋公园、香港迪士尼、北京环球与珠海长隆真实设施排队分钟数与开放状态；离线时自动降级至已核验快照。</div>
+      <div style="line-height:1.7;">
+        <strong>先估入园人数，再换分。</strong> 灰线＝月份基准人数 × 星期 × 公共假期 × 校假 × 本园活动 × 迪士尼活动。蓝线再乘降雨、高温和低温倍率。两条线用同一套人数刻度换分，示范的 5,600 人对应 60 分、7,000 人对应 80 分。
+        <br/><strong>日历与活动。</strong> 星期二至四 ×1.00，星期五至一 ×1.25。本园的夏日抽奖、万圣惊喜节目和玩转冬日园各 ×1.14，同日只计一次。迪士尼常规圣诞档与指定节目日分别记录，指定节目包括圣诞音乐会和除夕倒数。竞品默认 ×1.00，×0.92 示范部分游客改去迪士尼，×1.08 示范同一趟旅程可能两园都去。
+        <br/><strong>天气与校假。</strong> 降雨按香港天文台的显著降雨概率分级。示范中最高 34°C、降雨中高时乘 0.97² × 0.78，最低 10°C 时低温项乘 0.98³。图上用校假参考窗作演示。正式校假比重按地区和学段，将本园亲子客源占比乘以当日额外停课比例后加总。
+        <br/><strong>数据口径。</strong> 海洋公园图可切换模拟天气与当前载入的香港天文台天气。人数倍率和换分刻度是示范值，正式使用须用本园闸机记录校准。图下方排班参考沿用原天气板块口径。
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <label for="opCrowdInput">数据情景</label>
+        <select id="opCrowdInput" class="filter-select">
+          <option value="winter" selected>圣诞档七日模拟</option>
+          <option value="summer">夏季七日模拟</option>
+          <option value="hko">当前载入的香港天文台天气</option>
+        </select>
+        <label for="opCrowdDisney">竞品情景</label>
+        <select id="opCrowdDisney" class="filter-select">
+          <option value="1" selected>中性 ×1.00</option>
+          <option value="0.92">部分游客改去迪士尼 ×0.92</option>
+          <option value="1.08">同一趟旅程两个乐园都去 ×1.08</option>
+        </select>
+        <button class="btn-outline" id="btnShowOpCrowd">查看海洋公园图表</button>
+        <button class="btn-outline" id="btnExportOpCrowd">导出七日因子 CSV</button>
+      </div>
     </div>
 
     <div class="drawer-section">
@@ -3940,6 +3956,7 @@ function buildUrbanDayDetailHTML(iso, wd, pinned) {
 }
 
 let calDayPin = null;
+let calDayPreviewAnchor = null;
 
 function ensureCalDayPop() {
   let pop = document.getElementById("calDayPop");
@@ -3948,7 +3965,6 @@ function ensureCalDayPop() {
   pop.id = "calDayPop";
   pop.className = "cal-day-pop";
   pop.hidden = true;
-  pop.setAttribute("role", "dialog");
   pop.setAttribute("aria-label", "日期说明");
   document.body.appendChild(pop);
   pop.addEventListener("click", (e) => e.stopPropagation());
@@ -3959,7 +3975,7 @@ function placeCalDayPop(anchorEl) {
   const pop = ensureCalDayPop();
   pop.hidden = false;
   const margin = 8;
-  const rect = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : { left: 24, right: 424, top: 80, bottom: 120 };
+  const rect = anchorEl.getBoundingClientRect();
   const pw = pop.offsetWidth || 440;
   const ph = pop.offsetHeight || 240;
   let left = rect.right + 10;
@@ -3980,72 +3996,49 @@ function setPinnedCellHighlight() {
   if (cell) cell.classList.add("is-pinned");
 }
 
+function showCalDayPop(kind, cell, pinned) {
+  const {iso, wd, cnt} = cell.dataset;
+  const pop = ensureCalDayPop();
+  pop.classList.toggle("is-preview", !pinned);
+  pop.setAttribute("role", pinned ? "dialog" : "tooltip");
+  pop.innerHTML = kind === "urban"
+    ? buildUrbanDayDetailHTML(iso, Number(wd), pinned)
+    : buildParkDayDetailHTML(iso, Number(wd), Number(cnt) || 0, pinned);
+  localizeDOM(pop);
+  placeCalDayPop(cell);
+  if (kind === "urban") {
+    renderUrbanFestNotes(iso);
+    localizeDOM(document.getElementById("urbanFestNotes"));
+  }
+}
+
 window.unpinCalDay = function unpinCalDay() {
   calDayPin = null;
+  calDayPreviewAnchor = null;
   const pop = document.getElementById("calDayPop");
   if (pop) pop.hidden = true;
   setPinnedCellHighlight();
-  const parkEl = document.getElementById("calHoverDetail");
-  const urbanEl = document.getElementById("urbanCalHoverDetail");
-  if (parkEl) parkEl.classList.remove("is-pinned");
-  if (urbanEl) urbanEl.classList.remove("is-pinned");
 };
 
-function pinCalDay(kind, iso, wd, cnt, anchorEl) {
-  calDayPin = { kind, iso, wd, cnt: cnt || 0 };
-  if (kind === "urban") {
-    urbanFestPinned = true;
-    setUrbanFestOpen(true);
-  }
-  const html = kind === "urban" ? buildUrbanDayDetailHTML(iso, wd, true) : buildParkDayDetailHTML(iso, wd, cnt, true);
-  const pop = ensureCalDayPop();
-  pop._scText = undefined;
-  pop.innerHTML = html;
-  pop.hidden = false;
-  placeCalDayPop(anchorEl);
-  const detailId = kind === "urban" ? "urbanCalHoverDetail" : "calHoverDetail";
-  const el = document.getElementById(detailId);
-  if (el) {
-    el._scText = undefined;
-    el.innerHTML = html;
-    el.classList.add("is-pinned");
-  }
+window.previewCalendarDay = function previewCalendarDay(cell, kind) {
+  if (calDayPin) return;
+  calDayPreviewAnchor = cell;
+  showCalDayPop(kind, cell, false);
+};
+
+window.hideCalendarDayPreview = function hideCalendarDayPreview(cell) {
+  if (calDayPin || !calDayPreviewAnchor || (cell && calDayPreviewAnchor !== cell)) return;
+  unpinCalDay();
+};
+
+window.pinCalendarDay = function pinCalendarDay(cell, kind, event) {
+  event.preventDefault();
+  event.stopPropagation();
+  calDayPreviewAnchor = null;
+  calDayPin = {kind, iso: cell.dataset.iso};
+  if (kind === "urban") urbanFestPinned = true;
+  showCalDayPop(kind, cell, true);
   setPinnedCellHighlight();
-  applyI18n();
-}
-
-window.previewParkCalDay = function previewParkCalDay(el) {
-  if (calDayPin) return;
-  const box = document.getElementById("calHoverDetail");
-  if (!box || !el) return;
-  box._scText = undefined;
-  box.classList.remove("is-pinned");
-  box.innerHTML = buildParkDayDetailHTML(el.dataset.iso, Number(el.dataset.wd), Number(el.dataset.cnt) || 0, false);
-  applyI18n();
-};
-
-window.pinParkCalDay = function pinParkCalDay(el, ev) {
-  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-  if (!el) return;
-  pinCalDay("park", el.dataset.iso, Number(el.dataset.wd), Number(el.dataset.cnt) || 0, el);
-};
-
-window.previewUrbanCalDay = function previewUrbanCalDay(el) {
-  if (calDayPin) return;
-  const box = document.getElementById("urbanCalHoverDetail");
-  if (!box || !el) return;
-  box._scText = undefined;
-  box.classList.remove("is-pinned");
-  box.innerHTML = buildUrbanDayDetailHTML(el.dataset.iso, Number(el.dataset.wd), false);
-  renderUrbanFestNotes(el.dataset.iso);
-  applyI18n();
-};
-
-window.pinUrbanCalDay = function pinUrbanCalDay(el, ev) {
-  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-  if (!el) return;
-  pinCalDay("urban", el.dataset.iso, Number(el.dataset.wd), 0, el);
-  renderUrbanFestNotes(el.dataset.iso);
 };
 
 function renderCalendar() {
@@ -4108,25 +4101,18 @@ function renderCalendar() {
       else microTag = `<span class="cal-prov-tag">${a.provs.slice(0,2).join("/")}</span>`;
     }
 
-    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" data-cnt="${cnt}" onmouseenter="previewParkCalDay(this)" onclick="pinParkCalDay(this, event)">
+    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" data-cnt="${cnt}" onmouseenter="previewCalendarDay(this, 'park')" onmouseleave="hideCalendarDayPreview(this)" onclick="pinCalendarDay(this, 'park', event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
       ${microTag}
       ${cnt ? `<span class="cal-cnt">${cnt > 99 ? "99+" : cnt}帖</span>` : ""}
     </div>`;
   }
-  document.getElementById("calendarMatrix").innerHTML = html;
+  const grid = document.getElementById("calendarMatrix");
+  if (grid.contains(calDayPreviewAnchor)) hideCalendarDayPreview();
+  grid.innerHTML = html;
   setPinnedCellHighlight();
 }
-
-window.showCalDetail = (iso, wd, cnt) => {
-  const box = document.getElementById("calHoverDetail");
-  if (!box || calDayPin) return;
-  box._scText = undefined;
-  box.classList.remove("is-pinned");
-  box.innerHTML = buildParkDayDetailHTML(iso, wd, cnt, false);
-  applyI18n();
-};
 
 let urbanCalYear = 2026;
 let urbanCalMonth = 12;
@@ -4173,16 +4159,6 @@ function renderUrbanFestNotes(activeIso) {
   }).join("") + `<div style="font-size:11px;color:var(--text-subtle);line-height:1.55;margin-top:2px;">资料检索于 2026-11-29。铜锣湾圣诞市集精确开市日、夜间巡游日期、跨年烟花时刻与观看点均未公布，故不展示。历史官方人流见本面板「历史官方人流（非今年预测）」对照，不是 2026 年预测。</div>`;
 }
 
-window.showUrbanCalDetail = (iso, wd) => {
-  const el = document.getElementById("urbanCalHoverDetail");
-  if (!el || calDayPin) return;
-  el._scText = undefined;
-  el.classList.remove("is-pinned");
-  el.innerHTML = buildUrbanDayDetailHTML(iso, wd, false);
-  renderUrbanFestNotes(iso);
-  applyI18n();
-};
-
 function renderUrbanFestCalendar() {
   const title = document.getElementById("urbanCalMonthTitle");
   const grid = document.getElementById("urbanCalendarMatrix");
@@ -4213,19 +4189,15 @@ function renderUrbanFestCalendar() {
     if (evs.length) tags.push(`<span class="urban-cell-tag" style="color:${escHtml(evs[0].color)};">${escHtml(evs[0].area)}</span>`);
     if (flags.length) tags.push(`<span class="urban-cell-tag is-adjust">${escHtml(flags[0].cellLabel || "节目调整")}</span>`);
     const tag = tags.length ? `<span class="urban-cell-tags">${tags.join("")}</span>` : "";
-    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" onmouseenter="previewUrbanCalDay(this)" onclick="pinUrbanCalDay(this, event)">
+    html += `<div class="${cls.join(" ")}" data-iso="${iso}" data-wd="${wd}" onmouseenter="previewCalendarDay(this, 'urban')" onmouseleave="hideCalendarDayPreview(this)" onclick="pinCalendarDay(this, 'urban', event)">
       ${dots.length ? `<span class="cal-badges">${dots.join("")}</span>` : ""}
       <span>${id}</span>
       ${tag}
     </div>`;
   }
+  if (grid.contains(calDayPreviewAnchor)) hideCalendarDayPreview();
   grid.innerHTML = html;
   setPinnedCellHighlight();
-  const hover = document.getElementById("urbanCalHoverDetail");
-  if (hover && !hover.dataset.ready) {
-    hover.dataset.ready = "1";
-    renderUrbanFestNotes();
-  }
 }
 
 function setUrbanFestOpen(open) {
@@ -4297,6 +4269,195 @@ function weatherIconAndTip(desc, psr) {
 
 let latestWeatherDays = [];
 
+// 海洋公园 7 日客流参考。倍率来自随附文档中的对照模拟，实盘须重新估计。
+const OP_CROWD_DEMO_MODEL = {
+  month: [5100, 5550, 5000, 5250, 5300, 5480, 5800, 6200, 5300, 5700, 5350, 5600],
+  weekend: 1.25,
+  holiday: { hk_public: 1.24, cn_off: 1.12, cn_workday: 0.95, both: 1 },
+  school: { hk_school: 1.10, cn_school: 1.07 },
+  ownEvent: 1.14,
+  disney: { halloween: 1, christmas: 1, special: 1 },
+  rain: { "低": 1, "中低": 0.95, "中": 0.88, "中高": 0.78, "高": 0.68 },
+  heat: 0.97,
+  cold: 0.98,
+  heatRain: 1,
+  anchors: [[2500, 20], [5600, 60], [7000, 80], [9000, 100]]
+};
+
+const OP_CROWD_DATES = {
+  own: [
+    ["2026-07-03", "2026-08-31", "海洋公园玩转夏日大抽奖"],
+    ["2026-09-05", "2026-11-01", "海洋公园万圣惊喜节目"],
+    ["2026-12-12", "2027-01-10", "海洋公园玩转冬日园"]
+  ],
+  halloween: ["2026-09-18", "2026-11-01"],
+  christmas: ["2026-11-17", "2027-01-03"],
+  special: ["2026-11-21", "2026-11-22", "2026-12-05", "2026-12-06", "2026-12-31"]
+};
+
+let opCrowdInput = "winter";
+let opCrowdDisneyScenario = 1;
+
+function makeCrowdDemoDays(mode) {
+  const summer = mode === "summer";
+  const first = Date.UTC(2026, summer ? 6 : 11, summer ? 1 : 2);
+  let seed = summer ? 20260701 : 20261202;
+  const random = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const psrPool = summer
+    ? ["低", "中低", "中", "中高", "高"]
+    : ["低", "低", "低", "中低", "中低", "中", "中", "中高", "高"];
+  return Array.from({length: 7}, (_, i) => {
+    const date = new Date(first + i * 86400000);
+    const tmax = summer ? 30 + Math.floor(random() * 6) : 18 + Math.floor(random() * 8);
+    const tmin = summer ? 24 + Math.floor(random() * 4) : tmax - 5 - Math.floor(random() * 4);
+    const psr = psrPool[Math.floor(random() * psrPool.length)];
+    return {
+      forecastDate: date.toISOString().slice(0, 10).replace(/-/g, ""),
+      week: "星期" + "日一二三四五六"[date.getUTCDay()],
+      PSR: psr,
+      forecastMaxtemp: {value: tmax},
+      forecastMintemp: {value: tmin}
+    };
+  });
+}
+
+function opCrowdScore(count, anchors) {
+  const right = anchors.findIndex(([limit]) => count <= limit);
+  if (right === 0) return anchors[0][1];
+  if (right < 0) return anchors[anchors.length - 1][1];
+  const [lo, loScore] = anchors[right - 1];
+  const [hi, hiScore] = anchors[right];
+  return Math.round(loScore + (hiScore - loScore) * (count - lo) / (hi - lo));
+}
+
+function computeOpCrowdForecast(days, model, disneyScenario) {
+  const within = (date, [start, end]) => date >= start && date <= end;
+  const numberOrNull = (field) => {
+    const value = field?.value;
+    return value == null || String(value).trim() === "" || !Number.isFinite(Number(value)) ? null : Number(value);
+  };
+  return days.flatMap(d => {
+    const fd = String(d.forecastDate || "");
+    if (!/^\d{8}$/.test(fd)) return [];
+    const iso = `${fd.slice(0, 4)}-${fd.slice(4, 6)}-${fd.slice(6, 8)}`;
+    const date = new Date(iso + "T00:00:00Z");
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) return [];
+    const weekday = date.getUTCDay();
+    const extendedWeekend = ![2, 3, 4].includes(weekday);
+    const monthBase = model.month[date.getUTCMonth()];
+    const weekdayFactor = extendedWeekend ? model.weekend : 1;
+    const weekGroup = extendedWeekend ? "周五至周一组" : "周二至周四组";
+    const holidayKeys = getHolidayInfo(iso, weekday).types;
+    const hk = holidayKeys.includes("hk_public");
+    const cnOff = holidayKeys.includes("cn_statutory") || holidayKeys.includes("cn_adjusted_rest");
+    const cnWork = !cnOff && holidayKeys.includes("cn_workday");
+    const hkSchool = holidayKeys.includes("hk_school");
+    const cnSchool = holidayKeys.includes("school_break") || holidayKeys.includes("autumn_break");
+    const calendarFactors = {
+      hk_public: hk ? model.holiday.hk_public : 1,
+      cn_off: cnOff ? model.holiday.cn_off : 1,
+      cn_workday: cnWork ? model.holiday.cn_workday : 1,
+      both: hk && cnOff ? model.holiday.both : 1,
+      hk_school: hkSchool ? model.school.hk_school : 1,
+      cn_school: cnSchool ? model.school.cn_school : 1
+    };
+    const calendarFactor = Object.values(calendarFactors).reduce((a, b) => a * b, 1);
+    const calendarTags = [hk && "香港公众假期", cnOff && "内地连休", cnWork && "内地补班",
+      hkSchool && "香港校假参考窗", cnSchool && "内地校假参考窗"].filter(Boolean);
+    const ownEvent = OP_CROWD_DATES.own.find(range => within(iso, range));
+    const ownFactor = ownEvent ? model.ownEvent : 1;
+    const halloween = within(iso, OP_CROWD_DATES.halloween);
+    const christmas = within(iso, OP_CROWD_DATES.christmas);
+    const special = OP_CROWD_DATES.special.includes(iso);
+    const disneySpecialName = special ? (iso.endsWith("-12-31") ? "除夕倒数" : "圣诞音乐会") : "";
+    const disneyName = halloween ? "迪士尼万圣节" : christmas ? "迪士尼奇妙圣诞" : "无已登记迪士尼档期";
+    const disneySeasonFactor = halloween ? model.disney.halloween : christmas ? model.disney.christmas : 1;
+    const disneySpecialFactor = special ? model.disney.special : 1;
+    const scenarioFactor = halloween || christmas ? disneyScenario : 1;
+    const disneyFactor = disneySeasonFactor * disneySpecialFactor * scenarioFactor;
+    const baseCount = monthBase * weekdayFactor * calendarFactor * ownFactor * disneyFactor;
+
+    const normalizedPsr = String(d.PSR ?? "").trim().replace(/^medium(?:[- ](low|high))?$/i,
+      (_, level) => level ? (level.toLowerCase() === "low" ? "中低" : "中高") : "中").replace(/^low$/i, "低").replace(/^high$/i, "高");
+    const psrKnown = Object.hasOwn(model.rain, normalizedPsr);
+    const psr = psrKnown ? normalizedPsr : "缺失";
+    const tmax = numberOrNull(d.forecastMaxtemp);
+    const tmin = numberOrNull(d.forecastMintemp);
+    const heat = tmax === null ? 0 : Math.max(0, tmax - 32);
+    const cold = tmin === null ? 0 : Math.max(0, 13 - tmin);
+    const heavyPsr = psr === "中高" || psr === "高";
+    const rainFactor = psrKnown ? model.rain[psr] : 1;
+    const heatFactor = model.heat ** heat;
+    const coldFactor = model.cold ** cold;
+    const interactionFactor = model.heatRain ** (heavyPsr ? heat : 0);
+    const weatherFactor = rainFactor * heatFactor * coldFactor * interactionFactor;
+    const adjustedCount = baseCount * weatherFactor;
+    const baseIdx = opCrowdScore(baseCount, model.anchors);
+    const adjIdx = opCrowdScore(adjustedCount, model.anchors);
+    return [{
+      iso, shortDate: iso.slice(5).replace("-", "/"),
+      week: "星期" + "日一二三四五六"[weekday], weekGroup, psr, tmin, tmax,
+      baseIdx, adjIdx, delta: adjIdx - baseIdx,
+      monthBase, weekdayFactor, calendarFactor, calendarFactors, calendarTags,
+      ownName: ownEvent ? ownEvent[2] : "无已登记本园活动", ownFactor,
+      disneyName, disneyFactor, disneySeasonFactor, disneySpecialFactor, scenarioFactor, special, disneySpecialName,
+      halloween, christmas, rainFactor, heatFactor, coldFactor, interactionFactor, weatherFactor,
+      baseCount, adjustedCount,
+      missingWeather: !psrKnown || tmax === null || tmin === null
+    }];
+  });
+}
+
+function isOpCrowdView() {
+  return state.park === "op" || state.park === "all";
+}
+
+function currentOpCrowdPoints() {
+  const days = opCrowdInput === "hko" ? latestWeatherDays : makeCrowdDemoDays(opCrowdInput);
+  return computeOpCrowdForecast(days, OP_CROWD_DEMO_MODEL, opCrowdDisneyScenario);
+}
+
+function opCrowdSourceLabel() {
+  if (opCrowdInput === "winter") return "圣诞档模拟天气 · 12/02–12/08 · 模拟倍率";
+  if (opCrowdInput === "summer") return "夏季模拟天气 · 07/01–07/07 · 模拟倍率";
+  const weatherTag = document.getElementById("wxSourceTag");
+  return ((weatherTag && weatherTag.textContent) || "当前香港天文台天气") + " · 模拟倍率";
+}
+
+function opCrowdBreakdown(p) {
+  const cal = p.calendarTags.length ? " " + p.calendarTags.join("、") : "";
+  const special = p.disneySpecialName ? `（${p.disneySpecialName}）` : "";
+  const f = n => n.toFixed(3);
+  return `${p.shortDate} ${p.week} · 日历 ${p.baseIdx} → 天气修正 ${p.adjIdx} 分（${p.delta > 0 ? "+" : ""}${p.delta}）\n`
+    + `月份基数 ${p.monthBase} × 星期 ${f(p.weekdayFactor)} × 假期/校假 ${f(p.calendarFactor)}${cal} × 本园 ${f(p.ownFactor)} ${p.ownName} × 竞品 ${f(p.disneyFactor)} ${p.disneyName}${special}\n`
+    + `降雨 ${p.psr} ×${f(p.rainFactor)} · 最高 ${p.tmax ?? "缺失"}°C ×${f(p.heatFactor)} · 最低 ${p.tmin ?? "缺失"}°C ×${f(p.coldFactor)} · 热雨交互 ×${f(p.interactionFactor)} · 模拟人数 ${p.baseCount.toFixed(1)} → ${p.adjustedCount.toFixed(1)}`
+    + (p.missingWeather ? " · 缺失天气项按中性倍率处理" : "");
+}
+
+function exportOpCrowdPoints() {
+  const keys = ["iso", "week", "weekGroup", "monthBase", "weekdayFactor", "calendarFactor",
+    "hk_public", "cn_off", "cn_workday", "both", "hk_school", "cn_school", "calendarTags",
+    "ownName", "ownFactor", "disneyName", "halloween", "christmas", "special", "disneySpecialName",
+    "disneySeasonFactor", "disneySpecialFactor", "scenarioFactor", "disneyFactor",
+    "psr", "tmax", "tmin", "rainFactor", "heatFactor", "coldFactor", "interactionFactor",
+    "weatherFactor", "baseCount", "adjustedCount", "baseIdx", "adjIdx", "delta", "missingWeather"];
+  const source = opCrowdSourceLabel();
+  const lines = [["source", ...keys].join(",")];
+  for (const p of currentOpCrowdPoints()) {
+    const row = {...p, ...p.calendarFactors, calendarTags: p.calendarTags.join(" / ")};
+    lines.push([source, ...keys.map(key => row[key])].map(v =>
+      '"' + String(v ?? "").replace(/"/g, '""') + '"').join(","));
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff", lines.join("\r\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = `ocean_park_crowd_${opCrowdInput}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 function compute7DayCrowdForecast(days) {
   // Seasonal baseline derived from Overview Projection curve (normalized 50-70 waterline by month & park)
   const monthIdxMap = { 2:0, 3:1, 4:2, 5:3, 6:4, 7:5, 8:6, 9:7, 10:8, 11:9, 12:10, 1:11 };
@@ -4367,15 +4528,40 @@ function renderCrowdForecast7D() {
   const wrap = document.getElementById("crowd7dWrap");
   const hoverEl = document.getElementById("crowd7dHover");
   if (!wrap || !latestWeatherDays.length) return;
+  const preview = isOpCrowdView();
+  const status = document.getElementById("opCrowdStatus");
+  status.hidden = !preview;
+  status.style.display = preview ? "" : "none";
+  status._scText = undefined;
+  status.textContent = preview ? t("海洋公园 · " + opCrowdSourceLabel()) : "";
+  const methodButton = document.getElementById("opCrowdMethod");
+  methodButton.hidden = !preview;
+  methodButton.style.display = preview ? "" : "none";
+  const info = document.getElementById("crowd7dInfo");
+  info._scText = undefined;
+  info.textContent = t(preview
+    ? "海洋公园日入园压力演示。60 与 80 对应模拟中位和高客流锚点。倍率与锚点待本园闸机数据校准。"
+    : "综合港陆公众假期、周中周末入园规律与香港天文台降雨预报推算的相对拥挤指数（80 分以上偏拥挤），仅供现场排班与室内外分流参考，非实际售票人数。");
+  if (hoverEl) {
+    hoverEl._scText = undefined;
+    hoverEl.textContent = t("悬停查看单日因子拆解");
+  }
   const pts = compute7DayCrowdForecast(latestWeatherDays);
+  const chartPoints = preview ? currentOpCrowdPoints() : pts;
+  if (!chartPoints.length) {
+    wrap.textContent = t("当前天气数据没有可用日期");
+    wrap.onmousemove = null;
+    wrap.onmouseleave = null;
+    return;
+  }
   const W = 700, H = 148, padT = 22, padB = 22;
-  const xAt = (i) => ((i + 0.5) / pts.length) * W;
+  const xAt = (i) => ((i + 0.5) / chartPoints.length) * W;
   const minV = 20, maxV = 100;
   const yAt = (v) => padT + (1 - (v - minV) / (maxV - minV)) * (H - padT - padB);
 
-  const basePath = pts.map((p, i) => `${i===0?"M":"L"}${xAt(i).toFixed(1)},${yAt(p.baseIdx).toFixed(1)}`).join(" ");
-  const adjPath = pts.map((p, i) => `${i===0?"M":"L"}${xAt(i).toFixed(1)},${yAt(p.adjIdx).toFixed(1)}`).join(" ");
-  const areaPath = `${adjPath} L${xAt(pts.length-1).toFixed(1)},${H-padB} L${xAt(0).toFixed(1)},${H-padB} Z`;
+  const basePath = chartPoints.map((p, i) => `${i===0?"M":"L"}${xAt(i).toFixed(1)},${yAt(p.baseIdx).toFixed(1)}`).join(" ");
+  const adjPath = chartPoints.map((p, i) => `${i===0?"M":"L"}${xAt(i).toFixed(1)},${yAt(p.adjIdx).toFixed(1)}`).join(" ");
+  const areaPath = `${adjPath} L${xAt(chartPoints.length-1).toFixed(1)},${H-padB} L${xAt(0).toFixed(1)},${H-padB} Z`;
 
   const dotColor = (p) => p.adjIdx >= 80 ? "#D42A31" : p.delta <= -5 ? "#CA3F06" : "#0055B2";
   const y80 = yAt(80), y60 = yAt(60);
@@ -4391,12 +4577,12 @@ function renderCrowdForecast7D() {
     <text x="14" y="${(y60-4).toFixed(1)}" fill="var(--text-subtle)" font-size="9.5">舒适参考 60</text>
     <line x1="12" y1="${y80.toFixed(1)}" x2="${W-12}" y2="${y80.toFixed(1)}" stroke="var(--neg)" stroke-dasharray="4 3" opacity="0.62"/>
     <text x="${W-14}" y="${(y80-4).toFixed(1)}" text-anchor="end" fill="var(--neg)" font-size="9.5" font-weight="700">高拥挤参考线 80</text>
-    ${pts.map((_, i) => `<line x1="${xAt(i).toFixed(1)}" y1="${padT}" x2="${xAt(i).toFixed(1)}" y2="${H-padB}" stroke="var(--border)" stroke-opacity="0.55" stroke-dasharray="2 3"/>`).join("")}
+    ${chartPoints.map((_, i) => `<line x1="${xAt(i).toFixed(1)}" y1="${padT}" x2="${xAt(i).toFixed(1)}" y2="${H-padB}" stroke="var(--border)" stroke-opacity="0.55" stroke-dasharray="2 3"/>`).join("")}
     <path d="${areaPath}" fill="url(#crowd7dGrad)"/>
     <path d="${basePath}" fill="none" stroke="var(--text-subtle)" stroke-width="1.6" stroke-dasharray="4 4"/>
     <path d="${adjPath}" fill="none" stroke="var(--op-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     <line id="c7Guide" x1="0" y1="${padT}" x2="0" y2="${H-padB}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="2 2" style="opacity:0"/>
-    ${pts.map((p, i) => {
+    ${chartPoints.map((p, i) => {
       const x = xAt(i), y = yAt(p.adjIdx), col = dotColor(p);
       const dTxt = p.delta <= -4 ? `（${p.delta}）` : p.delta >= 3 ? `（+${p.delta}）` : "";
       const labelY = (p.delta < 0 && p.adjIdx < 65) ? (y + 16) : (y - 9);
@@ -4414,13 +4600,13 @@ function renderCrowdForecast7D() {
     if (hoverEl) {
       hoverEl._scText = undefined;
       const sign = p.delta >= 0 ? `+${p.delta}` : `${p.delta}`;
-      hoverEl.textContent = t(`${p.shortDate} ${p.week} · 日历基准 ${p.baseIdx} → 修正参考 ${p.adjIdx}（${sign}）· 降雨${p.psr}`);
+      hoverEl.textContent = t(preview ? opCrowdBreakdown(p) : `${p.shortDate} ${p.week} · 日历基准 ${p.baseIdx} → 修正参考 ${p.adjIdx}（${sign}）· 降雨${p.psr}`);
     }
   };
   wrap.onmousemove = (e) => {
     const r = wrap.getBoundingClientRect();
-    const idx = Math.max(0, Math.min(pts.length - 1, Math.floor(((e.clientX - r.left) / r.width) * pts.length)));
-    showPt(pts[idx], idx);
+    const idx = Math.max(0, Math.min(chartPoints.length - 1, Math.floor(((e.clientX - r.left) / r.width) * chartPoints.length)));
+    showPt(chartPoints[idx], idx);
   };
   wrap.onmouseleave = () => {
     const g = document.getElementById("c7Guide");
@@ -5428,6 +5614,7 @@ function resetAllEdits() {
 // 8. EVENT BINDINGS
 // =========================================================================
 window.switchView = (v) => {
+  if (state.view === "weather" && v !== "weather") unpinCalDay();
   state.view = v;
   document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
   document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
@@ -5494,11 +5681,12 @@ document.getElementById("calPrevBtn").addEventListener("click", () => { state.ca
 document.getElementById("calNextBtn").addEventListener("click", () => { state.calMonth++; if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; } renderCalendar(); applyI18n(); });
 initUrbanFestPanel();
 document.addEventListener("click", (e) => {
-  if (!calDayPin) return;
-  if (e.target.closest("#calDayPop, #calHoverDetail, #urbanCalHoverDetail, #calendarMatrix .cal-cell, #urbanCalendarMatrix .cal-cell")) return;
+  if (!calDayPin && !calDayPreviewAnchor) return;
+  if (e.target.closest("#calDayPop, #calendarMatrix .cal-cell, #urbanCalendarMatrix .cal-cell")) return;
   unpinCalDay();
 });
 window.addEventListener("resize", () => {
+  if (calDayPreviewAnchor) { placeCalDayPop(calDayPreviewAnchor); return; }
   if (!calDayPin) return;
   const scope = calDayPin.kind === "urban" ? "#urbanCalendarMatrix" : "#calendarMatrix";
   const cell = document.querySelector(`${scope} .cal-cell[data-iso="${calDayPin.iso}"]`);
@@ -5541,6 +5729,29 @@ document.getElementById("btnResetEdits").addEventListener("click", resetAllEdits
 document.getElementById("navOpenAudit").addEventListener("click", openAuditDrawer);
 document.getElementById("topOpenAudit").addEventListener("click", openAuditDrawer);
 document.getElementById("closeAuditBtn").addEventListener("click", closeAuditDrawer);
+document.getElementById("opCrowdMethod").addEventListener("click", () => {
+  openAuditDrawer();
+  document.getElementById("auditOpCrowd").scrollIntoView({block: "start"});
+});
+document.getElementById("opCrowdInput").addEventListener("change", (e) => {
+  opCrowdInput = e.target.value;
+  if (isOpCrowdView()) renderCrowdForecast7D();
+});
+document.getElementById("opCrowdDisney").addEventListener("change", (e) => {
+  opCrowdDisneyScenario = Number(e.target.value);
+  if (isOpCrowdView()) renderCrowdForecast7D();
+});
+document.getElementById("btnShowOpCrowd").addEventListener("click", () => {
+  const picker = document.getElementById("parkSelect");
+  if (picker.value !== "op") {
+    picker.value = "op";
+    picker.dispatchEvent(new Event("change"));
+  }
+  closeAuditDrawer();
+  switchView("weather");
+  document.getElementById("crowd7dWrap").scrollIntoView({block: "center"});
+});
+document.getElementById("btnExportOpCrowd").addEventListener("click", exportOpCrowdPoints);
 document.getElementById("auditDrawer").addEventListener("click", (e) => { if (e.target.id === "auditDrawer") closeAuditDrawer(); });
 
 document.getElementById("btnExportJson").addEventListener("click", () => {
