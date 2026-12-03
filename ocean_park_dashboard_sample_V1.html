@@ -1109,47 +1109,6 @@
   .view-section { display: none; flex-direction: column; gap: 20px; }
   .view-section.active { display: flex; }
 
-  /* ===== Inline Copy Editor Mode (quiet, no neon glow) ===== */
-  .btn-edit-active {
-    background: var(--primary) !important;
-    color: var(--primary-fg) !important;
-    border-color: var(--primary) !important;
-    font-weight: 500 !important;
-  }
-  body.edit-mode [data-edit-key] {
-    outline: 1px dashed var(--primary);
-    outline-offset: 2px;
-    border-radius: 4px;
-    cursor: text;
-    transition: outline-color 140ms var(--ease), background-color 140ms var(--ease);
-  }
-  body.edit-mode [data-edit-key]:hover { background: var(--primary-soft); }
-  body.edit-mode [data-edit-key]:focus { outline: 2px solid var(--primary); background: var(--surface); }
-  body.edit-mode [data-edit-key].is-edited { background: var(--pos-soft); outline-color: var(--pos); }
-  .edit-toolbar {
-    display: none; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 120;
-    background: #19191b; color: #ededed; border: 1px solid rgba(237, 237, 237, 0.14);
-    border-radius: 12px; padding: 8px 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    align-items: center; gap: 8px; flex-wrap: wrap; max-width: calc(100vw - 32px); font-size: 12px;
-  }
-  .edit-toolbar.open { display: flex; }
-  .edit-tb-btn {
-    height: 30px; border: 1px solid rgba(237, 237, 237, 0.14); background: #232325; color: #ededed;
-    font-size: 12px; font-weight: 400; padding: 0 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
-    transition: background-color 140ms var(--ease);
-  }
-  .edit-tb-btn:hover { background: #303034; }
-  .edit-tb-btn-primary { background: #ededed; color: #141415; border-color: #ededed; font-weight: 500; }
-  .edit-tb-btn-primary:hover { background: #ffffff; }
-  .edit-toast {
-    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-8px);
-    background: #19191b; color: #ededed; border: 1px solid rgba(237, 237, 237, 0.14);
-    padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24); opacity: 0; pointer-events: none;
-    transition: opacity 180ms var(--ease), transform 180ms var(--ease); z-index: 150;
-  }
-  .edit-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
   /* ===== Multi-Source Search Index Cards ===== */
   .si-bar-row { display: flex; flex-direction: column; gap: 4px; }
   .si-bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
@@ -1225,7 +1184,7 @@
   }
   @media (max-width: 540px) { .grid-4, .si-kpi-strip, .queue-kpi-strip, .transit-banner, .ride-grid { grid-template-columns: 1fr; } }
   @media print {
-    .sidebar, .topbar, .sample-banner, .slide-topbar, .slide-footer, .slide-notes, .drawer-backdrop, .edit-toolbar, .edit-toast { display: none !important; }
+    .sidebar, .topbar, .sample-banner, .slide-topbar, .slide-footer, .slide-notes, .drawer-backdrop { display: none !important; }
     .slide-overlay.open { position: static; background: #ffffff; }
     .sig-deck-stage { border: none; box-shadow: none; }
   }
@@ -1330,11 +1289,6 @@
             <option value="hk">繁體</option>
           </select>
         </label>
-
-        <!-- 在线编辑文案开关 -->
-        <button class="btn-outline" id="toggleEditMode" title="开启后可直接点击页面任意文字修改，并一键导出新 HTML">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>编辑文案</span>
-        </button>
 
         <!-- 方法与口径抽屉按钮 -->
         <button class="btn-outline" id="topOpenAudit" title="查看统计公式、小红书口径说明与导出JSON">
@@ -1920,27 +1874,9 @@
   </div>
 </div>
 
-<!-- ==================== FLOATING INLINE EDIT TOOLBAR ==================== -->
-<div class="edit-toolbar" id="editToolbar" data-no-i18n="true">
-  <span style="font-size:12px;font-weight:500;color:#ededed;">文案编辑中</span>
-  <span id="editCountPill" style="font-family:var(--font-mono);color:#4d9cff;font-weight:500;white-space:nowrap;">已修改 0 处</span>
-  <span style="color:#a1a1a6;white-space:nowrap;">点虚线框直接改字</span>
-  <button class="edit-tb-btn edit-tb-btn-primary" id="btnExportEditedHtml">保存并导出 HTML</button>
-  <button class="edit-tb-btn" id="btnExportChangeLog">修改清单</button>
-  <button class="edit-tb-btn" id="btnResetEdits">还原</button>
-  <button class="edit-tb-btn" id="btnExitEditMode">完成</button>
-</div>
-<div class="edit-toast" id="editToast" data-no-i18n="true"></div>
 <div id="bar-tooltip" class="bar-tooltip" role="tooltip" aria-hidden="true" data-no-i18n="true"></div>
 
 <script>
-// =========================================================================
-// 0. BAKED TEXT OVERRIDES (UPDATED AUTOMATICALLY ON HTML EXPORT)
-// =========================================================================
-/* __TEXT_OVERRIDES_START__ */
-const BAKED_STAMP = 1795850200000;
-const BAKED_TEXT_OVERRIDES = {};
-/* __TEXT_OVERRIDES_END__ */
 // =========================================================================
 // 1. VERIFIED OFFICIAL HOLIDAYS (2025-2027) & HKO WEATHER SNAPSHOT
 // =========================================================================
@@ -3087,7 +3023,7 @@ function renderCD13() {
 
 window.selectEvent = (idx) => {
   state.activeEvent = idx;
-  renderCD13(); syncEditableElements(); applyI18n();
+  renderCD13(); applyI18n();
 };
 
 function renderProjectionChart() {
@@ -5037,13 +4973,12 @@ function renderSlide() {
   document.getElementById("slideNotesText").textContent = s.notes;
   document.getElementById("slideCounter").textContent = counterLabel;
   document.getElementById("slideDots").innerHTML = SLIDES.map((_, i) => `<button class="slide-dot ${i===state.slideIdx?"active":""}" onclick="goSlide(${i})"></button>`).join("");
-  syncEditableElements();
   localizeDOM(document.getElementById("slideOverlay"));
   requestAnimationFrame(fitExecSlideStage);
 }
 window.goSlide = (i) => { state.slideIdx = (i + SLIDES.length) % SLIDES.length; renderSlide(); };
 
-window.openAuditDrawer = () => { document.getElementById("auditDrawer").classList.add("open"); syncEditableElements(); localizeDOM(document.getElementById("auditDrawer")); };
+window.openAuditDrawer = () => { document.getElementById("auditDrawer").classList.add("open"); localizeDOM(document.getElementById("auditDrawer")); };
 const closeAuditDrawer = () => document.getElementById("auditDrawer").classList.remove("open");
 
 // =========================================================================
@@ -5223,228 +5158,7 @@ function renderAll() {
   renderSearchIndexModules();
   renderVoiceTable();
   if (document.getElementById("slideOverlay").classList.contains("open")) renderSlide();
-  syncEditableElements();
   applyI18n();
-}
-
-// =========================================================================
-// 7B. INLINE COPY EDITOR + ONE-CLICK STANDALONE HTML EXPORT
-// =========================================================================
-const EDIT_STORAGE_KEY = "ocean_park_bi_v1_edits_v1";
-const EDIT_STAMP_KEY = "ocean_park_bi_v1_edits_stamp_v1";
-let editMode = false;
-let textOverrides = Object.assign({}, BAKED_TEXT_OVERRIDES);
-const origTextRegistry = {};
-
-(function initStoredEdits() {
-  try {
-    const localStamp = Number(localStorage.getItem(EDIT_STAMP_KEY) || "0");
-    const saved = JSON.parse(localStorage.getItem(EDIT_STORAGE_KEY) || "{}");
-    if (saved && typeof saved === "object" && localStamp >= BAKED_STAMP) {
-      Object.assign(textOverrides, saved);
-    }
-  } catch (e) {}
-})();
-
-function persistEdits() {
-  try {
-    localStorage.setItem(EDIT_STORAGE_KEY, JSON.stringify(textOverrides));
-    localStorage.setItem(EDIT_STAMP_KEY, String(Date.now()));
-  } catch (e) {}
-  updateEditToolbarUI();
-}
-
-let toastTimer = null;
-function showEditToast(msg) {
-  const el = document.getElementById("editToast");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-}
-
-function updateEditToolbarUI() {
-  const count = Object.keys(textOverrides).length;
-  const pill = document.getElementById("editCountPill");
-  if (pill) pill.textContent = `已修改 ${count} 处`;
-  const btn = document.getElementById("toggleEditMode");
-  if (btn) {
-    btn.classList.toggle("btn-edit-active", editMode);
-    btn.innerHTML = editMode
-      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>编辑中（${count}）</span>`
-      : (count > 0 ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>编辑文案（${count}）</span>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>编辑文案</span>`);
-  }
-}
-
-function isSafeEditableLeaf(el) {
-  if (!el || el.closest("[data-no-i18n='true']") || el.closest(".edit-toolbar") || el.closest(".info-tip")) return false;
-  if (el.closest("button, select, option, input, textarea, svg, .pag-controls, .segmented")) return false;
-  if (el.querySelector("button, select, input, textarea, svg, table, .card, .h-bar-track, .stacked-track, .info-tip")) return false;
-  return (el.textContent || "").trim().length > 0;
-}
-
-function registerEditableList(nodes, keyPrefix) {
-  let idx = 0;
-  nodes.forEach(el => {
-    if (!isSafeEditableLeaf(el)) return;
-    const key = `${keyPrefix}:${idx++}`;
-    el.dataset.editKey = key;
-    if (origTextRegistry[key] === undefined) {
-      origTextRegistry[key] = el.innerText.trim();
-    }
-    if (Object.prototype.hasOwnProperty.call(textOverrides, key)) {
-      if (el.innerText !== textOverrides[key]) {
-        el.innerText = textOverrides[key];
-      }
-      el._scText = undefined;
-      el.classList.add("is-edited");
-    } else {
-      el.classList.remove("is-edited");
-    }
-    if (editMode) {
-      el.setAttribute("contenteditable", "true");
-      el.setAttribute("spellcheck", "false");
-    } else {
-      el.removeAttribute("contenteditable");
-      el.removeAttribute("spellcheck");
-    }
-  });
-}
-
-function syncEditableElements() {
-  const pk = state.park;
-  // Clear old contenteditable flags first
-  document.querySelectorAll("[data-edit-key]").forEach(el => {
-    if (!editMode) {
-      el.removeAttribute("contenteditable");
-      el.removeAttribute("spellcheck");
-    }
-  });
-
-  // 1. Static shell & section headers
-  registerEditableList(document.querySelectorAll(".sample-banner-left > span"), "banner");
-  registerEditableList(document.querySelectorAll(".brand-sub, .sidebar-footer-text strong"), "brand");
-  registerEditableList(document.querySelectorAll(".card-header .card-title > span:not(.tag), .card-header .card-desc"), `hdr:${state.view}:${pk}`);
-  registerEditableList(document.querySelectorAll("#view-weather .card > div[style*='line-height']"), "wxNote");
-  registerEditableList(document.querySelectorAll("#auditDrawer .drawer-section h4, #auditDrawer .drawer-section > div"), "audit");
-
-  // 2. Dynamic per-park overview & module elements
-  registerEditableList(document.querySelectorAll("#kpiGrid .kpi-label, #kpiGrid .kpi-num, #kpiGrid .kpi-sub, #kpiGrid .tag"), `kpi:${pk}`);
-  registerEditableList(document.querySelectorAll("#cd13Headline, #cd13Sub, #cd13Delta"), `cd13:${pk}`);
-  registerEditableList(document.querySelectorAll("#cd13EventDetail > div, #cd13EventDetail .tag"), `ev:${pk}:${state.activeEvent}`);
-  registerEditableList(document.querySelectorAll("#projFooter > div > div"), `proj:${pk}`);
-  registerEditableList(document.querySelectorAll("#fullExpList strong, #fullExpList .vp, #fullExpList .score-main, #fullExpList .exp-row > div:first-child > div"), `m3Exp:${pk}`);
-  registerEditableList(document.querySelectorAll("#personaCompareBars strong, #personaCompareBars .h-bar-meta span, #personaCompareBars div[style*='color:var(--text-muted)']"), `m1Bars:${pk}`);
-  registerEditableList(document.querySelectorAll("#previsitBars span[style*='font-weight'], #previsitBars .h-bar-meta span, #consultFunnelBox .h-bar-meta span, #consultFunnelBox div[style*='font-weight:650']"), `m2:${pk}`);
-  registerEditableList(document.querySelectorAll("#weatherCards .w-tip"), "wxTip");
-  registerEditableList(document.querySelectorAll("#slideCanvas h1, #slideCanvas h2, #slideCanvas h3, #slideCanvas p, #slideCanvas .strip-title, #slideCanvas .strip-desc, #slideCanvas .insight-head, #slideCanvas .insight-body, #slideCanvas .pillar-title, #slideCanvas .pillar-desc, #slideCanvas .sig-dash-list li, #slideNotesText"), `slide:${state.slideIdx}`);
-
-  updateEditToolbarUI();
-}
-
-function setEditMode(on) {
-  editMode = !!on;
-  document.body.classList.toggle("edit-mode", editMode);
-  document.getElementById("editToolbar").classList.toggle("open", editMode);
-  syncEditableElements();
-  if (editMode) showEditToast("已开启编辑模式：点击页面蓝色虚线框内文字即可直接修改");
-}
-
-document.addEventListener("input", (e) => {
-  const el = e.target;
-  if (!el || !el.dataset || !el.dataset.editKey) return;
-  const key = el.dataset.editKey;
-  const val = el.innerText.replace(/\r\n/g, "\n");
-  if (val.trim() === (origTextRegistry[key] || "").trim()) {
-    delete textOverrides[key];
-    el.classList.remove("is-edited");
-  } else {
-    textOverrides[key] = val;
-    el.classList.add("is-edited");
-  }
-  el._scText = undefined;
-  persistEdits();
-});
-
-function exportEditedHtml() {
-  const prevEdit = editMode;
-  const prevLang = state.lang;
-  // Clean visual state before serializing standalone HTML
-  editMode = false;
-  document.body.classList.remove("edit-mode");
-  document.getElementById("editToolbar").classList.remove("open");
-  document.getElementById("editToast").classList.remove("show");
-  if (prevLang === "hk") {
-    state.lang = "sc";
-    document.getElementById("langSelect").value = "sc";
-    renderAll();
-  } else {
-    syncEditableElements();
-  }
-
-  const stamp = Date.now();
-  const safeJson = JSON.stringify(textOverrides, null, 2).replace(/<\/script/gi, "<\\/script");
-  const replacement = `/* __TEXT_OVERRIDES_START__ */\nconst BAKED_STAMP = ${stamp};\nconst BAKED_TEXT_OVERRIDES = ${safeJson};\n/* __TEXT_OVERRIDES_END__ */`;
-  let outHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  outHtml = outHtml.replace(/\/\* __TEXT_OVERRIDES_START__ \*\/[\s\S]*?\/\* __TEXT_OVERRIDES_END__ \*\//, replacement);
-
-  // Restore live user view immediately
-  if (prevLang === "hk") {
-    state.lang = "hk";
-    document.getElementById("langSelect").value = "hk";
-    renderAll();
-  }
-  if (prevEdit) setEditMode(true);
-
-  const now = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  const ts = `${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([outHtml], { type: "text/html;charset=utf-8" }));
-  a.download = `ocean_park_dashboard_sample_V1_edited_${ts}.html`;
-  a.click();
-  showEditToast(`已导出含 ${Object.keys(textOverrides).length} 处修改的全新 HTML 文件！`);
-}
-
-function exportChangeLog() {
-  const keys = Object.keys(textOverrides);
-  if (!keys.length) {
-    showEditToast("当前尚未修改任何文案");
-    return;
-  }
-  const lines = [
-    `Ocean Park V1 文案修改清单（共 ${keys.length} 处）`,
-    `导出时间：${new Date().toLocaleString()}`,
-    "==================================================",
-    ""
-  ];
-  keys.forEach((k, i) => {
-    lines.push(`${i + 1}. [${k}]`);
-    lines.push(`   原文：${origTextRegistry[k] ?? "（自定义项）"}`);
-    lines.push(`   改为：${textOverrides[k]}`);
-    lines.push("");
-  });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }));
-  a.download = "ocean_park_dashboard_V1_text_changes.txt";
-  a.click();
-  showEditToast(`已导出 ${keys.length} 处修改记录！`);
-}
-
-function resetAllEdits() {
-  if (!Object.keys(textOverrides).length) {
-    showEditToast("当前已是默认文案");
-    return;
-  }
-  if (!window.confirm("确定还原所有已修改的文字内容，恢复为默认文案吗？")) return;
-  textOverrides = {};
-  try {
-    localStorage.removeItem(EDIT_STORAGE_KEY);
-    localStorage.removeItem(EDIT_STAMP_KEY);
-  } catch (e) {}
-  // Reload cleanly so static elements also return to pristine default text
-  window.location.reload();
 }
 
 // =========================================================================
@@ -5457,7 +5171,6 @@ window.switchView = (v) => {
   document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
   const crumb = document.getElementById("crumbTitle");
   crumb._scText = undefined; crumb.textContent = t(VIEW_TITLES[v] || v);
-  syncEditableElements();
   localizeDOM(document.getElementById(`view-${v}`));
 };
 
@@ -5557,12 +5270,6 @@ document.getElementById("toggleNotesBtn").addEventListener("click", () => {
   requestAnimationFrame(fitExecSlideStage);
 });
 
-document.getElementById("toggleEditMode").addEventListener("click", () => setEditMode(!editMode));
-document.getElementById("btnExitEditMode").addEventListener("click", () => setEditMode(false));
-document.getElementById("btnExportEditedHtml").addEventListener("click", exportEditedHtml);
-document.getElementById("btnExportChangeLog").addEventListener("click", exportChangeLog);
-document.getElementById("btnResetEdits").addEventListener("click", resetAllEdits);
-
 document.getElementById("navOpenAudit").addEventListener("click", openAuditDrawer);
 document.getElementById("topOpenAudit").addEventListener("click", openAuditDrawer);
 document.getElementById("closeAuditBtn").addEventListener("click", closeAuditDrawer);
@@ -5600,7 +5307,6 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (document.activeElement && document.activeElement.isContentEditable) return;
   if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); unpinCalDay(); urbanFestPinned = false; setUrbanFestOpen(false); }
   if (!document.getElementById("slideOverlay").classList.contains("open")) return;
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goSlide(state.slideIdx + 1); }
@@ -5609,7 +5315,7 @@ document.addEventListener("keydown", (e) => {
   if (/^[1-5]$/.test(e.key)) { goSlide(Number(e.key) - 1); }
 });
 
-// URL param support (?lang=hk&park=op&view=weather&edit=1)
+// URL param support (?lang=hk&park=op&view=weather)
 const initP = new URLSearchParams(window.location.search);
 if (["sc", "hk"].includes(initP.get("lang"))) {
   state.lang = initP.get("lang");
@@ -5634,7 +5340,6 @@ initWeatherSnapshot();
 renderAll();
 if (VIEW_TITLES[initP.get("view")]) switchView(initP.get("view"));
 if (initP.get("drawer") === "audit") openAuditDrawer();
-if (initP.get("edit") === "1") setEditMode(true);
 </script>
 </body>
 </html>
