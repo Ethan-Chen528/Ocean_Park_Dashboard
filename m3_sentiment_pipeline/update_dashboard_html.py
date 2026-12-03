@@ -513,8 +513,8 @@ function renderExperienceList(targetId) {
           <div style="font-size:10.5px;color:var(--text-subtle);margin-top:2px;">有效 ${r.pN}帖/${r.cN}评 · 实测差评 ${r.negCnt}条 (${r.negLikes.toLocaleString()}赞)</div>
         </div>
         <div class="dual-bars">
-          <div class="bar-line"><span class="bar-tag">预期</span><div class="stacked-track"><div class="st-pos" style="width:${r.pPos}%">${pctL(r.pPos)}</div><div class="st-neu" style="width:${r.pNeu}%">${pctL(r.pNeu)}</div><div class="st-neg" style="width:${r.pNeg}%">${pctL(r.pNeg)}</div></div></div>
-          <div class="bar-line"><span class="bar-tag">实测</span><div class="stacked-track"><div class="st-pos" style="width:${r.cPos}%">${pctL(r.cPos)}</div><div class="st-neu" style="width:${r.cNeu}%">${pctL(r.cNeu)}</div><div class="st-neg" style="width:${r.cNeg}%">${pctL(r.cNeg)}</div></div></div>
+          <div class="bar-line"><span class="bar-tag">预期</span><div class="stacked-track"><div class="st-pos" style="width:${r.pPos}%" data-sentiment="pos" data-val="${r.pPos}">${pctL(r.pPos)}</div><div class="st-neu" style="width:${r.pNeu}%" data-sentiment="neu" data-val="${r.pNeu}">${pctL(r.pNeu)}</div><div class="st-neg" style="width:${r.pNeg}%" data-sentiment="neg" data-val="${r.pNeg}">${pctL(r.pNeg)}</div></div></div>
+          <div class="bar-line"><span class="bar-tag">实测</span><div class="stacked-track"><div class="st-pos" style="width:${r.cPos}%" data-sentiment="pos" data-val="${r.cPos}">${pctL(r.cPos)}</div><div class="st-neu" style="width:${r.cNeu}%" data-sentiment="neu" data-val="${r.cNeu}">${pctL(r.cNeu)}</div><div class="st-neg" style="width:${r.cNeg}%" data-sentiment="neg" data-val="${r.cNeg}">${pctL(r.cNeg)}</div></div></div>
         </div>
         <div class="score-box">
           <div class="score-main ${danger?"score-danger":""}">${r.pScore.toFixed(1)} → ${r.cScore.toFixed(1)}</div>
@@ -525,6 +525,85 @@ function renderExperienceList(targetId) {
       </div>`;
     }).join("");
 }
+
+// ===== Module 3 Stacked Bar Minimal Pill Tooltip (Event Delegation) =====
+(function initStackedBarTooltip() {
+  if (window.__stackedBarTooltipBound) return;
+  window.__stackedBarTooltipBound = true;
+
+  const SENTIMENT_META = {
+    pos: { label: "正面情绪", color: "#22c55e" },
+    neu: { label: "中性情绪", color: "#94a3b8" },
+    neg: { label: "负面情绪", color: "#ef4444" }
+  };
+
+  let tip = document.getElementById("bar-tooltip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "bar-tooltip";
+    tip.className = "bar-tooltip";
+    tip.setAttribute("role", "tooltip");
+    tip.setAttribute("aria-hidden", "true");
+    tip.setAttribute("data-no-i18n", "true");
+    document.body.appendChild(tip);
+  }
+
+  let activeSeg = null;
+
+  function positionTooltip(e) {
+    const margin = 8;
+    const gap = 12;
+    const rect = tip.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let left = e.clientX - rect.width / 2;
+    let top = e.clientY - rect.height - gap;
+    if (left < margin) left = margin;
+    if (left + rect.width > vw - margin) left = Math.max(margin, vw - rect.width - margin);
+    if (top < margin) top = Math.min(vh - rect.height - margin, e.clientY + gap);
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  }
+
+  function showTooltip(seg, e) {
+    const key = seg.dataset.sentiment;
+    const val = seg.dataset.val;
+    const meta = SENTIMENT_META[key];
+    if (!meta || val === undefined || val === "") return;
+    if (activeSeg !== seg) {
+      activeSeg = seg;
+      const label = typeof t === "function" ? t(meta.label) : meta.label;
+      tip.innerHTML = `<span class="bar-tooltip-dot" style="background:${meta.color};"></span><span>${label}：${val}%</span>`;
+    }
+    tip.classList.add("is-visible");
+    tip.setAttribute("aria-hidden", "false");
+    positionTooltip(e);
+  }
+
+  function hideTooltip() {
+    if (!activeSeg && !tip.classList.contains("is-visible")) return;
+    activeSeg = null;
+    tip.classList.remove("is-visible");
+    tip.setAttribute("aria-hidden", "true");
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    const seg = e.target && e.target.closest ? e.target.closest(".stacked-track > div[data-sentiment]") : null;
+    if (seg) showTooltip(seg, e);
+    else if (activeSeg) hideTooltip();
+  });
+
+  document.addEventListener("mouseout", (e) => {
+    if (!activeSeg) return;
+    const rel = e.relatedTarget;
+    if (!rel || !rel.closest || !rel.closest(".stacked-track > div[data-sentiment]")) {
+      hideTooltip();
+    }
+  });
+
+  window.addEventListener("scroll", hideTooltip, true);
+  window.addEventListener("blur", hideTooltip);
+})();
 
 function renderRadar() {
   const wrap = document.getElementById("radarChartWrap");
@@ -915,8 +994,23 @@ function renderVoiceTable() {
     </div>"""
 
     new_audit_sec2 = """    <div class="drawer-section">
-      <h4>2. 模块三 LLM 逐条情绪评估、互动对数加权与 60 分红线</h4>
-      <div>• <strong>全量 LLM 语义重算（20,229 条）</strong>：逐条识别粤语/网络热词、反讽阴阳怪气与“先夸后贬”转折结构，输出 <code>park</code>、5 大核心 <code>aspect</code>、<code>sentiment_label</code>、<code>base_score ∈ [-1.00, +1.00]</code>、<code>confidence</code> 与 <code>is_off_topic</code>；自动剔除 <strong>2,339 条</strong>广告/代购/无关闲聊噪音（11.6%），保留 <strong>17,890 条</strong>有效体验样本（1,902 帖 + 15,988 评）。<br/>• <strong>互动对数加权（不做 Z-score 标准化）</strong>：帖文权重 <code>w = 1 + ln(1 + likes) + ln(1 + 1.5 × collects)</code>，评论权重 <code>w = 1 + ln(1 + likes)</code>；单条 <code>weighted_score = base_score × w</code>，维度加权均分 <code>w_avg = Σ(weighted_score) / Σ(w) ∈ [-1.00, +1.00]</code>。<br/>• <strong>百分制映射与 60 分红线</strong>：<code>Score = 60 + 40 × w_avg</code>（<code>-1.00 → 20分</code>、<code>0.00 → 60分红线</code>、<code>+1.00 → 100分</code>），看板同步标注百分制与原始加权分；预期 vs 实测 <code>落差 = 实测分 - 预期分</code>。<br/>• <strong>MECE 客群分类</strong>：正交划分为五大互斥主客群（亲子家庭 / 暴走式游玩 / 打卡出片 / 长辈同行 / 泛大众），并统计跨城渗透率与三段式星期分布。</div>
+      <h4>2. 游客满意度评分、互动对数加权与 60 分及格线公式</h4>
+      <div style="display:flex;flex-direction:column;gap:6px;line-height:1.55;">
+        <div><strong>1. 数据预处理：</strong>汇总四园原始样本 <strong>20,229 条</strong>，剔除 <strong>2,339 条</strong>广告/代购/无关噪音（11.6%），保留 <strong>17,890 条</strong>有效样本（1,902 帖 = 种草预期；15,988 评 = 入园实测）。</div>
+        <div><strong>2. LLM 情绪打分：</strong>基于 Antigravity 模型逐条识别粤语/网络用语、反讽及“先夸后贬”转折句式，归入 5 大体验维度并输出情绪极性、<code>base_score ∈ [-1.00, +1.00]</code> 与归因短语。</div>
+        <div><strong>3. 互动对数加权：</strong>参考欧洲央行（ECB WP 3276）对数阻尼法，帖文 <code>W = 1 + ln(1 + likes) + ln(1 + 1.5 × collects)</code>，评论 <code>W = 1 + ln(1 + likes)</code>；单条加权分 <code>= base_score × W</code>。</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin:2px 0;">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">4. 条形图占比公式（100% 堆叠加权声量比）</div>
+          <div style="font-size:12.5px;color:var(--text);">预期条（帖）与实测条（评）中的<span style="color:var(--pos);font-weight:600;">绿（正）</span>、<span style="color:var(--text-muted);font-weight:600;">灰（中）</span>、<span style="color:var(--neg);font-weight:600;">红（负）</span>并非简单条数比，而是互动对数加权声量占比：</div>
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;margin:6px 0;text-align:center;font-size:12px;font-weight:600;color:var(--text);">
+            某情感加权声量占比 = [ Σ(该情感样本权重 W) / Σ(该维度全部有效样本权重 W) ] × 100%
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">示例：1 条千赞差评（<code>W ≈ 7.9</code>）与 1 条 0 赞好评（<code>W = 1.0</code>），加权后为 <strong>89% / 11%</strong>（而非条数比 50% / 50%），既凸显高赞痛点又防止单条爆款淹没普通声音。</div>
+        </div>
+        <div><strong>5. 情绪得分与落差公式：</strong>维度加权均分 <code>w_avg = Σ(base_score × W) / Σ(W)</code>；百分制 <code>满意度得分 = 60 + 40 × w_avg</code>（<code>-1.00 → 20分</code>、<code>0.00 → 60分及格线</code>、<code>+1.00 → 100分</code>）；<code>心理落差 = 评论实测分 − 帖文预期分</code>。</div>
+        <div><strong>6. “赞 / 槽”计算规则：</strong>将同维度正/负归因短语按“<strong>具体设施 + 情绪词</strong>”做同义归并，按簇内累计权重 <code>Σ(1 + ln(1 + likes))</code> 降序排列，提取各维度 <strong>Top 2–3</strong> 代表性亮点与痛点。</div>
+        <div><strong>• 附：客群互斥归类：</strong>每篇帖文仅归入最主要的 1 类（亲子家庭 / 暴走式游玩 / 打卡出片 / 长辈同行），不重复统计。</div>
+      </div>
     </div>"""
     html = replace_exact(html, old_audit_sec2, new_audit_sec2, "Audit drawer section 2")
 
