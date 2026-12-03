@@ -501,7 +501,7 @@ function renderExperienceList(targetId) {
     setTxt("ovExpDesc", "上条=帖文预期，下条=评论实测；同步展示百分制(60+40×加权分)与原始加权情绪值 [-1.00, +1.00]");
     setBadge("ovExpBadge", parkRedlines ? "tag tag-red" : "tag tag-green", parkRedlines ? `${parkRedlines}项红线预警` : "5维全达标 ≥60");
   }
-  const pctL = (v) => (v >= 18 ? `${v}%` : v >= 12 ? `${v}` : "");
+  const pctL = (v) => (v >= 12 ? `${v}%` : "");
   el.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;">当前单园明细视图：<strong>${labelMap[pk]}</strong>（已剔除无关/广告噪音，按互动对数加权）</div>` +
     rows.map(r => {
       const gapVal = r.cScore - r.pScore;

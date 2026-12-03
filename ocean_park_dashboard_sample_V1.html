@@ -3412,7 +3412,7 @@ function renderExperienceList(targetId) {
   setTxt("m3LeftDesc", "上条=游记种草预期，下条=评论区入园实测（绿=好评 / 灰=中性 / 红=差评）；百分比为互动热度加权声量占比（非简单条数比例），60 分为及格线");
   setBadge("m3ParkBadge", `tag ${bCls}`, `${labelMap[pk]} · ${parkRedlines ? parkRedlines + "项不及格" : "全部及格"}`);
 
-  const pctL = (v) => (v >= 18 ? `${v}%` : v >= 12 ? `${v}` : "");
+  const pctL = (v) => (v >= 12 ? `${v}%` : "");
   el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--text-muted);margin-bottom:4px;"><span>当前单园明细：<strong>${labelMap[pk]}</strong>（绿/灰/红百分比为<strong>互动热度加权声量占比</strong>，非简单条数比例）</span><button type="button" class="algo-link" onclick="openAuditDrawer()">查看完整公式 ↗</button></div>` +
     rows.map(r => {
       const gapVal = r.cScore - r.pScore;
