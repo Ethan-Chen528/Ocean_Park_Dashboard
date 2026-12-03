@@ -388,14 +388,13 @@
   #fullExpList, #personaCompareBars, #weekdaySplitBox, #previsitBars, #consultFunnelBox {
     flex: 1; display: flex; flex-direction: column; justify-content: space-between;
   }
-  #overviewExpList { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-  #overviewExpList .table-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-  #overviewExpList table { flex: 1; width: 100%; height: 100%; }
-  #overviewExpList thead { height: 36px; }
-  #overviewExpList tbody tr { height: 20%; }
-  #overviewExpList .ov-exp-footnote {
+  #fullExpList .table-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #fullExpList table { flex: 1; width: 100%; height: 100%; }
+  #fullExpList thead { height: 36px; }
+  #fullExpList tbody tr { height: 20%; }
+  #fullExpList .ov-exp-footnote {
     flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
-    font-size: 12px; color: var(--text-subtle); flex-wrap: wrap; gap: 8px;
+    font-size: 12px; color: var(--text-subtle); flex-wrap: wrap; gap: 8px; margin-top: 12px;
   }
   #fullExpList > div:last-child, #previsitBars > div:last-child { border-bottom: none !important; padding-bottom: 0 !important; }
   #personaCompareBars > div { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -1421,34 +1420,6 @@
             <div id="projFooter" class="proj-footer-grid"></div>
           </div>
         </div>
-
-        <!-- Overview Row 3: 5-Dim Pass-Line Summary Matrix + Executive Takeaways -->
-        <div class="grid-12">
-          <div class="card span-8">
-            <div class="card-header">
-              <div>
-                <div class="card-title" id="ovExpTitle">
-                  <span id="ovExpTitleText">园内体验与情绪落差：及格线速览表（四园对标）</span>
-                  <span class="tag tag-red" id="ovExpBadge">6项低于60分</span>
-                  <span class="info-tip" tabindex="0">i<span class="tip-pop">60 分为满意度及格线，低于 60 分代表差评多于好评（标红预警）；“落差”= 评论区入园实测分 − 帖文种草预期分，负值越大说明游客心理落差越重。</span></span>
-                </div>
-                <div class="card-desc" id="ovExpDesc">一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；点击右侧按钮可查看详情</div>
-              </div>
-              <button class="btn-outline" onclick="switchView('experience')">查看五维详情 →</button>
-            </div>
-            <div id="overviewExpList"></div>
-          </div>
-
-          <div class="card span-4">
-            <div class="card-header">
-              <div>
-                <div class="card-title" id="ovInsightsTitle">海洋公园管理层核心洞察</div>
-                <div class="card-desc" id="ovInsightsDesc">基于内地及大湾区 17,890 条真实帖评对标的 3 个行动建议</div>
-              </div>
-            </div>
-            <div id="ovInsightsList"></div>
-          </div>
-        </div>
       </section>
 
       <!-- ==================== VIEW 2: M1 PERSONA ==================== -->
@@ -1605,12 +1576,12 @@
             <div class="card-header">
               <div>
                 <div class="card-title">
-                  <span id="m3LeftTitle">园内 5 大体验维度：宣传预期 vs 入园实测</span>
-                  <span class="info-tip" tabindex="0">i<span class="tip-pop">满分 100 分，60 分为及格线（低于 60 分说明差评占优）。“预期”取自游记主帖，“实测”取自评论区真实反馈；单园视图中的绿/灰/红百分比均为按点赞/收藏对数加权后的声量占比（非简单条数比例），点击「方法与口径」可查完整公式。</span></span>
+                  <span id="m3LeftTitle">园内体验与情绪落差：及格线速览表（四园对标）</span>
+                  <span class="tag tag-red" id="m3ParkBadge">6项低于60分</span>
+                  <span class="info-tip" tabindex="0">i<span class="tip-pop">60 分为满意度及格线，低于 60 分代表差评多于好评（标红预警）；“落差”= 评论区入园实测分 − 帖文种草预期分，负值越大说明游客心理落差越重。切换顶栏单园可查看好中差加权声量占比双条与代表原声，点击「方法与口径」可查完整公式。</span></span>
                 </div>
-                <div class="card-desc" id="m3LeftDesc">四园对标展示各园实测满意度与预期落差；切换顶栏单园可展开好中差双条与赞/槽原声</div>
+                <div class="card-desc" id="m3LeftDesc">一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；切换顶栏单园可查看好中差分布与代表原声</div>
               </div>
-              <span class="tag tag-muted" id="m3ParkBadge">四园对标</span>
             </div>
             <div id="fullExpList"></div>
           </div>
@@ -3209,87 +3180,32 @@ function renderProjectionChart() {
     <div class="proj-stat-tile"><div style="font-size:10.5px;color:var(--text-muted);">长隆秋假占比</div><div style="font-size:16px;font-weight:800;color:var(--cl-color);">49.1%</div><div style="font-size:10px;color:var(--text-subtle);white-space:nowrap;">231帖 · 最高集中</div></div>`;
 }
 
-function renderOverviewInsights() {
-  const pk = state.park;
-  const titleEl = document.getElementById("ovInsightsTitle");
-  const descEl = document.getElementById("ovInsightsDesc");
-  const box = document.getElementById("ovInsightsList");
-  titleEl._scText = undefined; descEl._scText = undefined;
-
-  if (pk === "op") {
-    titleEl.textContent = "海洋公园 · 核心运营诊断";
-    descEl.textContent = "基于 467 篇帖文与 3,390 条评论（剔除噪音后 3,398 条有效反馈）";
-    box.innerHTML = `
-      <div class="insight-item is-pos"><div class="insight-head">1. 综合满意度 69.0 分四园第一，唯一 5 项全及格</div><div class="insight-body">项目演艺 72.5 分领跑四园；排队（61.5）与天气（60.9）为四园唯一全部及格的园区（三大竞品均跌破 60 分）。</div></div>
-      <div class="insight-item is-warn"><div class="insight-head">2. 两大短板：路线落差 -20.6 分 &amp; 餐饮 62.4 分垫底</div><div class="insight-body">路线预期 84.6 → 实测 64.0（绕远/暴走累），餐饮预期 77.3 → 实测 62.4（57条差评聚焦贵与套票），亟需懒人动线卡与透明含餐套票。</div></div>
-      <div class="insight-item is-accent"><div class="insight-head">3. 评论提问率 32.8% 高意向，但跨境占比仅 13.5%</div><div class="insight-body">1,113 条行前提问聚焦门票预约与上下山交通；套票提及仅 15.2%，借 69.0 分口碑优势发力大湾区跨境拉新空间最大。</div></div>`;
-    return;
-  }
-
-  if (pk === "hkdl") {
-    titleEl.textContent = "香港迪士尼 · 核心运营诊断";
-    descEl.textContent = "基于 540 篇帖文与 2,797 条评论（剔除噪音后 3,160 条有效反馈）";
-    box.innerHTML = `
-      <div class="insight-item is-neg"><div class="insight-head">1. 两项不及格：排队 58.9 分 + 天气 58.2 分</div><div class="insight-body">排队 192 条差评（1,793赞）集中于清场故障、官网购票与安检暴晒；夏季闷热与雷雨取消烟花持续拉低天气满意度。</div></div>
-      <div class="insight-item is-accent"><div class="insight-head">2. 餐饮（66.5 分）与路线（67.3 分）双居四园第一</div><div class="insight-body">探索家餐厅、毛绒周边与清晰地图攻略口碑稳健；提问率 39.2% 四园最高，11 月秋假单月发帖激增至 155 篇。</div></div>
-      <div class="insight-item is-accent"><div class="insight-head">3. 亲子与拍照各占 38.1%，周中错峰达 54.1%</div><div class="insight-body">亲子跨境游客占 26.5%（海洋公园 2 倍），其对排队与暴晒的不满正是海洋公园截流机会点。</div></div>`;
-    return;
-  }
-
-  if (pk === "us") {
-    titleEl.textContent = "环球影城 · 核心运营诊断";
-    descEl.textContent = "基于 499 篇帖文与 6,923 条评论（剔除噪音后 6,588 条有效反馈）";
-    box.innerHTML = `
-      <div class="insight-item is-neg"><div class="insight-head">1. 两项不及格拉低综合至 63.2 分：天气 58.0 &amp; 排队 59.0</div><div class="insight-body">严寒室外停运与雨雾触发 175 条天气差评；排队 495 条差评累计 1.32 万赞，综合满意度居四园末位。</div></div>
-      <div class="insight-item is-warn"><div class="insight-head">2. 餐饮实测反超预期（+1.7 分），但热门区拥挤吐槽重</div><div class="insight-body">项目演艺 66.7 分高赞差评集中于马里奥区拥挤；餐饮因预期低（64.0）且餐券划算，实测反升至 65.7 分。</div></div>
-      <div class="insight-item is-accent"><div class="insight-head">3. 刷项目客群占 39.8%，亲子外地游客占 40.5%</div><div class="insight-body">周二至周四错峰入园占 47.9%，优速通与早享卡购买率高，但“不买快通排 4 小时”口碑两极分化明显。</div></div>`;
-    return;
-  }
-
-  if (pk === "cl") {
-    titleEl.textContent = "珠海长隆 · 核心运营诊断";
-    descEl.textContent = "基于 470 篇帖文与 5,143 条评论（剔除噪音后 4,744 条有效反馈）";
-    box.innerHTML = `
-      <div class="insight-item is-neg"><div class="insight-head">1. 两项不及格：排队 58.8 分 + 天气 58.0 分</div><div class="insight-body">秋假人流暴涨致排队跌至 58.8 分（102 条差评 / 3,986赞）；高温暴晒与降雨停烟花拖累天气得分。</div></div>
-      <div class="insight-item is-warn"><div class="insight-head">2. 餐饮定价心理落差 -21.5 分（84.5 → 63.0）</div><div class="insight-body">酒景套票种草帖把预期拉高至 84.5 分，但动物喂食收费、3 岁儿童票与园内餐饮物价吐槽引发 9,885 赞共鸣。</div></div>
-      <div class="insight-item is-accent"><div class="insight-head">3. 亲子家庭占 69.7%，秋假档期集中度达 49.1%</div><div class="insight-body">海洋演艺（68.6 分）与动线（65.2 分）表现稳健，住玩酒店套票提及率 46.6% 高居四园榜首。</div></div>`;
-    return;
-  }
-
-  titleEl.textContent = "海洋公园管理层核心洞察";
-  descEl.textContent = "基于内地及大湾区 17,890 条真实帖评对标的 3 个行动建议";
-  box.innerHTML = `
-    <div class="insight-item is-pos"><div class="insight-head">1. 发挥现有优势：整体满意度领先，排队与天气体验表现突出</div><div class="insight-body">海洋公园综合满意度达69.0分，位居四园第一；排队体验（61.5分）和天气体验（60.9分）均优于三个竞争乐园；海洋公园结合<strong>天气预报 + 实时排队</strong>可吸引怕晒怕排队的亲子客。</div></div>
-    <div class="insight-item is-warn"><div class="insight-head">2. 优先改善两大问题：游园路线与餐饮体验</div><div class="insight-body">海洋公园的游园路线评价比帖文预期低20.6分，餐饮满意度仅62.4分，为四园最低。建议优化路线指引，并推出价格透明的<strong>门票及餐饮组合套票</strong>，提升游客体验。</div></div>
-    <div class="insight-item is-accent"><div class="insight-head">3. 发挥熊猫/项目口碑，吸引大湾区跨境亲子游客</div><div class="insight-body">海洋公园项目体验 <strong>72.5 分</strong>，位居四园第一，但跨境亲子游客出行占比仅 13.5%（港迪 26.5% / 长隆 36.5%），建议重点推广大熊猫及特色游乐项目，并结合<strong>高铁交通和周中错峰优惠</strong>。</div></div>`;
-}
-
 function fmtW(v) {
   const n = Number(v || 0);
   return (n >= 0 ? "+" : "") + n.toFixed(2);
 }
 
-function renderOverviewExpMatrix() {
-  const el = document.getElementById("overviewExpList");
+function renderExperienceList(targetId) {
+  const el = document.getElementById(targetId);
   if (!el) return;
   const pk = state.park;
   const setTxt = (id, text) => { const n = document.getElementById(id); if (n) { n._scText = undefined; n.textContent = text; } };
   const setBadge = (id, cls, text) => { const n = document.getElementById(id); if (n) { n._scText = undefined; n.className = cls; n.textContent = text; } };
 
-  const dims = ["1. 排队体验与预约效率", "2. 热门项目与演艺体验", "3. 餐饮/纪念品服务定价", "4. 游园路线规划", "5. 天气与季节影响"];
-  const parks = [
-    { key: "op", label: "海洋公园", color: "var(--op-color)", dot: "dot-op" },
-    { key: "hkdl", label: "香港迪士尼", color: "var(--hkdl-color)", dot: "dot-hkdl" },
-    { key: "us", label: "环球影城", color: "var(--us-color)", dot: "dot-us" },
-    { key: "cl", label: "长隆", color: "var(--cl-color)", dot: "dot-cl" },
-  ];
-
   if (pk === "all") {
+    const dims = ["1. 排队体验与预约效率", "2. 热门项目与演艺体验", "3. 餐饮/纪念品服务定价", "4. 游园路线规划", "5. 天气与季节影响"];
+    const parks = [
+      { key: "op", label: "海洋公园", color: "var(--op-color)", dot: "dot-op" },
+      { key: "hkdl", label: "香港迪士尼", color: "var(--hkdl-color)", dot: "dot-hkdl" },
+      { key: "us", label: "环球影城", color: "var(--us-color)", dot: "dot-us" },
+      { key: "cl", label: "长隆", color: "var(--cl-color)", dot: "dot-cl" },
+    ];
     let totalRedlines = 0;
     parks.forEach(p => EXP_DATA[p.key].forEach(d => { if (d.cScore < 60) totalRedlines++; }));
-    setTxt("ovExpTitleText", "园内体验与情绪落差：及格线速览表（四园对标）");
-    setTxt("ovExpDesc", "一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；点击右侧按钮可查看详情");
-    setBadge("ovExpBadge", "tag tag-red", `${totalRedlines}项低于60分`);
+
+    setTxt("m3LeftTitle", "园内体验与情绪落差：及格线速览表（四园对标）");
+    setTxt("m3LeftDesc", "一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；切换顶栏单园可查看好中差分布与代表原声");
+    setBadge("m3ParkBadge", "tag tag-red", `${totalRedlines}项低于60分`);
 
     const rowsHtml = dims.map((dim, idx) => {
       const scores = parks.map(p => EXP_DATA[p.key][idx].cScore);
@@ -3317,7 +3233,7 @@ function renderOverviewExpMatrix() {
     el.innerHTML = `<div class="table-wrap"><table>
       <thead><tr>
         <th>体验维度</th>
-        ${parks.map(p => `<th style="text-align:center;"><span class="dot ${p.dot}"></span> ${p.label}</th>`).join("")}
+        ${parks.map(p => `<th style="text-align:center;">${p.label}</th>`).join("")}
         <th style="text-align:center;">及格状态</th>
       </tr></thead>
       <tbody>${rowsHtml}</tbody>
@@ -3326,81 +3242,6 @@ function renderOverviewExpMatrix() {
       <span>绿字「领先」表示该维度四园最高分；红字「预警」表示低于 60 分及格线</span>
       <span>海洋公园为唯一 5 维全部及格园区（排队 61.5 / 天气 60.9 双达标）</span>
     </div>`;
-    return;
-  }
-
-  const rows = EXP_DATA[pk];
-  const labelMap = { op: "香港海洋公园", hkdl: "香港迪士尼乐园", us: "环球影城", cl: "长隆" };
-  const parkRedlines = rows.filter(r => r.cScore < 60).length;
-  setTxt("ovExpTitleText", `园内体验与情绪落差：${labelMap[pk]}及格线速览`);
-  setTxt("ovExpDesc", "汇总各维度宣传预期→入园实测分、心理落差与差评量；点击右侧按钮查看完整好中差比例与原声");
-  setBadge("ovExpBadge", parkRedlines ? "tag tag-red" : "tag tag-green", parkRedlines ? `${parkRedlines}项低于60分` : "5项全部及格");
-
-  el.innerHTML = `<div class="table-wrap"><table>
-    <thead><tr><th>体验维度</th><th style="text-align:right;">宣传预期 → 入园实测</th><th style="text-align:right;">心理落差</th><th style="text-align:right;">差评条数（获赞）</th><th style="text-align:center;">状态</th></tr></thead>
-    <tbody>${rows.map(r => {
-      const gapVal = r.cScore - r.pScore;
-      const gap = (gapVal >= 0 ? "+" : "") + gapVal.toFixed(1);
-      const danger = r.cScore < 60;
-      return `<tr style="${danger ? "background:var(--neg-soft);" : ""}" title="原始加权情绪值：预期 ${fmtW(r.pWScore)} → 实测 ${fmtW(r.cWScore)}">
-        <td style="font-weight:650;">${r.name}</td>
-        <td style="text-align:right;font-variant-numeric:tabular-nums;">${r.pScore.toFixed(1)} → <strong style="color:${danger ? "var(--neg)" : "var(--text)"};">${r.cScore.toFixed(1)} 分</strong></td>
-        <td style="text-align:right;font-variant-numeric:tabular-nums;color:${gapVal < -15 ? "var(--warn)" : "var(--text-muted)"};font-weight:600;">${gap}</td>
-        <td style="text-align:right;font-variant-numeric:tabular-nums;color:var(--text-muted);">${r.negCnt}条（${r.negLikes.toLocaleString()}赞）</td>
-        <td style="text-align:center;"><span class="tag ${danger ? "tag-red" : "tag-green"}">${danger ? "不及格" : "及格"}</span></td>
-      </tr>`;
-    }).join("")}</tbody>
-  </table></div>`;
-}
-
-function renderExperienceList(targetId) {
-  const el = document.getElementById(targetId);
-  const pk = state.park;
-  const setTxt = (id, text) => { const n = document.getElementById(id); if (n) { n._scText = undefined; n.textContent = text; } };
-  const setBadge = (id, cls, text) => { const n = document.getElementById(id); if (n) { n._scText = undefined; n.className = cls; n.textContent = text; } };
-
-  if (pk === "all") {
-    const dims = ["1. 排队体验与预约效率", "2. 热门项目与演艺体验", "3. 餐饮/纪念品服务定价", "4. 游园路线规划", "5. 天气与季节影响"];
-    const parks = [
-      { key: "op", label: "海洋公园", color: "var(--op-color)", dot: "dot-op" },
-      { key: "hkdl", label: "香港迪士尼", color: "var(--hkdl-color)", dot: "dot-hkdl" },
-      { key: "us", label: "环球影城", color: "var(--us-color)", dot: "dot-us" },
-      { key: "cl", label: "长隆", color: "var(--cl-color)", dot: "dot-cl" },
-    ];
-    let totalRedlines = 0;
-    parks.forEach(p => EXP_DATA[p.key].forEach(d => { if (d.cScore < 60) totalRedlines++; }));
-
-    setTxt("m3LeftTitle", "园内 5 大体验维度：宣传预期 vs 入园实测");
-    setTxt("m3LeftDesc", "满分 100 分，竖向红线为 60 分及格线（括号内为实测分相对宣传预期的落差）；切换顶栏单园可展开好中差比例与赞/槽原声");
-    setBadge("m3ParkBadge", "tag tag-lime", `四园实测 · ${totalRedlines}项不及格`);
-
-    el.innerHTML = dims.map((dim, idx) => {
-      const alerts = parks.filter(p => EXP_DATA[p.key][idx].cScore < 60).map(p => `${p.label} ${EXP_DATA[p.key][idx].cScore.toFixed(1)}分`);
-      return `
-        <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:5px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:12.5px;">${dim}</strong>
-            <span class="tag ${alerts.length ? "tag-red" : "tag-green"}">${alerts.length ? "低于60分：" + alerts.join(" / ") : "四园均 ≥ 60分"}</span>
-          </div>
-          ${parks.map(p => {
-            const d = EXP_DATA[p.key][idx];
-            const gapVal = d.cScore - d.pScore;
-            const gap = (gapVal >= 0 ? "+" : "") + gapVal.toFixed(1);
-            const danger = d.cScore < 60;
-            return `<div class="exp-all-row" title="宣传预期 ${d.pScore.toFixed(1)}分 → 入园实测 ${d.cScore.toFixed(1)}分（原始加权值 ${fmtW(d.cWScore)}）">
-              <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:${danger?"var(--neg)":"var(--text)"};"><span class="dot ${p.dot}"></span>${p.label}</span>
-              <div style="position:relative;height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden;">
-                <div style="width:${Math.max(5, Math.min(100, d.cScore))}%;height:100%;background:${danger?"var(--neg)":p.color};border-radius:99px;"></div>
-                <div style="position:absolute;left:60%;top:0;bottom:0;width:1.5px;background:var(--neg);opacity:0.65;"></div>
-              </div>
-              <div style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;">
-                <strong style="color:${danger?"var(--neg)":"var(--text)"};">${d.cScore.toFixed(1)} 分</strong>
-                <span style="font-size:10.5px;color:var(--text-muted);">（落差 ${gap}）${danger?" · 低于60分":""}</span>
-              </div>
-            </div>`;
-          }).join("")}
-        </div>`;
-    }).join("");
     return;
   }
 
@@ -5372,9 +5213,7 @@ function renderAll() {
   renderKPIs();
   renderCD13();
   renderProjectionChart();
-  renderOverviewExpMatrix();
   renderExperienceList("fullExpList");
-  renderOverviewInsights();
   renderRadar();
   renderPersonaView();
   renderPrevisitView();
@@ -5495,8 +5334,6 @@ function syncEditableElements() {
   registerEditableList(document.querySelectorAll("#cd13Headline, #cd13Sub, #cd13Delta"), `cd13:${pk}`);
   registerEditableList(document.querySelectorAll("#cd13EventDetail > div, #cd13EventDetail .tag"), `ev:${pk}:${state.activeEvent}`);
   registerEditableList(document.querySelectorAll("#projFooter > div > div"), `proj:${pk}`);
-  registerEditableList(document.querySelectorAll("#ovInsightsTitle, #ovInsightsDesc, #ovInsightsList > div > div"), `ins:${pk}`);
-  registerEditableList(document.querySelectorAll("#overviewExpList strong"), `ovExp:${pk}`);
   registerEditableList(document.querySelectorAll("#fullExpList strong, #fullExpList .vp, #fullExpList .score-main, #fullExpList .exp-row > div:first-child > div"), `m3Exp:${pk}`);
   registerEditableList(document.querySelectorAll("#personaCompareBars strong, #personaCompareBars .h-bar-meta span, #personaCompareBars div[style*='color:var(--text-muted)']"), `m1Bars:${pk}`);
   registerEditableList(document.querySelectorAll("#previsitBars span[style*='font-weight'], #previsitBars .h-bar-meta span, #consultFunnelBox .h-bar-meta span, #consultFunnelBox div[style*='font-weight:650']"), `m2:${pk}`);

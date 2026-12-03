@@ -447,44 +447,45 @@ function renderExperienceList(targetId) {
     let totalRedlines = 0;
     parks.forEach(p => EXP_DATA[p.key].forEach(d => { if (d.cScore < 60) totalRedlines++; }));
 
-    if (isFull) {
-      setTxt("m3LeftTitle", "5 大园内体验维度：四园 LLM 加权实测对标");
-      setTxt("m3LeftDesc", "20,229 条全量 LLM 逐条评估 + 互动对数加权（60+40×加权均分，0.00=60分红线）；括号内为原始加权分与预期落差");
-      setBadge("m3ParkBadge", "tag tag-lime", `LLM加权 · ${totalRedlines}项红线`);
-    } else {
-      setTxt("ovExpTitleText", "园内 5 大体验维度：LLM 加权实测得分与红线对标");
-      setTxt("ovExpDesc", "按 60+40×加权均分映射（括号附原始加权分 [-1,+1]）；切换顶栏单园可看加权好中差双条与原声");
-      setBadge("ovExpBadge", "tag tag-red", `${totalRedlines}项红线预警`);
-    }
+    setTxt("m3LeftTitle", "园内体验与情绪落差：及格线速览表（四园对标）");
+    setTxt("m3LeftDesc", "一眼对比四园 5 大体验项实测满意度与心理落差（标红为低于 60 分及格线）；切换顶栏单园可查看好中差分布与代表原声");
+    setBadge("m3ParkBadge", "tag tag-red", `${totalRedlines}项低于60分`);
 
-    el.innerHTML = dims.map((dim, idx) => {
-      const alerts = parks.filter(p => EXP_DATA[p.key][idx].cScore < 60).map(p => `${p.label} ${EXP_DATA[p.key][idx].cScore.toFixed(1)}分`);
-      return `
-        <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:5px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:12.5px;">${dim}</strong>
-            <span class="tag ${alerts.length ? "tag-red" : "tag-green"}">${alerts.length ? "红线预警：" + alerts.join(" / ") : "四园均 ≥ 60分"}</span>
-          </div>
-          ${parks.map(p => {
-            const d = EXP_DATA[p.key][idx];
-            const gapVal = d.cScore - d.pScore;
-            const gap = (gapVal >= 0 ? "+" : "") + gapVal.toFixed(1);
-            const danger = d.cScore < 60;
-            return `<div style="display:grid;grid-template-columns:96px 1fr 188px;align-items:center;gap:10px;font-size:11.5px;">
-              <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:${danger?"var(--neg)":"var(--text)"};"><span class="dot ${p.dot}"></span>${p.label}</span>
-              <div style="position:relative;height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden;">
-                <div style="width:${Math.max(5, Math.min(100, d.cScore))}%;height:100%;background:${danger?"var(--neg)":p.color};border-radius:99px;"></div>
-                <div style="position:absolute;left:60%;top:0;bottom:0;width:1.5px;background:var(--neg);opacity:0.65;"></div>
-              </div>
-              <div style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;">
-                <strong style="color:${danger?"var(--neg)":"var(--text)"};">${d.cScore.toFixed(1)}分</strong>
-                <span style="font-size:10.5px;color:${danger?"var(--neg)":"var(--primary)"};font-weight:600;"> [${fmtW(d.cWScore)}]</span>
-                <span style="font-size:10px;color:var(--text-muted);"> (${gap})${danger?" ⚠️":""}</span>
-              </div>
-            </div>`;
-          }).join("")}
-        </div>`;
+    const rowsHtml = dims.map((dim, idx) => {
+      const scores = parks.map(p => EXP_DATA[p.key][idx].cScore);
+      const maxS = Math.max(...scores);
+      const alerts = parks.filter(p => EXP_DATA[p.key][idx].cScore < 60).length;
+      const cells = parks.map(p => {
+        const d = EXP_DATA[p.key][idx];
+        const danger = d.cScore < 60;
+        const isBest = d.cScore === maxS;
+        const gapVal = d.cScore - d.pScore;
+        const gap = (gapVal >= 0 ? "+" : "") + gapVal.toFixed(1);
+        const bg = danger ? "background:var(--neg-soft);" : (isBest ? "background:var(--pos-soft);" : "");
+        return `<td style="text-align:center;font-variant-numeric:tabular-nums;${bg}" title="宣传预期 ${d.pScore.toFixed(1)}分 → 入园实测 ${d.cScore.toFixed(1)}分（原始加权值 ${fmtW(d.cWScore)}）">
+          <div style="font-family:var(--font-mono);font-weight:500;font-size:13px;color:${danger ? "var(--neg)" : (isBest ? "var(--pos)" : "var(--text)")};">${d.cScore.toFixed(1)}${danger ? " · 预警" : (isBest ? " · 领先" : "")}</div>
+          <div style="font-size:10px;color:var(--text-subtle);">落差 ${gap}</div>
+        </td>`;
+      }).join("");
+      return `<tr>
+        <td style="font-weight:650;white-space:nowrap;">${dim}</td>
+        ${cells}
+        <td style="text-align:center;white-space:nowrap;"><span class="tag ${alerts ? "tag-red" : "tag-green"}">${alerts ? `${alerts}园不及格` : "全及格"}</span></td>
+      </tr>`;
     }).join("");
+
+    el.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr>
+        <th>体验维度</th>
+        ${parks.map(p => `<th style="text-align:center;">${p.label}</th>`).join("")}
+        <th style="text-align:center;">及格状态</th>
+      </tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table></div>
+    <div class="ov-exp-footnote">
+      <span>绿字「领先」表示该维度四园最高分；红字「预警」表示低于 60 分及格线</span>
+      <span>海洋公园为唯一 5 维全部及格园区（排队 61.5 / 天气 60.9 双达标）</span>
+    </div>`;
     return;
   }
 
