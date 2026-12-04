@@ -20,15 +20,20 @@ Benchmarked across four flagship resorts: **Ocean Park Hong Kong (`op`)** × **H
 
 ### 2. Core Analytical Modules & Dual Built-In 16:9 Presentation Stages
 
-| Module 2: Pre-Visit Inquiry Funnel × Baidu 3-Curve Search Heat | Module 3: 5-Dimension Pass-Line Heatmap × In-Park Radar |
+| Module 1: Orthogonal Personas × Baidu 34-Province Origin & TGI | Module 2: Pre-Visit Inquiry Funnel × Baidu 3-Curve Search Heat |
 | :---: | :---: |
-| ![Module 2 Pre-Visit and Baidu Search Heat](./docs/assets/02_previsit_search_heat.png) | ![Module 3 Pass-Line Heatmap](./docs/assets/03_experience_gap_matrix.png) |
-| Strictly separates post mention rates from dual-denominator comment inquiry rates, paired with 180-day `0–100` normalized Brand, Mobile, and `Ticket + Guide` search curves across seasonal windows. | Decouples pre-visit expectation (posts) from in-park reality (comments), highlighting category leaders (`Green`) and sub-60 redline alerts (`Red`) across five core touchpoints. |
+| ![Module 1 Personas and Origin TGI](./docs/assets/m1_persona_origin_tgi.png) | ![Module 2 Pre-Visit and Baidu Search Heat](./docs/assets/02_previsit_search_heat.png) |
+| MECE mutually exclusive persona classification (summing to 100%) paired with cross-border penetration, weekday/weekend heatmaps, and Baidu 34-province origin & age/gender TGI profiles. | Strictly separates post mention rates from dual-denominator comment inquiry rates, paired with 180-day `0–100` normalized Brand, Mobile, and `Ticket + Guide` search curves across seasonal windows. |
 
-| Module 4: HK–Mainland Dual Calendar × 7-Day Crowding & Live Queues | Dual Built-In 16:9 Stages: 5-Page Executive & 12-Page Technical Deck |
+| Module 3: 5-Dimension Pass-Line Heatmap × In-Park Radar | Module 4: HK–Mainland Dual Calendar × 7-Day Crowding & Live Queues |
 | :---: | :---: |
-| ![Module 4 Calendar and Crowding Forecast](./docs/assets/04_calendar_crowd_forecast.png) | ![Executive Briefing Stage](./docs/assets/05_exec_briefing_stage.png)<br/>![Technical Briefing Stage](./docs/assets/06_tech_briefing_stage.png) |
-| Overlays Hong Kong public holidays, Mainland statutory breaks, and 20-province school autumn breaks with HKO weather attenuation to project 7-day first-entry crowding and monitor live cable-car/ride wait times. | Native zero-dependency `1920×1080` auto-scaling stages: **5-Page Executive Briefing** (top) and **12-Page Swiss Precision Blueprint Technical Specification** (bottom, with `G` grid overview & `N` speaker notes). |
+| ![Module 3 Pass-Line Heatmap](./docs/assets/03_experience_gap_matrix.png) | ![Module 4 Calendar and Crowding Forecast](./docs/assets/04_calendar_crowd_forecast.png) |
+| Decouples pre-visit expectation (posts) from in-park reality (comments), highlighting category leaders (`Green`) and sub-60 redline alerts (`Red`) across five core touchpoints. | Overlays Hong Kong public holidays, Mainland statutory breaks, and 20-province school autumn breaks with HKO weather attenuation to project 7-day first-entry crowding and monitor live cable-car/ride wait times. |
+
+| Built-In Executive Briefing (5-Page · 1920×1080 Stage) | Built-In Technical Briefing (12-Page · Swiss Blueprint Stage) |
+| :---: | :---: |
+| ![Executive Briefing Stage](./docs/assets/05_exec_briefing_stage.png) | ![Technical Briefing Stage](./docs/assets/06_tech_briefing_stage.png) |
+| Pyramid-structured executive summary (Overview → Cross-Border Personas → Bundled Packages → 5-Dimension Gaps → 90-Day Roadmap) with `N` speaker notes and PDF print. | Complete 5-layer architecture, M1–M4 formulas, production Antigravity prompts, and data schemas with arrow navigation, `G` 12-sheet overview grid, `N` speaker notes, and instant SC/HK localization. |
 
 ---
 
