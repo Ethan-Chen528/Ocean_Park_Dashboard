@@ -1183,10 +1183,189 @@
     .weather-row { grid-template-columns: repeat(7, minmax(76px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
   }
   @media (max-width: 540px) { .grid-4, .si-kpi-strip, .queue-kpi-strip, .transit-banner, .ride-grid { grid-template-columns: 1fr; } }
+
+  /* ===== Technical Briefing Slides — Swiss Precision Blueprint (1920x1080 Fixed Stage) ===== */
+  .tech-slide-overlay {
+    display: none; position: fixed; inset: 0; z-index: 102;
+    background: #dde3ec; color: #0f172a; flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    --bg: #f4f6f9;
+    --viewport-bg: #dde3ec;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-code: #0f172a;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --cobalt: #0055b2;
+    --cobalt-dark: #003e85;
+    --cobalt-soft: rgba(0, 85, 178, 0.08);
+    --cobalt-border: rgba(0, 85, 178, 0.32);
+    --green: #0d8a52;
+    --green-soft: rgba(13, 138, 82, 0.09);
+    --red: #d92d20;
+    --red-soft: rgba(217, 45, 32, 0.09);
+    --amber: #b45309;
+    --amber-soft: rgba(180, 83, 9, 0.10);
+    --line: #cbd5e1;
+    --line-light: #e2e8f0;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tech-slide-overlay.open { display: flex; }
+  #techSlideOverlay *, #techSlideOverlay *::before, #techSlideOverlay *::after { box-sizing: border-box; }
+  #techSlideOverlay h1, #techSlideOverlay h2, #techSlideOverlay p, #techSlideOverlay ul { margin: 0; padding: 0; }
+  #techSlideOverlay .deck-topbar {
+    height: 48px; padding: 0 20px; background: #0f172a; color: #e2e8f0;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); flex-shrink: 0; z-index: 40;
+  }
+  #techSlideOverlay .tb-left { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; }
+  #techSlideOverlay .tb-badge {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    padding: 3px 8px; background: rgba(77, 156, 255, 0.16); color: #60a5fa;
+    border: 1px solid rgba(96, 165, 250, 0.3); border-radius: 3px; letter-spacing: 0.05em;
+  }
+  #techSlideOverlay .tb-actions { display: flex; align-items: center; gap: 8px; }
+  #techSlideOverlay .tb-btn {
+    height: 30px; padding: 0 11px; border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05); color: #f1f5f9;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+  #techSlideOverlay .tb-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+  #techSlideOverlay .tb-btn.active { background: var(--cobalt); border-color: #60a5fa; color: #ffffff; }
+  #techSlideOverlay .tb-btn-exit { background: rgba(217, 45, 32, 0.18); border-color: rgba(248, 113, 113, 0.38); color: #fecaca; }
+  #techSlideOverlay .tb-btn-exit:hover { background: rgba(217, 45, 32, 0.32); border-color: rgba(248, 113, 113, 0.6); color: #ffffff; }
+  #techSlideOverlay .tb-btn kbd {
+    font-family: var(--font-mono); font-size: 10.5px; opacity: 0.75;
+    padding: 1px 4px; background: rgba(0, 0, 0, 0.28); border-radius: 2px;
+  }
+  #techSlideOverlay .deck-workspace { flex: 1; display: flex; position: relative; overflow: hidden; min-height: 0; }
+  #techSlideOverlay .stage-viewport { flex: 1; position: relative; overflow: hidden; }
+  #techSlideOverlay .tech-stage-canvas {
+    position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.036) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
+    background-size: 48px 48px; padding: 50px 80px 46px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 20px 56px rgba(15, 23, 42, 0.16);
+  }
+  #techSlideOverlay .notes-drawer {
+    width: 0; overflow: hidden; background: #ffffff; border-left: 1px solid var(--line);
+    transition: width 0.24s var(--ease); display: flex; flex-direction: column; flex-shrink: 0;
+  }
+  #techSlideOverlay .notes-drawer.open { width: 360px; }
+  #techSlideOverlay .notes-inner { width: 360px; padding: 24px 22px; overflow-y: auto; height: 100%; }
+  #techSlideOverlay .notes-kicker { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--cobalt); margin-bottom: 10px; }
+  #techSlideOverlay .notes-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line-light); }
+  #techSlideOverlay .notes-body { font-size: 13.5px; line-height: 1.75; color: var(--muted); white-space: pre-line; }
+  #techSlideOverlay .deck-footer {
+    height: 44px; padding: 0 20px; background: #ffffff; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; z-index: 40;
+  }
+  #techSlideOverlay .foot-counter { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  #techSlideOverlay .foot-dots { display: flex; align-items: center; gap: 7px; }
+  #techSlideOverlay .dot-btn { width: 20px; height: 6px; border-radius: 2px; border: none; background: var(--line); cursor: pointer; transition: all 0.2s var(--ease); }
+  #techSlideOverlay .dot-btn:hover { background: var(--subtle); }
+  #techSlideOverlay .dot-btn.active { width: 38px; background: var(--cobalt); }
+  #techSlideOverlay .nav-btn {
+    height: 28px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--line);
+    background: var(--surface-subtle); font-size: 12px; font-weight: 500; color: var(--ink); cursor: pointer;
+  }
+  #techSlideOverlay .nav-btn:hover { background: var(--line-light); }
+  #techSlideOverlay .spec-bar {
+    display: grid; grid-template-columns: 260px 1fr auto; border: 1px solid var(--ink);
+    background: var(--surface); font-family: var(--font-mono); font-size: 13px; flex-shrink: 0;
+  }
+  #techSlideOverlay .spec-cell { padding: 10px 18px; border-right: 1px solid var(--ink); display: flex; align-items: center; gap: 10px; font-weight: 500; white-space: nowrap; }
+  #techSlideOverlay .spec-cell:last-child { border-right: none; justify-content: flex-end; color: var(--cobalt); font-weight: 600; }
+  #techSlideOverlay .sq { width: 8px; height: 8px; background: var(--cobalt); display: inline-block; flex-shrink: 0; }
+  #techSlideOverlay .slide-head { margin: 18px 0 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; }
+  #techSlideOverlay .sec-tag {
+    display: inline-block; padding: 4px 11px; background: var(--cobalt-soft); border-left: 3px solid var(--cobalt);
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--cobalt);
+    letter-spacing: 0.06em; margin-bottom: 10px; text-transform: uppercase;
+  }
+  #techSlideOverlay .slide-h1 { font-size: 54px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  #techSlideOverlay .slide-h2 { font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+  #techSlideOverlay .slide-sub { font-size: 16.5px; line-height: 1.54; color: var(--muted); max-width: 620px; text-align: right; text-wrap: balance; }
+  #techSlideOverlay .code-pill { font-family: var(--font-mono); font-size: 0.84em; font-weight: 600; color: var(--cobalt); background: var(--surface); border: 1px solid var(--line); padding: 1px 10px; border-radius: 5px; }
+  #techSlideOverlay .slide-main { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  #techSlideOverlay .bp-card { background: var(--surface); border: 1px solid var(--line); padding: 24px 28px; display: flex; flex-direction: column; }
+  #techSlideOverlay .bp-card.accent-top { border-top: 3px solid var(--cobalt); }
+  #techSlideOverlay .bp-card.ink-top { border-top: 3px solid var(--ink); }
+  #techSlideOverlay .bp-card-hdr {
+    display: flex; justify-content: space-between; align-items: center; padding-bottom: 11px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--line-light); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--subtle); letter-spacing: 0.05em;
+  }
+  #techSlideOverlay .bp-card-title { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  #techSlideOverlay .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 100%; }
+  #techSlideOverlay .grid-2-asym { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 24px; height: 100%; }
+  #techSlideOverlay .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; height: 100%; }
+  #techSlideOverlay .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+  #techSlideOverlay .bp-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  #techSlideOverlay .bp-table th {
+    text-align: left; padding: 9px 11px; background: var(--surface-subtle); border-bottom: 1.5px solid var(--line);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  #techSlideOverlay .bp-table td { padding: 10px 11px; border-bottom: 1px solid var(--line-light); color: var(--ink); vertical-align: middle; line-height: 1.44; }
+  #techSlideOverlay .bp-table td:first-child { white-space: nowrap; }
+  #techSlideOverlay .bp-table tr:last-child td { border-bottom: none; }
+  #techSlideOverlay .bp-table .num { font-family: var(--font-mono); text-align: right; font-weight: 600; white-space: nowrap; }
+  #techSlideOverlay .bp-table tr.hl td { background: var(--cobalt-soft); font-weight: 600; }
+  #techSlideOverlay .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  #techSlideOverlay .badge-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid var(--cobalt-border); }
+  #techSlideOverlay .badge-green { background: var(--green-soft); color: var(--green); }
+  #techSlideOverlay .badge-red { background: var(--red-soft); color: var(--red); }
+  #techSlideOverlay .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  #techSlideOverlay .badge-muted { background: var(--surface-subtle); color: var(--muted); border: 1px solid var(--line); }
+  #techSlideOverlay .code-box {
+    background: var(--surface-code); color: #e2e8f0; padding: 16px 20px; border-radius: 4px;
+    font-family: var(--font-mono); font-size: 12.8px; line-height: 1.58; overflow: hidden; white-space: pre-wrap;
+  }
+  #techSlideOverlay .code-box .cm { color: #94a3b8; }
+  #techSlideOverlay .code-box .kw { color: #60a5fa; font-weight: 600; }
+  #techSlideOverlay .code-box .st { color: #34d399; }
+  #techSlideOverlay .code-box .wn { color: #fbbf24; }
+  #techSlideOverlay .formula-panel { background: var(--surface-subtle); border: 1px solid var(--line); border-left: 4px solid var(--cobalt); padding: 14px 18px; margin-bottom: 12px; }
+  #techSlideOverlay .formula-lbl { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--subtle); letter-spacing: 0.05em; margin-bottom: 5px; }
+  #techSlideOverlay .formula-exp { font-family: var(--font-mono); font-size: 17.5px; font-weight: 700; color: var(--ink); }
+  #techSlideOverlay .formula-desc { font-size: 13.5px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+  #techSlideOverlay .slide-foot-strip { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); flex-shrink: 0; margin-top: 16px; }
+  #techSlideOverlay .sf-cell { padding: 10px 20px; border-right: 1px solid var(--line-light); display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
+  #techSlideOverlay .sf-cell:last-child { border-right: none; }
+  #techSlideOverlay .sf-lbl { font-size: 12px; color: var(--subtle); font-weight: 600; white-space: nowrap; }
+  #techSlideOverlay .sf-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #techSlideOverlay .sf-val.cobalt { color: var(--cobalt); }
+  #techSlideOverlay .sf-val.green { color: var(--green); }
+  #techSlideOverlay .sf-val.red { color: var(--red); }
+  #techSlideOverlay .bp-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  #techSlideOverlay .bp-list li { position: relative; padding-left: 17px; font-size: 15px; line-height: 1.52; color: var(--muted); }
+  #techSlideOverlay .bp-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--cobalt); }
+  #techSlideOverlay .bp-list li strong { color: var(--ink); font-weight: 600; }
+  #techSlideOverlay .grid-modal { position: absolute; inset: 48px 0 44px 0; background: rgba(15, 23, 42, 0.86); z-index: 60; display: none; padding: 32px 52px; overflow-y: auto; }
+  #techSlideOverlay .grid-modal.open { display: block; }
+  #techSlideOverlay .overview-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1520px; margin: 0 auto; }
+  #techSlideOverlay .ov-card { background: var(--surface); border: 2px solid transparent; padding: 18px 20px; cursor: pointer; border-radius: 4px; transition: transform 0.16s var(--ease), border-color 0.16s var(--ease); }
+  #techSlideOverlay .ov-card:hover { transform: translateY(-2px); border-color: #60a5fa; }
+  #techSlideOverlay .ov-card.active { border-color: var(--cobalt); background: #f8fbff; }
+  #techSlideOverlay .ov-idx { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--cobalt); margin-bottom: 5px; }
+  #techSlideOverlay .ov-ttl { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  #techSlideOverlay .ov-dsc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  @keyframes bpReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  #techSlideOverlay .rev { animation: bpReveal 0.36s var(--ease) both; }
+  #techSlideOverlay .d1 { animation-delay: 0.04s; }
+  #techSlideOverlay .d2 { animation-delay: 0.09s; }
   @media print {
-    .sidebar, .topbar, .scope-banner, .slide-topbar, .slide-footer, .slide-notes, .drawer-backdrop { display: none !important; }
-    .slide-overlay.open { position: static; background: #ffffff; }
-    .sig-deck-stage { border: none; box-shadow: none; }
+    .sidebar, .topbar, .scope-banner, .slide-topbar, .slide-footer, .slide-notes, .drawer-backdrop, #techSlideOverlay .deck-topbar, #techSlideOverlay .deck-footer, #techSlideOverlay .notes-drawer, #techSlideOverlay .grid-modal { display: none !important; }
+    .slide-overlay.open, .tech-slide-overlay.open { position: static; background: #ffffff; }
+    .sig-deck-stage, #techSlideOverlay .tech-stage-canvas { border: none; box-shadow: none; }
   }
 </style>
 </head>
@@ -1240,6 +1419,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <span class="nav-label">管理层汇报视图</span>
           <span class="nav-badge">5页</span>
+        </button>
+        <button class="nav-item" id="navOpenTechSlide" title="进入技术汇报视图">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+          <span class="nav-label">技术汇报视图</span>
+          <span class="nav-badge">12页</span>
         </button>
         <button class="nav-item" id="navOpenAudit" title="方法、口径与数据导出">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -1873,6 +2057,46 @@
     </div>
   </div>
 </div>
+
+<!-- ==================== TECHNICAL BRIEFING SLIDE MODE (12 SHEETS) ==================== -->
+<div class="tech-slide-overlay" id="techSlideOverlay">
+  <header class="deck-topbar">
+    <div class="tb-left">
+      <span class="tb-badge">TECH SPEC · 12 SHEETS</span>
+      <span>香港海洋公园四园竞争情报系统 · 系统技术规格与工程交付简报</span>
+    </div>
+    <div class="tb-actions">
+      <button class="tb-btn" id="techBtnOverview">页面总览 <kbd>G</kbd></button>
+      <button class="tb-btn" id="techBtnNotes">演讲口播稿 <kbd>N</kbd></button>
+      <button class="tb-btn" id="techBtnPrint">打印 / PDF</button>
+      <button class="tb-btn tb-btn-exit" id="closeTechSlideBtn">退出（Esc）</button>
+    </div>
+  </header>
+  <div class="deck-workspace">
+    <main class="stage-viewport" id="techStageViewport">
+      <section class="tech-stage-canvas" id="techSlideStage"></section>
+    </main>
+    <aside class="notes-drawer" id="techNotesDrawer">
+      <div class="notes-inner">
+        <div class="notes-kicker">SPEAKER NOTES · 汇报口播提示</div>
+        <div class="notes-title" id="techNotesTitle"></div>
+        <div class="notes-body" id="techNotesBody"></div>
+      </div>
+    </aside>
+    <div class="grid-modal" id="techOverviewModal">
+      <div class="overview-cards" id="techOverviewCards"></div>
+    </div>
+  </div>
+  <footer class="deck-footer">
+    <div class="foot-counter" id="techFootCounter">SHEET 01 / 12</div>
+    <div class="foot-dots" id="techFootDots"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="nav-btn" id="prevTechSlideBtn">← 上一页</button>
+      <button class="nav-btn" id="nextTechSlideBtn">下一页 →</button>
+    </div>
+  </footer>
+</div>
+
 
 <div id="bar-tooltip" class="bar-tooltip" role="tooltip" aria-hidden="true" data-no-i18n="true"></div>
 
@@ -2629,7 +2853,8 @@ const state = {
   calYear: 2026,
   calMonth: 11,
   calLayers: { peak: true, gbaAutumn: true, promo: true, hkSchool: false },
-  slideIdx: 0
+  slideIdx: 0,
+  techSlideIdx: 0
 };
 
 const VIEW_TITLES = {
@@ -2643,7 +2868,7 @@ const VIEW_TITLES = {
 
 const PHRASE_MAP = [
   ["小红书", "小紅書"], ["海洋公园", "海洋公園"], ["环球影城", "環球影城"], ["长隆", "長隆"],
-  ["四园对标", "四園對標"], ["四园实测", "四園實測"], ["四园", "四園"], ["管理总览", "管理總覽"], ["汇报视图", "匯報視圖"], ["方法与口径", "方法與口徑"],
+  ["四园对标", "四園對標"], ["四园实测", "四園實測"], ["四园", "四園"], ["管理总览", "管理總覽"], ["技术汇报视图", "技術匯報視圖"], ["管理层汇报视图", "管理層匯報視圖"], ["汇报视图", "匯報視圖"], ["方法与口径", "方法與口徑"],
   ["方法口径与导出", "方法口徑與導出"], ["双轨日历", "雙軌日曆"], ["香港公众假期", "香港公眾假期"],
   ["大陆法定", "大陸法定"], ["大陆调休休假", "大陸調休休假"], ["大陆调休补班", "大陸調休補班"],
   ["游园路线规划", "遊園路線規劃"], ["排队体验与预约效率", "排隊體驗與預約效率"],
@@ -4947,6 +5172,7 @@ function fitExecSlideStage() {
 }
 window.addEventListener("resize", () => {
   if (document.getElementById("slideOverlay").classList.contains("open")) fitExecSlideStage();
+  if (document.getElementById("techSlideOverlay").classList.contains("open")) fitTechSlideStage();
 });
 
 function renderSlide() {
@@ -5158,6 +5384,7 @@ function renderAll() {
   renderSearchIndexModules();
   renderVoiceTable();
   if (document.getElementById("slideOverlay").classList.contains("open")) renderSlide();
+  if (document.getElementById("techSlideOverlay").classList.contains("open")) renderTechSlide();
   applyI18n();
 }
 
@@ -5258,8 +5485,991 @@ document.querySelectorAll("#queueParkTabs .seg-btn").forEach(btn => btn.addEvent
   renderLiveQueueWidget();
 }));
 
-const openSlides = () => { document.getElementById("slideOverlay").classList.add("open"); renderSlide(); };
+const openSlides = () => { if (typeof closeTechSlides === "function") closeTechSlides(); document.getElementById("slideOverlay").classList.add("open"); renderSlide(); };
 const closeSlides = () => document.getElementById("slideOverlay").classList.remove("open");
+
+// =========================================================================
+// 7D. TECHNICAL SPECIFICATION BRIEFING (12 SHEETS · SWISS BLUEPRINT)
+// =========================================================================
+const TECH_SLIDES = [
+  {
+    sheet: "SHEET 01 / 12 · SYSTEM ARCHITECTURE",
+    title: "五层确定性全链路工程架构",
+    notes: "【开场定调】本简报对齐 GitHub main 主线最新代码（6,580 行单文件看板），系统展示香港海洋公园对标港迪、环球与长隆的技术规格。\n\n【五层架构】全链路分为五层：多源采集与渠道治理、数据清洗与 M1/M2 行前热搜统计、M3 Antigravity 双阶段语义计算与欧洲央行 ECB 对数阻尼加权、M4 首次过闸人次推算与百分位换分模型，最后通过确定性锚点注入交付零外部运行时依赖的单文件 HTML 看板。",
+    html: `
+      <div style="display:grid;grid-template-columns:1.22fr 0.78fr;gap:42px;align-items:end;margin:12px 0 22px;" class="rev">
+        <div>
+          <div class="sec-tag">END-TO-END DATA, AI &amp; FRONTEND SPECIFICATION</div>
+          <h1 class="slide-h1">香港海洋公园四园竞争情报系统<br />全链路技术架构与算法规格</h1>
+        </div>
+        <div class="bp-card ink-top" style="padding:20px 24px;">
+          <p style="font-size:16.8px;line-height:1.6;color:var(--muted);">横向对标香港迪士尼、环球影城与长隆度假区，解耦“种草预期”与“入园实测”，融合百度搜索指数与香港天文台气象修正模型，以<strong>单文件自包含 HTML（6,580 行）</strong>实现离线即开交付。</p>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line-light);display:flex;gap:22px;font-family:var(--font-mono);font-size:12.5px;font-weight:600;">
+            <span>DATA: 100% VERIFIED_REAL</span>
+            <span style="color:var(--cobalt);">FRONTEND: ZERO RUNTIME DEPS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bp-card rev d1" style="flex:1;justify-content:space-between;padding:26px 30px;">
+        <div class="bp-card-hdr">
+          <span>SYSTEM PIPELINE SCHEMATIC // FIVE-LAYER DETERMINISTIC WORKFLOW</span>
+          <span>ocean_park_dashboard.html (6,580 LOC)</span>
+        </div>
+        <div class="grid-5" style="flex:1;align-items:stretch;">
+          <div style="border:1px solid var(--line);background:var(--surface-subtle);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);padding-bottom:10px;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;"><span>01 // ACQUIRE</span><span>→</span></div>
+              <div style="font-size:19px;font-weight:700;margin:12px 0 8px;">多源采集与渠道治理</div>
+              <div style="font-size:14px;line-height:1.52;color:var(--muted);">MediaCrawler 抓取四园小红书；认证端采集百度 180 天、34 省与 TGI；依统计代表性剔除小样本 FB/IG。</div>
+            </div>
+            <div style="padding-top:10px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12.5px;font-weight:600;">1,976 帖 + 18,253 评</div>
+          </div>
+
+          <div style="border:1px solid var(--line);background:var(--surface-subtle);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);padding-bottom:10px;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;"><span>02 // M1 &amp; M2</span><span>→</span></div>
+              <div style="font-size:19px;font-weight:700;margin:12px 0 8px;">客群画像与行前热搜</div>
+              <div style="font-size:14px;line-height:1.52;color:var(--muted);">正交 MECE 互斥客群与跨境渗透；M2 帖文提及率、评论提问双分母漏斗与百度三曲线 0–100 极差换算。</div>
+            </div>
+            <div style="padding-top:10px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12.5px;font-weight:600;">4,762 条提问 · 720 日点</div>
+          </div>
+
+          <div style="border:2px solid var(--cobalt);background:#ffffff;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 24px rgba(0,85,178,0.08);">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);padding-bottom:10px;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;"><span>03 // M3 ENGINE</span><span>→</span></div>
+              <div style="font-size:19px;font-weight:700;margin:12px 0 8px;">Antigravity + ECB 加权</div>
+              <div style="font-size:14px;line-height:1.52;color:var(--muted);">双阶段 LLM：逐条情绪打标过滤 2,339 噪音 + 设施级 Top 2–3 同义归并；ECB WP 3276 对数阻尼映射 60 分红线。</div>
+            </div>
+            <div style="padding-top:10px;border-top:1px dashed var(--cobalt-border);font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--cobalt);">17,890 有效样本</div>
+          </div>
+
+          <div style="border:1px solid var(--line);background:var(--surface-subtle);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);padding-bottom:10px;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;"><span>04 // M4 CROWD</span><span>→</span></div>
+              <div style="font-size:19px;font-weight:700;margin:12px 0 8px;">7 日挤迫度与实时排队</div>
+              <div style="font-size:14px;line-height:1.52;color:var(--muted);">先算首次过闸人次（日历/校假比重/竞品情景 × HKO 降雨高低温），再按历史百分位锚点线性换分。</div>
+            </div>
+            <div style="padding-top:10px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12.5px;font-weight:600;">P10/50/80/95 同一标尺</div>
+          </div>
+
+          <div style="border:1px solid var(--line);background:var(--surface-subtle);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);padding-bottom:10px;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;"><span>05 // CRAFT UI</span><span>✓</span></div>
+              <div style="font-size:19px;font-weight:700;margin:12px 0 8px;">单文件注入与去 AI 感</div>
+              <div style="font-size:14px;line-height:1.52;color:var(--muted);">唯一块断言回写 HTML；四园及格线速览表、堆叠条胶囊提示、日历钉住浮层、16:9 简报与 unslop 9-Pass。</div>
+            </div>
+            <div style="padding-top:10px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12.5px;font-weight:600;">6,580 LOC Standalone</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">小红书基准池规模</span><span class="sf-val cobalt">20,229 条 (17,890 有效)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">反应度加权理论依据</span><span class="sf-val">ECB WP No. 3276</span></div>
+        <div class="sf-cell"><span class="sf-lbl">海洋公园实测加权总分</span><span class="sf-val green">69.0 分 (唯一全达标)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">7 日挤迫度高客流线</span><span class="sf-val">7,000 人 → 80 分</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 02 / 12 · DATA ACQUISITION & GOVERNANCE",
+    title: "多源数据采集治理：小红书、百度指数与渠道取舍",
+    notes: "【采集方法与消歧】左侧梳理小红书与百度指数两套实测源：MediaCrawler 基于 Playwright 真实浏览器会话绕过 x-s/x-t 签名封锁；百度指数针对珠海长隆短词返回 status 10003 未收录问题，切换为「珠海长隆海洋王国门票/攻略」全称词打通。\n\n【做减法的渠道治理】右侧披露为什么不纳入 FB/IG 与微信指数，以及 Google Trends 遇 HTTP 429 时预留 gtrends_hk 列诚实留空的工程机制。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">LAYER 01 // MULTI-SOURCE ACQUISITION &amp; AUDIT</div>
+          <h2 class="slide-h2">小红书采集、百度指数消歧与外部平台取舍审计</h2>
+        </div>
+        <div class="slide-sub">坚持“统计代表性准入门槛”与“零伪造留空”原则，确保四园对比建立在同一高质量语境。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>XIAOHONGSHU &amp; BAIDU INDEX ACQUISITION</span><span>VERIFIED_REAL</span></div>
+              <div class="bp-card-title">MediaCrawler 会话抓取与百度 <code>status 10003</code> 破局</div>
+              <ul class="bp-list" style="margin-bottom:16px;">
+                <li><strong>Playwright 真实会话抓取</strong>：采用 <code>NanmiCoder/MediaCrawler</code> 持久化登录态抓取笔记与评论 CSV，按 <code>note_id / comment_id</code> 最新时间戳去重并截取 <code>2024-01 ~ 2026-11</code> 样本。</li>
+                <li><strong>百度搜索指数三维快照（2026-11-26）</strong>：采集 180 天日级趋势（<code>2026-05-30 ~ 11-25</code>）、34 省市地域与年龄/性别 TGI；禁用泛词「海洋公园/迪士尼/长隆」防同名污染。</li>
+                <li><strong>未收录短词排障</strong>：短词 <code>珠海长隆门票/攻略</code> 触发百度 <code>10003</code> 未收录，切换全称词 <code>珠海长隆海洋王国门票/攻略</code> 后 8 个意图词全部核验通过。</li>
+              </ul>
+            </div>
+            <table class="bp-table">
+              <thead>
+                <tr><th>园区 (park_key)</th><th class="num">纳入帖文</th><th class="num">纳入评论</th><th class="num">离题过滤</th><th class="num">M3 有效帖 / 评</th></tr>
+              </thead>
+              <tbody>
+                <tr class="hl"><td>香港海洋公园 (op)</td><td class="num">467</td><td class="num">3,390</td><td class="num">459</td><td class="num">455 / 2,943</td></tr>
+                <tr><td>香港迪士尼 (hkdl)</td><td class="num">540</td><td class="num">2,797</td><td class="num">177</td><td class="num">520 / 2,640</td></tr>
+                <tr><td>环球影城 (us)</td><td class="num">499</td><td class="num">6,923</td><td class="num">834</td><td class="num">496 / 6,092</td></tr>
+                <tr><td>长隆度假区 (cl)</td><td class="num">470</td><td class="num">5,143</td><td class="num">869</td><td class="num">431 / 4,313</td></tr>
+                <tr style="border-top:2px solid var(--ink);font-weight:700;"><td>四园实测合计</td><td class="num">1,976</td><td class="num">18,253</td><td class="num">2,339 (11.6%)</td><td class="num" style="color:var(--cobalt);">1,902 / 15,988</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>PLATFORM EXCLUSION &amp; LIVE FAILOVER</span><span>#auditDrawer</span></div>
+              <div class="bp-card-title">候选渠道排除依据与实时排队双源容灾状态机</div>
+              <table class="bp-table" style="margin-bottom:16px;">
+                <thead>
+                  <tr><th>外部渠道</th><th>实测评估结论</th><th>工程处置策略</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Facebook / IG</strong></td><td>官方帖美图与短表情为主，清洗后有效长评不足以支撑 5 维×月度细分</td><td><span class="badge badge-amber">依代表性暂不纳入</span></td></tr>
+                  <tr><td><strong>Google Trends</strong></td><td>香港区繁体词探测触发 <code>HTTP 429</code> 限流，拒绝随机数拟合填充</td><td><span class="badge badge-cobalt">预留 gtrends_hk 列</span></td></tr>
+                  <tr><td><strong>微信 / 巨量算数</strong></td><td>缺省际/年龄标准导出，且易受短视频泛娱乐投流脉冲干扰</td><td><span class="badge badge-muted">彻底移除</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-box" style="font-size:12.5px;">
+<span class="cm">// 四园设施实时排队双源级联容灾 (fetchParkLiveQueue)</span>
+1. <span class="kw">Primary</span>: ParkQueueTimes API (存在 localStorage API Key 时优先请求)
+2. <span class="kw">Fallback</span>: ThemeParks.wiki Open API (<span class="st">api.themeparks.wiki/v1/.../live</span>)
+3. <span class="wn">Stale Guard</span>: 10:00–18:00 营业期 openCount===0 且停更 &gt;6h → <span class="wn">stale_fallback</span> 锁住核验快照
+4. <span class="wn">Offline Guard</span>: 断网或异常 → <span class="wn">offline_fallback</span> 诚实回退快照并披露时间戳</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">小红书清洗去重键</span><span class="sf-val">note_id / comment_id</span></div>
+        <div class="sf-cell"><span class="sf-lbl">百度指数实测跨度</span><span class="sf-val cobalt">2026-05-30 ~ 11-25 (180d)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">门票与攻略意图词核验</span><span class="sf-val green">8 / 8 实测已收录</span></div>
+        <div class="sf-cell"><span class="sf-lbl">实时排队监控接口</span><span class="sf-val">PQT + ThemeParks.wiki</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 03 / 12 · ETL & MODULE 1 PERSONA",
+    title: "数据预处理标准与模块一（正交客群画像）规范",
+    notes: "【预处理与表情挽留】prepare_dataset.py 负责将四园异构 CSV 清洗为统一的 20,229 条基准集，支持万/千中文计数缩写转换、小红书表情符号语义挽留，并对评论早于发帖的时序异常打标留痕。\n\n【正交双轴客群】右侧展示模块一的核心设计：轴 1 按词权判归唯一互斥主客群（合计严格 100%，杜绝多标签重复累加），轴 2 独立提取跨城/跨境占比，直观揭示海洋公园亲子跨境仅 13.5%（远低于港迪 26.5%）的大湾区拉新空间。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">LAYER 02 // DATA STANDARDIZATION &amp; MODULE 1 PERSONA</div>
+          <h2 class="slide-h2">跨园异构表标准化与 M1 正交双轴客群画像</h2>
+        </div>
+        <div class="slide-sub">统一四园异构字段与全角中文标点，以正交互斥 MECE 归类消除交叉虚高。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>PREPARE_DATASET.PY · PREPROCESSING</span><span>PYTHON STDLIB / PANDAS</span></div>
+              <div class="bp-card-title">多源清洗、缩写换算与边界留痕规则</div>
+              <ul class="bp-list">
+                <li><strong>中文数量缩写解析（<code>parse_num</code>）</strong>：自动将 <code>1.2万</code>、<code>10.5w</code>、<code>3.4千</code>、<code>3.5k</code>、<code>1000+</code> 转为标准整数（如校准长隆爆款帖 105,000 赞并同步重算权重）。</li>
+                <li><strong>全局唯一键与异构对齐</strong>：统一海洋公园、迪士尼、环球、长隆不同表头，生成 <code>{park_key}_{p|c}_{raw_id}</code> 唯一标识符。</li>
+                <li><strong>小红书表情语义挽留</strong>：针对纯表情或 ≤8 字短评，提取 <code>[哭惹R]</code>、<code>[赞R]</code> 拼回 <code>[表情:...]</code>，保留关键情绪线索。</li>
+                <li><strong>异常时序标记审计</strong>：对平台重编辑导致“评论早于主帖发布”的记录标记 <code>comment_before_post_flag=1</code> 供按日分析前核查。</li>
+              </ul>
+            </div>
+            <div class="code-box" style="font-size:12.6px;margin-top:14px;">
+<span class="cm"># 四园标准输入流 (m3_sentiment_pipeline/prepare_dataset.py)</span>
+op (467p/3,390c) + hkdl (540p/2,797c) + us (499p/6,923c) + cl (470p/5,143c)
+──► <span class="st">all_records_input.jsonl (20,229 records, 0 missing IDs)</span></div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div class="bp-card-hdr"><span>MODULE 1 · ORTHOGONAL PERSONA MATRIX</span><span>renderPersonaView()</span></div>
+            <div class="bp-card-title">互斥主客群 × 跨境渗透 × 百度 34 省与年龄 TGI</div>
+            <div style="display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between;">
+              <div style="border:1px solid var(--line);padding:14px 18px;background:var(--surface-subtle);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:var(--cobalt);">轴 1 · 互斥主客群（每帖唯一归类，合计 = 100%）</strong><span class="badge badge-cobalt">MECE</span></div>
+                <div style="font-size:14px;color:var(--muted);line-height:1.5;">按关键词命中权重判归 <code>亲子家庭</code>、<code>打卡出片</code>、<code>暴走式游玩</code>、<code>长辈同行</code> 四大核心类（未提及归泛大众）。海洋公园已识别样本中出片（58.7%）+ 亲子（36.8%）占 <strong>95.5%</strong>。</div>
+              </div>
+              <div style="border:1px solid var(--line);padding:14px 18px;background:var(--surface-subtle);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:var(--cobalt);">轴 2 · 跨城/跨境旅居独立交叉轴</strong><span class="badge badge-green">增量诊断</span></div>
+                <div style="font-size:14px;color:var(--muted);line-height:1.5;">提取高铁/航班/签证/口岸/酒店线索统计组内跨境比：海洋公园亲子跨境仅 <strong>13.5%</strong>（全园 7.9%），显著低于港迪（26.5%）、长隆（36.5%）与环球（40.5%）。</div>
+              </div>
+              <div style="border:1px solid var(--line);padding:14px 18px;background:var(--surface-subtle);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:var(--cobalt);">轴 3 · 三段星期分布 &amp; 百度省际/TGI 补充层</strong><span class="badge badge-muted">34省 + 5年龄段</span></div>
+                <div style="font-size:14px;color:var(--muted);line-height:1.5;">横向堆叠 <code>周二–四错峰 / 周一·五衔接 / 周末</code> 100% 分布；联动百度指数补齐小红书缺失的 34 省市常住地占比与全网基准年龄/性别 TGI。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">海洋公园核心客群底盘</span><span class="sf-val cobalt">出片 58.7% + 亲子 36.8%</span></div>
+        <div class="sf-cell"><span class="sf-lbl">海洋公园亲子跨境占比</span><span class="sf-val">13.5% (对标港迪 26.5%)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">地域画像补充颗粒度</span><span class="sf-val green">34 省市 (含港澳台)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">全站标点与排版规范</span><span class="sf-val">统一中文全角标点</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 04 / 12 · MODULE 2 PRE-VISIT & BAIDU HEAT",
+    title: "模块二（行前顾虑与热搜）统计口径与计算规范",
+    notes: "【三种统计单位严格区分】模块二整合了帖、评、搜索指数三类单位。左侧展示小红书帖文提及率（分母为本园纳入帖数，可多主题共现，海洋公园动物与独家项目 326÷467≈69.8%）以及评论区提问榜的两套分母：整体提问率除以全量评论（1,113÷3,390≈32.8%），具体问题占比除以全部提问评论（门票规则 252÷1,113≈22.6%）。\n\n【百度三曲线 0-100 换算】右侧展示百度搜索热度计算：蓝实线为整体品牌指数、浅蓝虚线为移动指数、橙实线为「门票+攻略」合计指数，按分园分曲线极差归一化到 0–100（如海洋公园 6月3日 63+74=137，除以峰值 287 得 47.7），全四园 720 个日点复算 100% 吻合。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">MODULE 2 // PRE-VISIT INQUIRY FUNNEL &amp; SEARCH HEAT</div>
+          <h2 class="slide-h2">M2 行前提问双分母口径与百度三曲线 0–100 换算</h2>
+        </div>
+        <div class="slide-sub">严格区分“帖、评、搜索指数”三类统计单位，精确量化入园拉力、规则顾虑与行前热搜节奏。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>XHS POST MENTION RATE &amp; COMMENT INQUIRY</span><span>renderPrevisitView()</span></div>
+              <div class="bp-card-title">帖文提及率与评论区行前提问双层分母公式</div>
+              <div class="formula-panel" style="padding:12px 16px;">
+                <div class="formula-lbl">01 · 帖子提及率（单帖可命中多主题，独立读取）</div>
+                <div class="formula-exp" style="font-size:16px;">提及率 = 某主题提及帖数 ÷ 本园纳入帖文总数 × 100%</div>
+                <div class="formula-desc">海洋公园复算：动物与独家项目 <code>326 ÷ 467 ≈ 69.8%</code>；规则信息差 <code>222 ÷ 467 ≈ 47.5%</code>。</div>
+              </div>
+              <div class="formula-panel" style="padding:12px 16px;border-left-color:var(--green);margin-bottom:14px;">
+                <div class="formula-lbl">02 · 评论区提问率 vs 单类问题占比（严禁混用分母）</div>
+                <div class="formula-exp" style="font-size:16px;">提问率 = 提问评 ÷ 全量评 ｜ 问题占比 = 该类条数 ÷ 全部提问评</div>
+                <div class="formula-desc">海洋公园复算：提问率 <code>1,113 ÷ 3,390 ≈ 32.8%</code>；Top1 门票规则 <code>252 ÷ 1,113 ≈ 22.6%</code>。</div>
+              </div>
+            </div>
+            <table class="bp-table">
+              <thead>
+                <tr><th>园区</th><th class="num">帖文数</th><th class="num">评论数</th><th class="num">提问评论</th><th class="num">提问率</th><th>口径备注</th></tr>
+              </thead>
+              <tbody>
+                <tr class="hl"><td>香港海洋公园</td><td class="num">467</td><td class="num">3,390</td><td class="num">1,113</td><td class="num">32.8%</td><td>单园展示 Top 5</td></tr>
+                <tr><td>香港迪士尼乐园</td><td class="num">540</td><td class="num">2,797</td><td class="num">1,096</td><td class="num" style="color:var(--cobalt);">39.2%</td><td>四园提问率最高</td></tr>
+                <tr><td>北京环球影城</td><td class="num">499</td><td class="num">6,923</td><td class="num">1,261</td><td class="num">18.2%</td><td>前5项计1,285(多标)</td></tr>
+                <tr><td>珠海长隆</td><td class="num">470</td><td class="num">5,143</td><td class="num">1,292</td><td class="num">25.1%</td><td>单园展示 Top 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>BAIDU 180-DAY 3-CURVE NORMALIZATION</span><span>m2_leading (720 pts)</span></div>
+              <div class="bp-card-title">百度日级热搜三条曲线与区间相对热度复算</div>
+              <table class="bp-table" style="margin-bottom:14px;">
+                <thead>
+                  <tr><th>图例曲线</th><th>页面字段</th><th>当日原始输入定义</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="badge badge-cobalt">蓝色实线</span></td><td><code>baidu_norm</code></td><td>品牌核心词当日百度整体（PC+移动）搜索指数</td></tr>
+                  <tr><td><span class="badge badge-muted">浅蓝虚线</span></td><td><code>wise_norm</code></td><td>品牌核心词当日百度移动端搜索指数</td></tr>
+                  <tr><td><span class="badge badge-amber">橙色实线</span></td><td><code>intent_norm</code></td><td>当日 <code>门票词指数 + 攻略词指数</code> 合计值</td></tr>
+                </tbody>
+              </table>
+
+              <div class="formula-panel" style="padding:12px 16px;">
+                <div class="formula-lbl">03 · 分园分曲线 0–100 极差换算 &amp; 意图占品牌比</div>
+                <div class="formula-exp" style="font-size:15.8px;">相对热度 = 100 × (当天原值 − 区间最低) ÷ (区间最高 − 区间最低)</div>
+                <div class="formula-desc">• <strong>橙线单日复算</strong>：海洋公园 <code>2026-06-03</code> 门票 63 + 攻略 74 = 137，180天区间 [0, 287] → <code>100 × 137 ÷ 287 ≈ 47.7</code>。<br/>• <strong>门票攻略占品牌比</strong>：<code>(57.6 + 46.9) ÷ 249.6 ≈ 41.9%</code>（悬停可查当日原始绝对指数）。</div>
+              </div>
+            </div>
+
+            <div style="border:1px solid var(--line);padding:12px 16px;background:var(--surface-subtle);font-size:13.5px;color:var(--muted);">
+              <strong style="color:var(--ink);">四段背景观察窗色带</strong>：<code>暑期 (07/01–08/31)</code> · <code>双节与桥接 (09/28–10/07)</code> · <code>早波与哈啰喂 (10/29–11/10)</code> · <code>秋假主峰 (11/11–11/22)</code>。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">海洋公园独家吸引提及率</span><span class="sf-val green">69.8% (326 / 467 帖)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">海洋公园行前提问率</span><span class="sf-val cobalt">32.8% (1,113 / 3,390 评)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">海洋公园意图词占品牌比</span><span class="sf-val">41.9% ((57.6+46.9)/249.6)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">720 日点曲线复算核对</span><span class="sf-val green">100% 与快照一致</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 05 / 12 · MODULE 3 ANTIGRAVITY STAGE-1 SCORING",
+    title: "模块三阶段一：Antigravity 逐条情绪评估与流控",
+    notes: "【Antigravity 逐条语义理解】第 5 页进入模块三第一阶段。相比传统 FinBERT 等模型在粤语和阴阳怪气语境下容易过度预测中性（Over-neutrality），系统调用 Antigravity 模型逐条识别粤语词汇、反讽及「但是/但係」转折后的实质态度，强制 base_score 与极性区间严格对齐，并在 20,229 条基准池中精准剥离 2,339 条代购拼车广告。\n\n【高可靠批处理流控】右侧展示断点续跑 Checkpoint、头尾保留截断与折半降级重试机制，确保全量样本零漏评。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">MODULE 3 (PART A) // ANTIGRAVITY PER-RECORD SEMANTIC ENGINE</div>
+          <h2 class="slide-h2">Antigravity 逐条情绪打标 Prompt 与断点流控机制</h2>
+        </div>
+        <div class="slide-sub">解决传统模型“过度预测中性”缺陷，精准捕捉粤语、反讽、转折结构并剥离 11.6% 离题噪声。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>STAGE 1 PROMPT · 逐条情绪打分规则</span><span>llm_score_workflow.py</span></div>
+              <div class="bp-card-title">生产环境情绪评估 Prompt 与极性硬边界约束</div>
+              <div class="code-box" style="font-size:12.6px;margin-top:8px;">
+<span class="kw">[System Prompt]</span>
+熟悉香港海洋公园、长隆、环球影城、迪士尼及小红书语境的文旅舆情专家。
+精准识别真实游玩情绪、<span class="st">粤语/网络热词、反讽/阴阳怪气、转折结构(“先夸后贬”)</span>。
+必须严格输出合法 JSON 数组，禁止 Markdown 代码块或额外解释。
+
+<span class="kw">[User Output Schema · 严格一一对应 len(items)]</span>
+1. <span class="st">park</span> ∈ ["香港海洋公园","长隆","环球影城","迪士尼","多园区对比","未知/其他"]
+2. <span class="st">aspect</span> ∈ [排队预约, 热门项目演艺, 餐饮纪念品定价, 游园路线规划, 天气季节]
+3. <span class="st">sentiment_label</span>: 遇“但是/但係/不过/劝退”重点看<span class="wn">转折后的实质态度</span>
+4. <span class="st">base_score</span> ∈ [-1.00, +1.00] 强制方向对齐：
+   • positive &gt; <span class="st">+0.15</span> ｜ negative &lt; <span class="wn">-0.15</span> ｜ neutral ∈ [-0.15, +0.15]
+5. <span class="st">confidence</span> ∈ [0.00, 1.00] (清晰无歧义 ≥0.75；反讽难辨/过短 &lt;0.70)
+6. <span class="st">is_off_topic</span>: 纯商业广告/代购引流/拼车换票/无关闲聊设为 <span class="wn">true</span>
+7. <span class="st">reason</span>: ≤25 字简短中文理由（浓缩极性依据或核心痛点/亮点）</div>
+            </div>
+            <div style="border:1px solid var(--line);padding:12px 16px;background:var(--surface-subtle);font-size:13.8px;color:var(--muted);">
+              <strong style="color:var(--ink);">离题噪声净化成效</strong>：从 20,229 条原始池中剔除 <strong>2,339 条（11.6%）</strong>代购/换票水帖，保留 <strong>17,890 条</strong>真实体验样本进入加权聚合。
+            </div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div class="bp-card-hdr"><span>CHECKPOINT &amp; FAULT-TOLERANT STREAMING</span><span>ZERO DROPPED IDS</span></div>
+            <div class="bp-card-title">大规模并发推理五大工程保障</div>
+            <div style="display:flex;flex-direction:column;gap:11px;flex:1;justify-content:space-between;">
+              <div style="display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;border:1px solid var(--line-light);padding:12px 15px;background:var(--surface-subtle);">
+                <span class="badge badge-cobalt" style="text-align:center;">01 首尾截断</span>
+                <div style="font-size:14px;color:var(--muted);"><code>compact_text</code> 帖文限 520 字 / 评论 220 字，保留 <strong>68% 头 + 32% 尾</strong>，兼顾标题基调与文末避雷总结。</div>
+              </div>
+              <div style="display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;border:1px solid var(--line-light);padding:12px 15px;background:var(--surface-subtle);">
+                <span class="badge badge-cobalt" style="text-align:center;">02 断点续跑</span>
+                <div style="font-size:14px;color:var(--muted);">启动自动加载已落盘批次 JSON 构建 ID 哈希缓存，网络中断或限流重启后<strong>自动跳过已评记录</strong>。</div>
+              </div>
+              <div style="display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;border:1px solid var(--line-light);padding:12px 15px;background:var(--surface-subtle);">
+                <span class="badge badge-cobalt" style="text-align:center;">03 硬超时隔离</span>
+                <div style="font-size:14px;color:var(--muted);">单次 Agent 调用施加 <code>asyncio.wait_for</code> 硬超时，阻断长尾慢请求拖死并发波次。</div>
+              </div>
+              <div style="display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;border:1px solid var(--line-light);padding:12px 15px;background:var(--surface-subtle);">
+                <span class="badge badge-green" style="text-align:center;">04 折半重试</span>
+                <div style="font-size:14px;color:var(--muted);">返回数组长度不符或漏 ID 时，自动提取缺失子集执行 <strong>Half-Split 对半拆分重试</strong>直至全量命中。</div>
+              </div>
+              <div style="display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;border:1px solid var(--line-light);padding:12px 15px;background:var(--surface-subtle);">
+                <span class="badge badge-muted" style="text-align:center;">05 区间硬校准</span>
+                <div style="font-size:14px;color:var(--muted);"><code>normalize_item()</code> 二次校验极性与 <code>base_score</code> 符号边界，确保下游加权零脏值。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">语义理解引擎</span><span class="sf-val cobalt">Antigravity 模型</span></div>
+        <div class="sf-cell"><span class="sf-lbl">离题噪声剔除比例</span><span class="sf-val red">2,339 / 20,229 (11.6%)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">有效种草帖 vs 实测评</span><span class="sf-val green">1,902 帖 / 15,988 评</span></div>
+        <div class="sf-cell"><span class="sf-lbl">全量带标中间件</span><span class="sf-val">m3_llm_scored_all_20229.csv</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 06 / 12 · MODULE 3 ECB WEIGHTING & REASON CLUSTERING",
+    title: "模块三阶段二：ECB 对数阻尼加权与设施级归因聚类",
+    notes: "【ECB 对数阻尼加权】第 6 页左栏展示模块三的数学核心：参考欧洲央行（ECB Working Paper No. 3276）R-RISI 指数的反应度对数阻尼加权法，抑制社交媒体幂律长尾极值，收藏赋予 1.5 倍权重，并通过 60 + 40×W_avg 映射 60 分合格红线。\n\n【Top 2-3 具体设施归因 Prompt】右栏展示第二阶段聚合 Prompt（System Prompt 好差评原因）：强制输出 4~12 字「具体设施/触点 + 情绪词」（如缆车排队太久），合并粤语同义表达（唔掂/中伏/排到傻），按簇内 ∑(1+ln(1+likes)) 降序提取每维 Top 2–3 赞/槽标签。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">MODULE 3 (PART B) // ECB WP 3276 WEIGHTING &amp; ENTITY ATTRIBUTION</div>
+          <h2 class="slide-h2">ECB 对数阻尼加权、四园五维矩阵与设施归因聚类</h2>
+        </div>
+        <div class="slide-sub">遵循欧洲央行反应度阻尼公式平衡长尾互动，并通过二级 Prompt 将评价锚定至具体设施触点。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2-asym">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>ECB WP NO. 3276 · REACTIVENESS WEIGHTING</span><span>aggregate_and_weight.py</span></div>
+              <div class="formula-panel" style="padding:11px 16px;">
+                <div class="formula-lbl">01 · 反应度互动对数阻尼权重（抑制幂律爆款垄断）</div>
+                <div class="formula-exp" style="font-size:16.2px;">W_post = 1 + ln(1 + likes) + ln(1 + 1.5 × collects)</div>
+                <div class="formula-desc">评论 <code>W_comment = 1 + ln(1 + likes)</code>；百分制 <code>Score = 60.0 + 40.0 × W_avg</code>（<code>0.00 → 60分红线</code>）；<code>round_pct_triple</code> 确保加权声量堆叠条严格 ≡ 100%。</div>
+              </div>
+
+              <div class="bp-card-hdr" style="margin-top:10px;margin-bottom:8px;"><span>STAGE 2 PROMPT · 五维赞/槽 Top 2–3 设施归因聚合</span><span>REASON CLUSTERING</span></div>
+              <div class="code-box" style="font-size:12.2px;padding:13px 16px;">
+• <span class="kw">格式铁律</span>: 强制 <span class="st">“具体设施/触点 + 情绪词”</span> (4~12字，如 <span class="st">缆车排队太久</span>)，严禁“整体好玩/体验差”空泛词。
+• <span class="kw">同义归并</span>: 合并近义与粤语词汇（唔掂/中伏/排到傻），保留 <span class="st">merged_raw_tags</span> 溯源。
+• <span class="kw">簇加权排序</span>: 单条 <span class="st">w_i = 1 + ln(1 + like_count)</span>，按簇总分 <span class="wn">Σ w_i</span> 降序取正/负 Top 2–3。</div>
+            </div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div class="bp-card-hdr"><span>4-PARK PASS-LINE MATRIX (及格线速览表 · 实测百分制)</span><span>REDLINE &lt; 60.0</span></div>
+            <table class="bp-table">
+              <thead>
+                <tr><th>五维体验 (实测分 / 预期落差)</th><th class="num">海洋公园</th><th class="num">香港迪士尼</th><th class="num">长隆</th><th class="num">环球影城</th></tr>
+              </thead>
+              <tbody>
+                <tr class="hl"><td><strong>全园评论加权综合分</strong></td><td class="num" style="color:var(--green);">69.0 (#1)</td><td class="num">66.0</td><td class="num">65.0</td><td class="num">63.2</td></tr>
+                <tr><td>1. 排队体验与预约效率</td><td class="num" style="color:var(--green);">61.5 (-9.5)</td><td class="num"><span class="badge badge-red">58.9</span></td><td class="num"><span class="badge badge-red">58.8</span></td><td class="num"><span class="badge badge-red">59.0</span></td></tr>
+                <tr><td>2. 热门项目与演艺体验</td><td class="num" style="color:var(--cobalt);">72.5 (#1)</td><td class="num">70.0</td><td class="num">68.6</td><td class="num">66.7</td></tr>
+                <tr><td>3. 餐饮/纪念品服务定价</td><td class="num"><span class="badge badge-amber">62.4 (垫底)</span></td><td class="num" style="color:var(--green);">66.5 (#1)</td><td class="num">63.0</td><td class="num">65.7</td></tr>
+                <tr><td>4. 游园路线规划</td><td class="num">64.0 (↓20.6)</td><td class="num" style="color:var(--green);">67.3 (#1)</td><td class="num">65.2</td><td class="num">66.1</td></tr>
+                <tr><td>5. 天气与季节影响</td><td class="num" style="color:var(--green);">60.9 (-1.6)</td><td class="num"><span class="badge badge-red">58.2</span></td><td class="num"><span class="badge badge-red">58.0</span></td><td class="num"><span class="badge badge-red">58.0</span></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:10px;padding:11px 14px;background:var(--surface-subtle);border:1px solid var(--line-light);font-size:13.5px;color:var(--muted);">
+              <strong>对标结论</strong>：海洋公园唯一实现五维全及格（排队 61.5 / 天气 60.9 均领先），但山海跨区动线导致路线落差达 <code>-20.6</code>，餐饮 <code>62.4</code> 四园垫底。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">竞品跌破 60 分红线项</span><span class="sf-val red">6 项 (港迪/长隆/环球各2项)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">海洋公园不及格维度</span><span class="sf-val green">0 项 (五维全绿)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">归因标签长度约束</span><span class="sf-val">4–12字 (实体 + 情绪词)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">聚合结果交换文件</span><span class="sf-val cobalt">m3_aggregated_summary.json</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 07 / 12 · MODULE 4 CROWDING SCALE & CALENDAR FACTORS",
+    title: "模块四（上）：未来 7 日挤迫度换分尺与日历活动倍率",
+    notes: "【先算首次过闸人次，再换分】第 7 页拆解修订后的海洋公园未来 7 日挤迫度技术方案。核心原则是区分三种同口径首次过闸人次（日历灰线、天气修正蓝线、全日结算实绩），共用同一把历史百分位分段线性换分尺（P10=2,500→20分，P50=5,600→60分，P80=7,000→80分，P95=9,000→100分）。例如全日实绩 3,000 人可直接换算为 26 分。\n\n【日历与双园活动情景】右栏列出月份基数、周中/周末倍率、港陆公假及海洋公园（×1.14）与香港迪士尼三档敏感度情景（分流×0.92 / 中性×1.00 / 同程联游×1.08）。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">MODULE 4 (PART A) // FIRST-ENTRY HEADCOUNT &amp; PERCENTILE SCALE</div>
+          <h2 class="slide-h2">未来 7 日挤迫度：三种人次定义、换分尺与活动情景</h2>
+        </div>
+        <div class="slide-sub">先估算全园每日首次过闸访客人次（剔除员工及重入），再用历史百分位统一标尺线性换分。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>THREE ATTENDANCE CONCEPTS &amp; UNIFIED SCALE</span><span>opCrowdScore()</span></div>
+              <div class="bp-card-title">三类同口径人次与历史百分位分段线性换分尺</div>
+              <ul class="bp-list" style="margin-bottom:14px;">
+                <li><strong>日历基准人次（灰虚线）</strong>：<code>月份基数 × 星期 × 公众假期 × 校假 × 本园活动 × 迪士尼活动</code>（天气取参考中性条件）。</li>
+                <li><strong>天气修正预测人次（蓝实线）</strong>：在灰线人次基础上乘入 HKO 降雨与高低温修正倍率。</li>
+                <li><strong>全日实际首次过闸人次</strong>：结算后直接代入同一把尺（如实绩 <code>3,000人 → 26分</code>，不重复乘天气）；若仅截至 14:00 入园 3,000 人且历史同型日占全日 60%，可估算全日 5,000 人（<code>52分</code>，标示「全日估算」）。</li>
+              </ul>
+            </div>
+            <div>
+              <table class="bp-table" style="margin-bottom:12px;">
+                <thead>
+                  <tr><th>历史分位基准</th><th class="num">P10 (清闲)</th><th class="num">P50 (中位舒适)</th><th class="num">P80 (高客流线)</th><th class="num">P95 (峰值上限)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>基准首次过闸人次</td><td class="num">2,500 人</td><td class="num">5,600 人</td><td class="num">7,000 人</td><td class="num">9,000 人</td></tr>
+                  <tr class="hl"><td>对应图上挤迫度分</td><td class="num">20 分</td><td class="num">60 分</td><td class="num" style="color:var(--red);">80 分</td><td class="num">100 分</td></tr>
+                </tbody>
+              </table>
+              <div class="code-box" style="font-size:12.4px;padding:10px 14px;">
+<span class="cm">// 3,000 人全日结算实绩换算验算（落在 2,500→20 与 5,600→60 之间）</span>
+Score = 20 + (60 - 20) × (3000 - 2500) / (5600 - 2500) = 26.45... ──► <span class="st">26 分</span></div>
+            </div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>CALENDAR, OWN EVENTS &amp; DISNEY SCENARIOS</span><span>OP_CROWD_MODEL</span></div>
+              <div class="bp-card-title">日历因子、本园三档活动与迪士尼分流/联游试算</div>
+              <table class="bp-table" style="margin-bottom:14px;">
+                <thead>
+                  <tr><th>因子类别</th><th>当前页面参数与互斥规则</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>月份基准 (1–12月)</strong></td><td><code>5100, 5550, 5000, 5250, 5300, 5480, 5800, 6200, 5300, 5700, 5350, 5600</code></td></tr>
+                  <tr><td><strong>星期倍率</strong></td><td>周二至周四参照组 <code>×1.00</code>；周五至周一扩展周末组 <code>×1.25</code></td></tr>
+                  <tr><td><strong>港陆公众假期</strong></td><td>香港公假 <code>×1.24</code> · 内地连休 <code>×1.12</code> · 内地补班 <code>×0.95</code>（港陆叠假 <code>1.3888</code>）</td></tr>
+                  <tr><td><strong>海洋公园活动 (F_OP)</strong></td><td>夏日大抽奖(7/3–8/31)、万圣节目(9/5–11/1)、旅发局冬日园(12/12–1/10) 各 <code>×1.14</code>（单日不叠乘）</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="border:1px solid var(--line);padding:14px 18px;background:var(--surface-subtle);">
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);margin-bottom:8px;">DISNEY SENSITIVITY SCENARIOS (以 12/05 圣诞音乐会日为例)</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13.5px;">
+                <div style="background:#fff;border:1px solid var(--line-light);padding:10px;"><strong>分流 ×0.92</strong><div style="color:var(--muted);font-size:12.5px;margin-top:3px;">部分改去迪士尼<br/><code style="color:var(--cobalt);">5,758人 → 62分</code></div></div>
+                <div style="background:#fff;border:1.5px solid var(--cobalt);padding:10px;"><strong>中性 ×1.00</strong><div style="color:var(--muted);font-size:12.5px;margin-top:3px;">默认无额外净转移<br/><code style="color:var(--cobalt);">6,259人 → 69分</code></div></div>
+                <div style="background:#fff;border:1px solid var(--line-light);padding:10px;"><strong>联游 ×1.08</strong><div style="color:var(--muted);font-size:12.5px;margin-top:3px;">同趟访港两园都去<br/><code style="color:var(--green);">6,760人 → 77分</code></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">统计口径基准</span><span class="sf-val">每日首次过闸人次</span></div>
+        <div class="sf-cell"><span class="sf-lbl">分位数插值位置</span><span class="sf-val">1 + (n - 1) × p</span></div>
+        <div class="sf-cell"><span class="sf-lbl">本园已登记活动倍率</span><span class="sf-val cobalt">×1.14 (同日仅计一次)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">竞品敏感度调节滑档</span><span class="sf-val">×0.92 / ×1.00 / ×1.08</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 08 / 12 · MODULE 4 SCHOOL BREAK, WEATHER & CALIBRATION",
+    title: "模块四（下）：校假客源加权、HKO 气象修正与回归验证",
+    notes: "【校假因子从一刀切升级为客源比重乘方】第 8 页左栏展示校假工作簿（214笔明细）的严谨重构：不能因为内地某县一所学校放假就让全部内地客源乘 1.07，而是按本园亲子客源占比乘当日额外停课比例求和，代入 1.10^香港比重 × 1.07^内地比重（深圳全市放假得 1.031，广州单校仅 1.00014）。\n\n【HKO 气象衰减与 PPML 实盘校准】右栏展示五档显著降雨概率 PSR 与高低温步进指数倍率（33°C起每度×0.97，12°C起每度×0.98），以及实盘上线后基于两年以上闸机数据的泊松伪最大似然（PPML）估计与滚动 7 日 MAE/WAPE 回测框架。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">MODULE 4 (PART B) // SCHOOL WEIGHTING, HKO WEATHER &amp; PPML BACKTEST</div>
+          <h2 class="slide-h2">分客源校假比重公式、HKO 气象倍率与实盘回归校准</h2>
+        </div>
+        <div class="slide-sub">消除“局部停课放大全盘”偏差，结合天文台五档降雨与高低温步进衰减并建立滚动回测闭环。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>UPGRADED SCHOOL HOLIDAY FACTOR (F_school)</span><span>autumn-break-2026.xlsx</span></div>
+              <div class="bp-card-title">由固定 ×1.07 升级为“亲子客源占比 × 额外停课覆盖率”</div>
+              <div class="formula-panel" style="padding:12px 16px;">
+                <div class="formula-lbl">分地区学段校假比重与乘方平滑公式</div>
+                <div class="formula-exp" style="font-size:16.2px;">F_school = 1.10^(香港组校假比重) × 1.07^(内地组校假比重)</div>
+                <div class="formula-desc">仅计<strong>原应上课而额外停课</strong>的工作日（排除已计入公假的重阳翌日等重叠日；非连续停课按原文逐日录入）。</div>
+              </div>
+              <table class="bp-table" style="margin-top:10px;">
+                <thead>
+                  <tr><th>实测案例（基准 5,000 人）</th><th class="num">内地校假比重</th><th class="num">计算倍率</th><th class="num">修正后人次</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>2026/11/12 佛山小学初中全放假</td><td class="num">0.200</td><td class="num">1.01362</td><td class="num">约 5,068 人</td></tr>
+                  <tr class="hl"><td>2026/11/19 深圳义务教育全覆盖</td><td class="num">0.450</td><td class="num">1.03091</td><td class="num">约 5,155 人</td></tr>
+                  <tr><td>广州单校 300 人局部放假 (占1%)</td><td class="num">0.002</td><td class="num">1.00014</td><td class="num">约 5,001 人</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:13px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line-light);">
+              <strong>底稿核查</strong>：<code>autumn-break-2026.xlsx</code> 共 214 笔明细（175 笔首末日期齐全，含 2 笔香港国际学校；39 笔待核日期按区间上下限保留）。
+            </div>
+          </div>
+
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>HKO PSR &amp; TEMPERATURE ATTENUATION + PPML</span><span>computeOpCrowdForecast()</span></div>
+              <div class="bp-card-title">天文台五档降雨、高低温步进与实盘计量回测</div>
+              <div class="formula-panel" style="padding:11px 16px;border-left-color:var(--green);">
+                <div class="formula-lbl">HKO 酷热(≥33°C) / 寒冷(≤12°C) 与五档显著降雨概率 (PSR)</div>
+                <div class="formula-exp" style="font-size:15.5px;">F_wx = PSR × 0.97^max(0, Tmax-32) × 0.98^max(0, 13-Tmin)</div>
+                <div class="formula-desc">PSR 五档：<code>低 1.00</code> · <code>中低 0.95</code> · <code>中 0.88</code> · <code>中高 0.78</code> · <code>高 0.68</code>。<br/><strong>07/03 夏季算例</strong>：日历 <code>8,843.55人 (98分)</code> × 34°C(<code>0.97²</code>) × 中高雨(<code>0.78</code>) = <code>6,490.30人 (73分)</code>。</div>
+              </div>
+              <ul class="bp-list" style="gap:9px;">
+                <li><strong>确定性模拟种子与因子导出</strong>：内置圣诞（种子 <code>20261202</code>）与夏季（种子 <code>20260701</code>）线性同余抽样及实时 HKO 切换，支持一键导出 <code>ocean_park_crowd_*.csv</code>。</li>
+                <li><strong>PPML 计数回归校准</strong>：实盘用 ≥2 年首次过闸数据跑对数连接<strong>泊松伪最大似然（PPML）</strong>（负二项对照）联合估计各因子自然指数倍率。</li>
+                <li><strong>滚动起点时间序列回测</strong>：按日向前预测 7 天，考核 <strong>MAE、WAPE、高流量日捕获率与误报率</strong>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">酷热 / 寒冷起算界线</span><span class="sf-val">≥33°C (×0.97) / ≤12°C (×0.98)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">高降雨概率衰减上限</span><span class="sf-val red">PSR ≥70% → ×0.68</span></div>
+        <div class="sf-cell"><span class="sf-lbl">实盘参数估计方法</span><span class="sf-val cobalt">PPML 泊松伪最大似然</span></div>
+        <div class="sf-cell"><span class="sf-lbl">样本外滚动验证指标</span><span class="sf-val green">MAE · WAPE · 高峰捕获率</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 09 / 12 · SINGLE-FILE HTML & NEW INTERACTIONS",
+    title: "单文件 HTML 工程架构与最新交互子系统",
+    notes: "【6,580 行单文件确定性注入】第 9 页梳理前端工程与最新提交（519b523..a63ffe9）带来的体验升级。update_dashboard_html.py 通过唯一性断言替换前端常量，并在文案定稿后剥离开发期编辑栏交付纯净只读生产态。\n\n【最新四大交互升级】包括：将四园 5 维及格线速览热力表收拢至 M3 对标视图、为 M3 堆叠条新增极简胶囊悬浮提示（#bar-tooltip，≥12% 显示%后缀）、日历悬停预览与点击钉住浮层（#calDayPop），以及七日挤迫度情景切换与 CSV 因子导出。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">LAYER 05 // ZERO-BUILD SINGLE-FILE ARCHITECTURE (6,580 LOC)</div>
+          <h2 class="slide-h2">Python 唯一锚点注入与最新前端交互组件体系</h2>
+        </div>
+        <div class="slide-sub">离线计算与单文件视图解耦同步，最新合入及格线速览表、堆叠条胶囊提示、日历钉住浮层与纯净只读收口。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>DETERMINISTIC HTML CONSTANT INJECTION</span><span>IDEMPOTENT GUARD</span></div>
+              <div class="bp-card-title">双脚本锚点替换与多模态衍生交付物</div>
+              <div class="code-box" style="font-size:12.6px;margin:10px 0 16px;">
+<span class="cm"># 1. M3 全量指标与 6 步审计抽屉同步 (update_dashboard_html.py)</span>
+def <span class="kw">replace_exact</span>(src, old, new, label):
+    assert src.count(old) == 1  <span class="cm"># 匹配次数 != 1 立即阻断，防脏写</span>
+    return src.replace(old, new, 1)
+
+<span class="cm"># 2. 百度搜索指数与秋假快照注入 (build_search_index.py)</span>
+/* __SEARCH_INDEX_SNAPSHOT_START__ */
+window.SEARCH_INDEX_SNAPSHOT = { ... };
+/* __SEARCH_INDEX_SNAPSHOT_END__ */</div>
+            </div>
+
+            <div style="border:1px solid var(--line);padding:15px 18px;background:var(--surface-subtle);">
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">READ-ONLY PRODUCTION LOCK &amp; OOXML EXCEL PIPELINE</div>
+              <div style="font-size:14px;color:var(--muted);line-height:1.52;">• <strong>只读生产态收口（Commit a63ffe9）</strong>：定稿后剥离开发审校期编辑工具栏，交付防误触高管只读单文件（支持筛选 JSON 与打印 PDF 导出）。<br/>• <strong>纯标准库 10-Sheet Excel</strong>：<code>zipfile</code> 直写动态公式与预计算 <code>&lt;v&gt;</code> 缓存值，打开零修复弹窗。</div>
+            </div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div class="bp-card-hdr"><span>RECENT UI REFINEMENTS (COMMITS 519b523 → 2c624af)</span><span>INTERACTION POLISH</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;">
+              <div style="border:1px solid var(--line);padding:16px;background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">01 // M3 PASS-LINE HEATMAP</div>
+                  <div style="font-size:16.5px;font-weight:700;margin-bottom:6px;">及格线速览表收拢至 M3</div>
+                  <div style="font-size:13.5px;color:var(--muted);line-height:1.48;">精简总览页第三行与顶栏冗余色点，将四园 5 维「领先/预警」热力速览表统一整合进 M3 四园对标模式。</div>
+                </div>
+                <span class="badge badge-cobalt" style="align-self:flex-start;margin-top:8px;">Commit 2c624af</span>
+              </div>
+
+              <div style="border:1px solid var(--line);padding:16px;background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">02 // PILL BAR TOOLTIP</div>
+                  <div style="font-size:16.5px;font-weight:700;margin-bottom:6px;">堆叠条极简胶囊悬浮框</div>
+                  <div style="font-size:13.5px;color:var(--muted);line-height:1.48;">事件委托绑定 <code>#bar-tooltip</code> 实时跟随指针展示正/中/负加权声量%，并对 ≥12% 色块统一补齐 <code>%</code> 后缀。</div>
+                </div>
+                <span class="badge badge-green" style="align-self:flex-start;margin-top:8px;">Commits 5fc2717 / c3d980e</span>
+              </div>
+
+              <div style="border:1px solid var(--line);padding:16px;background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">03 // FLOATING CAL POPOVER</div>
+                  <div style="font-size:16.5px;font-weight:700;margin-bottom:6px;">日历浮动预览与点击钉住</div>
+                  <div style="font-size:13.5px;color:var(--muted);line-height:1.48;"><code>#calDayPop</code> 统一承载园区与香港市区冬日节庆日历，悬停为 <code>tooltip</code> 预览，点击锁定为可滚动 <code>dialog</code>。</div>
+                </div>
+                <span class="badge badge-muted" style="align-self:flex-start;margin-top:8px;">Commit 519b523</span>
+              </div>
+
+              <div style="border:1px solid var(--line);padding:16px;background:var(--surface-subtle);display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt);margin-bottom:6px;">04 // CROWD SCENARIO &amp; CSV</div>
+                  <div style="font-size:16.5px;font-weight:700;margin-bottom:6px;">情景切换器与七日因子导出</div>
+                  <div style="font-size:13.5px;color:var(--muted);line-height:1.48;">抽屉联动切换圣诞模拟/夏季模拟/实时 HKO 与迪士尼分流/联游情景，一键导出全字段拆解 CSV。</div>
+                </div>
+                <span class="badge badge-amber" style="align-self:flex-start;margin-top:8px;">exportOpCrowdPoints()</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">主看板代码规模</span><span class="sf-val cobalt">6,580 行 (单文件 HTML)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">堆叠条内联百分比阈值</span><span class="sf-val">≥ 12% 显式带 % 号</span></div>
+        <div class="sf-cell"><span class="sf-lbl">双语实时转换覆盖</span><span class="sf-val green">简体中文 ⇄ 香港繁體粵語</span></div>
+        <div class="sf-cell"><span class="sf-lbl">审计抽屉方法论步骤</span><span class="sf-val">6 步完整公式披露</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 10 / 12 · FRONTEND-SLIDES & UNSLOP 9-PASS CRAFT",
+    title: "Agent Skills 驱动的高管汇报舞台与九轮去 AI 味",
+    notes: "【两大开源 Skill 协同】第 10 页总结前端设计方法论：主看板汇报视图严格遵循 zarazhangrui/frontend-slides 的「先给 3 种真实预览选型 → 1920×1080 舞台等比缩放」流程；全局界面结合 Notion UI 网站资源库参考，执行 heydamir/unslop 的九轮严格顺序红线重构，彻底剥离紫蓝渐变、Emoji 堆砌与口号式文案。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">DESIGN CRAFT // SKILL-DRIVEN PRESENTATION &amp; ANTI-SLOP REFACTOR</div>
+          <h2 class="slide-h2">frontend-slides 汇报舞台 × unslop 九轮去 AI 感重构</h2>
+        </div>
+        <div class="slide-sub">以“三套真实首屏预览选型”与“九轮顺序红线审校”替代抽象语言描述，塑造专业咨询级质感。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2-asym">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>ZARAZHANGRUI / FRONTEND-SLIDES WORKFLOW</span><span>#slideOverlay</span></div>
+              <div class="bp-card-title">“Show, Don't Tell” 汇报视图三阶段落地</div>
+              <ul class="bp-list" style="margin-bottom:16px;">
+                <li><strong>Phase 1 · 金字塔叙事浓缩</strong>：提炼 5 页高管汇报（执行摘要 → 客群跨境 → 行前含餐套票 → 五维落差 → 90天路线图）与逐页口播稿（<code>N</code> 键展开）。</li>
+                <li><strong>Phase 2 · 三套零元数据首屏预览</strong>：先产出 3 套真实首屏标题页供直观挑选，避免盲写全套后推翻返工。</li>
+                <li><strong>Phase 3 · 1920×1080 舞台恒定缩放</strong>：<code>fitExecSlideStage()</code> 按 <code>Math.min(w/1920, h/1080)</code> 缩放，任何屏幕比例绝不折行变形。</li>
+              </ul>
+            </div>
+
+            <div style="border:1px solid var(--line);padding:15px 18px;background:var(--surface-subtle);">
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);margin-bottom:5px;">NOTION UI 资源库 &amp; HARBOR CARTOGRAPHY 方向</div>
+              <div style="font-size:13.8px;color:var(--muted);line-height:1.52;">对标团队 <strong>UI 網站資源庫（Notion 数据库）</strong> 数据产品审美基准，确立石墨中性色阶（<code>#fafafa</code>）+ 海洋公园钴蓝主色（<code>#0055B2</code>）+ 竞品低饱和降噪体系。</div>
+            </div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div class="bp-card-hdr"><span>HEYDAMIR / UNSLOP · NINE ORDERED PASSES</span><span>COMMIT 8905528</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;flex:1;">
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 01 · SPACING</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">4px 网格与圆角</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">统一 12/8/4px 嵌套圆角与对称栅格留白。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 02 · COLOR</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">退役紫光与竞品降噪</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">主推钴蓝 #0055B2，三竞品退为低饱和灰调色。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 03 · ICONS</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">清零装饰 Emoji</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">清除标题表情与侧栏红点，换用 1.5px 线性 SVG。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 04 · COPY</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">去口号化平实文案</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">砍掉夸张套话，统一全角标点与紧凑提示。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 05 · TYPE</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">三栈字体与等宽数</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">KPI 与表格强制 Tabular Mono 纵向对齐。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 06 · LAYOUT</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">收敛冗余与热力表</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">及格线热力表归并 M3，7日天气收为单行。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 07 · DETAILS</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">微缩徽章与胶囊框</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">6px「节目调整」防溢出徽章与堆叠条胶囊提示。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 08 · VISUALS</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">真实月度微缩曲线</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">KPI 卡内嵌 2–11 月实测评论加权得分折线。</div>
+              </div>
+              <div style="border:1px solid var(--line-light);padding:11px 13px;background:var(--surface-subtle);">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--cobalt);">PASS 09 · MOTION</div>
+                <div style="font-size:13.5px;font-weight:600;margin:3px 0;">自然阻尼缓动</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.42;">仅在切页与抽屉使用 (0.22,1,0.36,1) 曲线。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">简报生成工作流</span><span class="sf-val cobalt">zarazhangrui/frontend-slides</span></div>
+        <div class="sf-cell"><span class="sf-lbl">去 AI 感审校规范</span><span class="sf-val cobalt">heydamir/unslop (9-Pass)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">舞台基准画布</span><span class="sf-val">1920 × 1080 (16:9)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">双主题无障碍对比度</span><span class="sf-val green">Light &amp; Dark 全适配</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 11 / 12 · DATA DICTIONARY & SCHEMAS",
+    title: "核心中间件数据字典（Data Schemas）与溯源结构",
+    notes: "【工程交接必备的数据字典】第 11 页为接手维护的工程团队提供两张核心数据交换表的严格 Schema 契约：左侧是 20,229 行全量打标加权明细 CSV，右侧是 Antigravity 第二阶段输出的五维好评/槽点 Top 2–3 设施级归因聚类 JSON 结构，确保上下游脚本无缝对接。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">HANDOVER SPECIFICATION // INTERMEDIATE DATA DICTIONARIES</div>
+          <h2 class="slide-h2">核心中间件与设施归因 JSON 数据字典规范</h2>
+        </div>
+        <div class="slide-sub">明确定义离线打标表、对数权重字段与二级同义聚类 JSON 契约，保障跨团队零歧义接手。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-2">
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>SCHEMA A · m3_llm_scored_all_20229.csv</span><span>20,229 ROWS · UTF-8-SIG</span></div>
+              <div class="bp-card-title">全量带标与对数加权明细字段契约</div>
+              <table class="bp-table" style="font-size:13.8px;">
+                <thead>
+                  <tr><th>字段名</th><th>类型</th><th>示例值</th><th>业务与算法约束</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>id / note_id</code></td><td>String</td><td><code>op_p_673a...</code></td><td>全局唯一键及关联主帖外键</td></tr>
+                  <tr><td><code>park_key / record_type</code></td><td>String</td><td><code>op / post</code></td><td>园区代码及载体 (<code>post/comment</code>)</td></tr>
+                  <tr><td><code>like_count / collect_count</code></td><td>Int</td><td><code>428 / 165</code></td><td>缩写换算后整数（评论收藏=0）</td></tr>
+                  <tr><td><code>aspect</code></td><td>String</td><td><code>热门项目与演艺体验</code></td><td>严格归入五大指定体验维度</td></tr>
+                  <tr><td><code>sentiment_label</code></td><td>String</td><td><code>positive</code></td><td><code>positive / neutral / negative</code></td></tr>
+                  <tr class="hl"><td><code>base_score / confidence</code></td><td>Float</td><td><code>0.75 / 0.95</code></td><td><code>[-1,+1]</code> 极性对齐分与置信度</td></tr>
+                  <tr><td><code>is_off_topic / reason</code></td><td>Bool/Str</td><td><code>False / 熊猫治愈</code></td><td>噪声标记及 ≤25 字判定理由</td></tr>
+                  <tr class="hl"><td><code>weight / weighted_score</code></td><td>Float</td><td><code>7.824 / 5.868</code></td><td>ECB 对数权重 W 及 <code>base×W</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>SCHEMA B · TOP 2–3 REASON AGGREGATION JSON</span><span>ENTITY + EMOTION</span></div>
+              <div class="bp-card-title">五维好评/槽点具体设施同义归并 JSON 契约</div>
+              <table class="bp-table" style="font-size:13.8px;">
+                <thead>
+                  <tr><th>字段名</th><th>类型</th><th>示例值</th><th>业务与算法约束</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>park / dimension</code></td><td>String</td><td><code>香港海洋公园</code></td><td>目标园区与五大体验维度名</td></tr>
+                  <tr><td><code>rank</code></td><td>Int</td><td><code>1</code></td><td>按簇 <code>weighted_score</code> 降序排名</td></tr>
+                  <tr class="hl"><td><code>reason_tag</code></td><td>String</td><td><code>缆车排队太久</code></td><td>4–12字强制「具体设施+情绪词」</td></tr>
+                  <tr><td><code>entity / emotion_word</code></td><td>String</td><td><code>缆车 / 排队太久</code></td><td>拆解出的设施触点与体验描述</td></tr>
+                  <tr><td><code>mention_count</code></td><td>Int</td><td><code>26</code></td><td>归入该语义簇的原始记录条数</td></tr>
+                  <tr><td><code>total_likes</code></td><td>Int</td><td><code>1450</code></td><td>簇内原始点赞数总和</td></tr>
+                  <tr class="hl"><td><code>weighted_score</code></td><td>Float</td><td><code>176.80</code></td><td>簇内单条 <code>1+ln(1+likes)</code> 之和</td></tr>
+                  <tr><td><code>merged_raw_tags</code></td><td>Array</td><td><code>["缆车排两小时"...]</code></td><td>归并前原始短语溯源列表</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">CSV 编码格式</span><span class="sf-val">UTF-8-SIG (Excel 直开)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">挤迫度导出 CSV 字段数</span><span class="sf-val cobalt">35 列全因子拆解</span></div>
+        <div class="sf-cell"><span class="sf-lbl">百度指数快照 Schema</span><span class="sf-val">Version 2.1.0</span></div>
+        <div class="sf-cell"><span class="sf-lbl">溯源审计能力</span><span class="sf-val green">单条 ID + 原始短语双溯源</span></div>
+      </div>
+    `
+  },
+  {
+    sheet: "SHEET 12 / 12 · OPERATIONS SOP & ACADEMIC REFERENCES",
+    title: "运维延用标准流程（SOP）与学术文献索引",
+    notes: "【收尾：可持续运维与理论支撑】最后一页汇总后续接手团队的三大标准运维命令链（小红书+Antigravity 增量重算、百度指数/Google Trends 更新、挤迫度 CSV 导出与文案固化）以及支撑本系统算法模型的权威学术文献（欧洲央行 ECB WP 3276、首尔大公园/多伦多动物园气象研究、PPML 计数模型与滚动回测规范）。",
+    html: `
+      <div class="slide-head rev">
+        <div>
+          <div class="sec-tag">OPERATIONS RUNBOOK &amp; SCIENTIFIC GROUNDING</div>
+          <h2 class="slide-h2">增量维护 SOP、发布核验清单与核心文献依据</h2>
+        </div>
+        <div class="slide-sub">标准化命令链保障季度迭代零口径漂移，全部核心算法均具备同行评审文献或央行工作论文支撑。</div>
+      </div>
+
+      <div class="slide-main rev d1">
+        <div class="grid-3">
+          <div class="bp-card accent-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>SOP 01 · XHS &amp; ANTIGRAVITY</span><span>M3 PIPELINE</span></div>
+              <div class="bp-card-title">追加社媒数据与模型重算</div>
+              <div class="code-box" style="font-size:12.2px;margin-bottom:12px;">
+<span class="cm"># 1. 对齐四园清洗 CSV 生成基准集</span>
+python3 m3_sentiment_pipeline/prepare_dataset.py
+
+<span class="cm"># 2. Antigravity 增量打标 (自动读缓存)</span>
+<span class="cm"># 执行 llm_score_workflow.py 及归因 Prompt</span>
+
+<span class="cm"># 3. ECB 对数加权聚合 + 断言刷新 HTML</span>
+python3 m3_sentiment_pipeline/aggregate_and_weight.py
+python3 m3_sentiment_pipeline/update_dashboard_html.py</div>
+              <div style="font-size:13.5px;color:var(--muted);line-height:1.5;">若需调整收藏加权倍数（默认 1.5），直接修改 <code>aggregate_and_weight.py</code> 中的 <code>calc_weight()</code> 后重跑步骤 3 即可。</div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--cobalt);font-weight:600;padding-top:10px;border-top:1px solid var(--line-light);">TARGET: ocean_park_dashboard.html</div>
+          </div>
+
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>SOP 02 · INDEX, CROWD &amp; COPY</span><span>M2 / M4 / UI</span></div>
+              <div class="bp-card-title">热搜更新、挤迫度导出与定稿</div>
+              <div class="code-box" style="font-size:12.2px;margin-bottom:12px;">
+<span class="cm"># 追加 templates/search_index_*.csv 后同步</span>
+python3 search_index/scripts/build_search_index.py</div>
+              <ul class="bp-list" style="gap:8px;font-size:13.8px;">
+                <li><strong>挤迫度因子导出</strong>：打开口径抽屉切换圣诞/夏季/HKO 与竞品情景，一键下载 <code>ocean_park_crowd_*.csv</code>。</li>
+                <li><strong>回归核验发布</strong>：轮巡五切页零空值、简繁粤切换、深浅色对比度、16:9 简报缩放与抽屉数字一致性。</li>
+              </ul>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--green);font-weight:600;padding-top:10px;border-top:1px solid var(--line-light);">QA: 4-PARK × DUAL-LANG × ZERO-NULL</div>
+          </div>
+
+          <div class="bp-card ink-top" style="justify-content:space-between;">
+            <div>
+              <div class="bp-card-hdr"><span>SCIENTIFIC &amp; OFFICIAL REFERENCES</span><span>PEER-REVIEWED</span></div>
+              <div class="bp-card-title">算法理论与官方资料索引</div>
+              <ul class="bp-list" style="gap:9px;font-size:13.5px;">
+                <li><strong>社媒长尾阻尼加权</strong>：European Central Bank (ECB) <em>Working Paper No. 3276</em> (R-RISI Reactiveness Weighting)。</li>
+                <li><strong>日客流与气象热舒适</strong>：Kim &amp; Kim (2024) 首尔大公园；Su et al. (2014) 台北花博；Hewer &amp; Gough (2016) 多伦多动物园；Perkins (2016/2021) PET 体感指标。</li>
+                <li><strong>竞品替代与同程联游</strong>：McKercher (2017) 需求替代框架；Hernández et al. (2021) 多景点共访实证。</li>
+                <li><strong>计数回归与回测</strong>：Ver Hoef &amp; Boveng (2007) 准泊松/负二项；Hyndman &amp; Athanasopoulos (2021) 滚动起点时间序列验证。</li>
+              </ul>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink);font-weight:600;padding-top:10px;border-top:1px solid var(--line-light);">SPEC: docs/TECHNICAL_DOCUMENTATION.md</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot-strip rev d2">
+        <div class="sf-cell"><span class="sf-lbl">技术白皮书路径</span><span class="sf-val cobalt">docs/TECHNICAL_DOCUMENTATION.md</span></div>
+        <div class="sf-cell"><span class="sf-lbl">技术简报路径</span><span class="sf-val cobalt">docs/technical_briefing_slides.html</span></div>
+        <div class="sf-cell"><span class="sf-lbl">主看板交付物</span><span class="sf-val green">ocean_park_dashboard.html</span></div>
+        <div class="sf-cell"><span class="sf-lbl">仓库主线对齐状态</span><span class="sf-val green">MAIN SYNCED · VERIFIED</span></div>
+      </div>
+    `
+  }
+];
+let techNotesOpen = false;
+let techOverviewOpen = false;
+
+function fitTechSlideStage() {
+  const vp = document.getElementById("techStageViewport");
+  const st = document.getElementById("techSlideStage");
+  if (!vp || !st) return;
+  const w = vp.clientWidth, h = vp.clientHeight;
+  if (!w || !h) return;
+  const scale = Math.min(w / 1920, h / 1080);
+  const tx = (w - 1920 * scale) / 2;
+  const ty = (h - 1080 * scale) / 2;
+  st.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+}
+
+function buildTechSlideMarkup(s) {
+  return `
+    <header class="spec-bar">
+      <div class="spec-cell"><span class="sq"></span>DOC-ID: OP-TECH-SPEC-2026</div>
+      <div class="spec-cell">香港海洋公园四园竞争情报系统 · 系统技术规格与工程交付简报</div>
+      <div class="spec-cell">${s.sheet}</div>
+    </header>
+    ${s.html}
+  `;
+}
+
+function renderTechSlide() {
+  const idx = state.techSlideIdx || 0;
+  const s = TECH_SLIDES[idx];
+  const stage = document.getElementById("techSlideStage");
+  if (!stage || !s) return;
+  stage.innerHTML = buildTechSlideMarkup(s);
+  document.getElementById("techFootCounter").textContent = `SHEET ${String(idx + 1).padStart(2, "0")} / ${String(TECH_SLIDES.length).padStart(2, "0")} · ${s.title}`;
+  document.getElementById("techNotesTitle").textContent = `${String(idx + 1).padStart(2, "0")} · ${s.title}`;
+  document.getElementById("techNotesBody").textContent = s.notes;
+  document.getElementById("techFootDots").innerHTML = TECH_SLIDES.map((item, i) =>
+    `<button class="dot-btn ${i === idx ? "active" : ""}" title="${i + 1}. ${item.title}" onclick="goTechSlide(${i})"></button>`
+  ).join("");
+  document.getElementById("techOverviewCards").innerHTML = TECH_SLIDES.map((item, i) =>
+    `<div class="ov-card ${i === idx ? "active" : ""}" onclick="goTechSlide(${i});toggleTechOverview(false);">
+      <div class="ov-idx">${item.sheet}</div>
+      <div class="ov-ttl">${item.title}</div>
+      <div class="ov-dsc">${item.notes.split("\n")[0].replace(/^【[^】]+】/, "")}</div>
+    </div>`
+  ).join("");
+  localizeDOM(document.getElementById("techSlideOverlay"));
+  requestAnimationFrame(fitTechSlideStage);
+}
+
+window.goTechSlide = (idx) => {
+  state.techSlideIdx = (idx + TECH_SLIDES.length) % TECH_SLIDES.length;
+  renderTechSlide();
+};
+
+function toggleTechNotes() {
+  techNotesOpen = !techNotesOpen;
+  document.getElementById("techNotesDrawer").classList.toggle("open", techNotesOpen);
+  document.getElementById("techBtnNotes").classList.toggle("active", techNotesOpen);
+  setTimeout(fitTechSlideStage, 250);
+}
+
+window.toggleTechOverview = (force) => {
+  techOverviewOpen = typeof force === "boolean" ? force : !techOverviewOpen;
+  document.getElementById("techOverviewModal").classList.toggle("open", techOverviewOpen);
+  document.getElementById("techBtnOverview").classList.toggle("active", techOverviewOpen);
+};
+
+const openTechSlides = () => {
+  closeSlides();
+  document.getElementById("techSlideOverlay").classList.add("open");
+  renderTechSlide();
+};
+const closeTechSlides = () => {
+  toggleTechOverview(false);
+  document.getElementById("techSlideOverlay").classList.remove("open");
+};
+
 document.getElementById("navOpenSlide").addEventListener("click", openSlides);
 document.getElementById("topOpenSlide").addEventListener("click", openSlides);
 document.getElementById("closeSlideBtn").addEventListener("click", closeSlides);
@@ -5269,6 +6479,14 @@ document.getElementById("toggleNotesBtn").addEventListener("click", () => {
   document.getElementById("slideNotes").classList.toggle("show");
   requestAnimationFrame(fitExecSlideStage);
 });
+document.getElementById("navOpenTechSlide").addEventListener("click", openTechSlides);
+document.getElementById("closeTechSlideBtn").addEventListener("click", closeTechSlides);
+document.getElementById("prevTechSlideBtn").addEventListener("click", () => goTechSlide((state.techSlideIdx || 0) - 1));
+document.getElementById("nextTechSlideBtn").addEventListener("click", () => goTechSlide((state.techSlideIdx || 0) + 1));
+document.getElementById("techBtnNotes").addEventListener("click", toggleTechNotes);
+document.getElementById("techBtnOverview").addEventListener("click", () => toggleTechOverview());
+document.getElementById("techBtnPrint").addEventListener("click", () => window.print());
+document.getElementById("techOverviewModal").addEventListener("click", (e) => { if (e.target.id === "techOverviewModal") toggleTechOverview(false); });
 
 document.getElementById("navOpenAudit").addEventListener("click", openAuditDrawer);
 document.getElementById("topOpenAudit").addEventListener("click", openAuditDrawer);
@@ -5307,6 +6525,14 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (document.getElementById("techSlideOverlay").classList.contains("open")) {
+    if (e.key === "Escape") { if (techOverviewOpen) toggleTechOverview(false); else closeTechSlides(); return; }
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); goTechSlide((state.techSlideIdx || 0) + 1); return; }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTechSlide((state.techSlideIdx || 0) - 1); return; }
+    if (e.key === "n" || e.key === "N") { toggleTechNotes(); return; }
+    if (e.key === "g" || e.key === "G") { toggleTechOverview(); return; }
+    return;
+  }
   if (e.key === "Escape") { closeSlides(); closeAuditDrawer(); unpinCalDay(); urbanFestPinned = false; setUrbanFestOpen(false); }
   if (!document.getElementById("slideOverlay").classList.contains("open")) return;
   if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goSlide(state.slideIdx + 1); }
@@ -5340,6 +6566,15 @@ initWeatherSnapshot();
 renderAll();
 if (VIEW_TITLES[initP.get("view")]) switchView(initP.get("view"));
 if (initP.get("drawer") === "audit") openAuditDrawer();
+if (initP.get("deck") === "tech") {
+  const sNum = parseInt(initP.get("slide") || "1", 10);
+  if (sNum >= 1 && sNum <= TECH_SLIDES.length) state.techSlideIdx = sNum - 1;
+  openTechSlides();
+} else if (initP.get("deck") === "exec") {
+  const sNum = parseInt(initP.get("slide") || "1", 10);
+  if (sNum >= 1 && sNum <= SLIDES.length) state.slideIdx = sNum - 1;
+  openSlides();
+}
 </script>
 </body>
 </html>

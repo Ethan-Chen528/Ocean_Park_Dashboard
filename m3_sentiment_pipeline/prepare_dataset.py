@@ -39,14 +39,14 @@ def parse_num(val):
 
 def main():
     specs = [
-        ("op", "香港海洋公园", "post", "海洋公园/cleaned_oceanpark_posts.csv"),
-        ("op", "香港海洋公园", "comment", "海洋公园/cleaned_oceanpark_comments.csv"),
-        ("hkdl", "迪士尼", "post", "迪士尼/data/hkdl_posts.csv"),
-        ("hkdl", "迪士尼", "comment", "迪士尼/data/hkdl_comments.csv"),
-        ("us", "环球影城", "post", "环球影城/output/cleaned_universal_posts.csv"),
-        ("us", "环球影城", "comment", "环球影城/output/cleaned_universal_comments.csv"),
-        ("cl", "长隆", "post", "长隆/cleaned_chimelong_posts.csv"),
-        ("cl", "长隆", "comment", "长隆/cleaned_chimelong_comments.csv"),
+        ("op", "香港海洋公园", "post", "ocean_park/cleaned_oceanpark_posts.csv"),
+        ("op", "香港海洋公园", "comment", "ocean_park/cleaned_oceanpark_comments.csv"),
+        ("hkdl", "迪士尼", "post", "disneyland_hk/data/hkdl_posts.csv"),
+        ("hkdl", "迪士尼", "comment", "disneyland_hk/data/hkdl_comments.csv"),
+        ("us", "环球影城", "post", "universal_studios/output/cleaned_universal_posts.csv"),
+        ("us", "环球影城", "comment", "universal_studios/output/cleaned_universal_comments.csv"),
+        ("cl", "长隆", "post", "chimelong/cleaned_chimelong_posts.csv"),
+        ("cl", "长隆", "comment", "chimelong/cleaned_chimelong_comments.csv"),
     ]
 
     records = []

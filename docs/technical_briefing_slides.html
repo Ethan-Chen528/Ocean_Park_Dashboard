@@ -8,7 +8,7 @@
   /* ==========================================================================
      OCEAN PARK INTELLIGENCE · SYSTEM TECHNICAL SPECIFICATION BRIEFING
      Style: Swiss Precision Blueprint (frontend-slides 1920x1080 + unslop 9-Pass)
-     Aligned with main (ocean_park_dashboard.html · 5,345 LOC)
+     Aligned with main (ocean_park_dashboard.html · 6,580 LOC)
      ========================================================================== */
   :root {
     --bg: #f4f6f9;
@@ -411,7 +411,7 @@ const SLIDES = [
   {
     sheet: "SHEET 01 / 12 · SYSTEM ARCHITECTURE",
     title: "五层确定性全链路工程架构",
-    notes: "【开场定调】本简报对齐 GitHub main 主线最新代码（5,345 行单文件看板），系统展示香港海洋公园对标港迪、环球与长隆的技术规格。\n\n【五层架构】全链路分为五层：多源采集与渠道治理、数据清洗与 M1/M2 行前热搜统计、M3 Antigravity 双阶段语义计算与欧洲央行 ECB 对数阻尼加权、M4 首次过闸人次推算与百分位换分模型，最后通过确定性锚点注入交付零外部运行时依赖的单文件 HTML 看板。",
+    notes: "【开场定调】本简报对齐 GitHub main 主线最新代码（6,580 行单文件看板），系统展示香港海洋公园对标港迪、环球与长隆的技术规格。\n\n【五层架构】全链路分为五层：多源采集与渠道治理、数据清洗与 M1/M2 行前热搜统计、M3 Antigravity 双阶段语义计算与欧洲央行 ECB 对数阻尼加权、M4 首次过闸人次推算与百分位换分模型，最后通过确定性锚点注入交付零外部运行时依赖的单文件 HTML 看板。",
     html: `
       <div style="display:grid;grid-template-columns:1.22fr 0.78fr;gap:42px;align-items:end;margin:12px 0 22px;" class="rev">
         <div>
@@ -419,7 +419,7 @@ const SLIDES = [
           <h1 class="slide-h1" data-editable="true">香港海洋公园四园竞争情报系统<br />全链路技术架构与算法规格</h1>
         </div>
         <div class="bp-card ink-top" style="padding:20px 24px;">
-          <p style="font-size:16.8px;line-height:1.6;color:var(--muted);" data-editable="true">横向对标香港迪士尼、环球影城与长隆度假区，解耦“种草预期”与“入园实测”，融合百度搜索指数与香港天文台气象修正模型，以<strong>单文件自包含 HTML（5,345 行）</strong>实现离线即开交付。</p>
+          <p style="font-size:16.8px;line-height:1.6;color:var(--muted);" data-editable="true">横向对标香港迪士尼、环球影城与长隆度假区，解耦“种草预期”与“入园实测”，融合百度搜索指数与香港天文台气象修正模型，以<strong>单文件自包含 HTML（6,580 行）</strong>实现离线即开交付。</p>
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line-light);display:flex;gap:22px;font-family:var(--font-mono);font-size:12.5px;font-weight:600;">
             <span>DATA: 100% VERIFIED_REAL</span>
             <span style="color:var(--cobalt);">FRONTEND: ZERO RUNTIME DEPS</span>
@@ -430,7 +430,7 @@ const SLIDES = [
       <div class="bp-card rev d1" style="flex:1;justify-content:space-between;padding:26px 30px;">
         <div class="bp-card-hdr">
           <span>SYSTEM PIPELINE SCHEMATIC // FIVE-LAYER DETERMINISTIC WORKFLOW</span>
-          <span>ocean_park_dashboard.html (5,345 LOC)</span>
+          <span>ocean_park_dashboard.html (6,580 LOC)</span>
         </div>
         <div class="grid-5" style="flex:1;align-items:stretch;">
           <div style="border:1px solid var(--line);background:var(--surface-subtle);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;">
@@ -475,7 +475,7 @@ const SLIDES = [
               <div style="font-size:19px;font-weight:700;margin:12px 0 8px;" data-editable="true">单文件注入与去 AI 感</div>
               <div style="font-size:14px;line-height:1.52;color:var(--muted);" data-editable="true">唯一块断言回写 HTML；四园及格线速览表、堆叠条胶囊提示、日历钉住浮层、16:9 简报与 unslop 9-Pass。</div>
             </div>
-            <div style="padding-top:10px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12.5px;font-weight:600;">5,345 LOC Standalone</div>
+            <div style="padding-top:10px;border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:12.5px;font-weight:600;">6,580 LOC Standalone</div>
           </div>
         </div>
       </div>
@@ -988,11 +988,11 @@ Score = 20 + (60 - 20) × (3000 - 2500) / (5600 - 2500) = 26.45... ──► <sp
   {
     sheet: "SHEET 09 / 12 · SINGLE-FILE HTML & NEW INTERACTIONS",
     title: "单文件 HTML 工程架构与最新交互子系统",
-    notes: "【5,345 行单文件确定性注入】第 9 页梳理前端工程与最新提交（519b523..a63ffe9）带来的体验升级。update_dashboard_html.py 通过唯一性断言替换前端常量，并在文案定稿后剥离开发期编辑栏交付纯净只读生产态。\n\n【最新四大交互升级】包括：将四园 5 维及格线速览热力表收拢至 M3 对标视图、为 M3 堆叠条新增极简胶囊悬浮提示（#bar-tooltip，≥12% 显示%后缀）、日历悬停预览与点击钉住浮层（#calDayPop），以及七日挤迫度情景切换与 CSV 因子导出。",
+    notes: "【6,580 行单文件确定性注入】第 9 页梳理前端工程与最新提交（519b523..a63ffe9）带来的体验升级。update_dashboard_html.py 通过唯一性断言替换前端常量，并在文案定稿后剥离开发期编辑栏交付纯净只读生产态。\n\n【最新四大交互升级】包括：将四园 5 维及格线速览热力表收拢至 M3 对标视图、为 M3 堆叠条新增极简胶囊悬浮提示（#bar-tooltip，≥12% 显示%后缀）、日历悬停预览与点击钉住浮层（#calDayPop），以及七日挤迫度情景切换与 CSV 因子导出。",
     html: `
       <div class="slide-head rev">
         <div>
-          <div class="sec-tag">LAYER 05 // ZERO-BUILD SINGLE-FILE ARCHITECTURE (5,345 LOC)</div>
+          <div class="sec-tag">LAYER 05 // ZERO-BUILD SINGLE-FILE ARCHITECTURE (6,580 LOC)</div>
           <h2 class="slide-h2" data-editable="true">Python 唯一锚点注入与最新前端交互组件体系</h2>
         </div>
         <div class="slide-sub" data-editable="true">离线计算与单文件视图解耦同步，最新合入及格线速览表、堆叠条胶囊提示、日历钉住浮层与纯净只读收口。</div>
@@ -1066,7 +1066,7 @@ window.SEARCH_INDEX_SNAPSHOT = { ... };
       </div>
 
       <div class="slide-foot-strip rev d2">
-        <div class="sf-cell"><span class="sf-lbl">主看板代码规模</span><span class="sf-val cobalt">5,345 行 (单文件 HTML)</span></div>
+        <div class="sf-cell"><span class="sf-lbl">主看板代码规模</span><span class="sf-val cobalt">6,580 行 (单文件 HTML)</span></div>
         <div class="sf-cell"><span class="sf-lbl">堆叠条内联百分比阈值</span><span class="sf-val">≥ 12% 显式带 % 号</span></div>
         <div class="sf-cell"><span class="sf-lbl">双语实时转换覆盖</span><span class="sf-val green">简体中文 ⇄ 香港繁體粵語</span></div>
         <div class="sf-cell"><span class="sf-lbl">审计抽屉方法论步骤</span><span class="sf-val">6 步完整公式披露</span></div>
