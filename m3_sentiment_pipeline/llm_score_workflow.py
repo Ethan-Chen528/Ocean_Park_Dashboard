@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Bulletproof checkpointed dynamic workflow script (for run_workflow) to score
-all 20,229 Xiaohongshu posts & comments using the Module 3 LLM Scoring Spec.
+Bulletproof checkpointed dynamic workflow script (for Antigravity run_workflow)
+to score all 20,229 Xiaohongshu posts & comments using the Module 3 LLM Scoring Spec.
+
+Runtime note:
+  - Designed for the Antigravity async `run_workflow` runner (uses top-level
+    `await` and injected `WORKSPACES` / `agent` / `parallel` primitives); not
+    intended to be executed directly via standard `python3` CLI.
 
 Key reliability features:
   - Per-record cache across all previously saved JSON files (zero wasted work)

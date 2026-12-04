@@ -3045,7 +3045,7 @@ function localizeDOM(root) {
 
 function applyI18n() {
   document.documentElement.lang = state.lang === "hk" ? "zh-HK" : "zh-CN";
-  document.title = t("Ocean Park Intelligence — 海洋公园 × 环球 × 长隆 小红书对标决策看板（融合版）");
+  document.title = t("Ocean Park Intelligence — 海洋公园 × 迪士尼 × 环球 × 长隆 四园小红书实测看板");
   const crumb = document.getElementById("crumbTitle");
   if (crumb) { crumb._scText = undefined; crumb.textContent = t(VIEW_TITLES[state.view] || state.view); }
   localizeDOM(document.body);

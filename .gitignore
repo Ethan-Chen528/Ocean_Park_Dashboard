@@ -1,13 +1,26 @@
+# OS & Editor Artifacts
 .DS_Store
 **/.DS_Store
+
+# Python Bytecode & Virtual Environments
 __pycache__/
 **/__pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Secrets, Cookies & Local Logs
+.env
+.env.*
+*cookies*
+*.key
+*.pem
+*.log
+*.tmp
+
+# Pipeline Runtime Checkpoints & Backups
 m3_sentiment_pipeline/batches/
 m3_sentiment_pipeline/batches_v2/
 m3_sentiment_pipeline/all_records_input.jsonl
 m3_sentiment_pipeline/progress.json
 m3_sentiment_pipeline/*.bak.html
-
